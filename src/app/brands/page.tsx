@@ -1,12 +1,59 @@
 "use client";
 
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { EmptyState } from "@/components/ui/empty-state";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { EmptyState } from "@/components/ui/empty-state";
 import { brands, products } from "@/data/products";
 import { countryForBrand } from "@/data/countries";
 import { tr } from "@/lib/i18n";
 import { useLanguage } from "@/components/layout/language-provider";
 
-export default function BrandsPage() { const { locale }=useLanguage(); return <div className="container page-shell"><Breadcrumb items={[{label:"Brands"}]}/><div className="page-heading"><p className="eyebrow">{tr(locale,"BRAND INDEX / 03")}</p><h1>{tr(locale,"Brands")}<span className="heading-period">.</span></h1><p>{tr(locale,"Brand profiles linked to source-backed product records.")}</p></div><div className="index-masthead"><span>{brands.length.toString().padStart(2,"0")}</span><div><strong>{tr(locale,"Brand profiles")}</strong><p>{tr(locale,"Each profile lists its sources and related product records.")}</p></div></div>{brands.length ? <div className="record-index-grid">{brands.map((brand,index)=>{const count=products.filter((product)=>product.brandId===brand.id).length;return <Link className="record-index-card" href={`/brands/${brand.slug}`} key={brand.id}><span className="record-index-number">{String(index+1).padStart(2,"0")}</span><h2>{brand.name}</h2><p>{brand.localizedDescription?.[locale] ?? brand.description ?? ""}</p><div className="record-index-meta"><span>{count} {tr(locale,"products")}</span><span>{countryForBrand(brand).name[locale]}</span></div><span className="card-action">{tr(locale,"View brand profile")} <ArrowUpRight size={16}/></span></Link>;})}</div> : <EmptyState title="Brand database coming soon." description="No brand profiles have been entered in this framework phase." action={{label:"Explore product categories",href:"/categories"}}/>}</div>; }
+export default function BrandsPage() {
+  const { locale } = useLanguage();
+
+  return (
+    <div className="container page-shell">
+      <Breadcrumb items={[{ label: "Brands" }]} />
+
+      <div className="page-heading">
+        <h1>{tr(locale, "Brands")}</h1>
+        <p>
+          {brands.length} {tr(locale, "brands")} · {products.length} {tr(locale, "variants")}
+        </p>
+      </div>
+
+      {brands.length ? (
+        <div className="record-index-grid">
+          {brands.map((brand) => {
+            const count = products.filter((product) => product.brandId === brand.id).length;
+            const country = countryForBrand(brand);
+            return (
+              <Link className="record-index-card" href={`/brands/${brand.slug}`} key={brand.id}>
+                <div className="record-index-head">
+                  <h2>{brand.name}</h2>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </div>
+                {(brand.localizedDescription?.[locale] ?? brand.description) && (
+                  <p>{brand.localizedDescription?.[locale] ?? brand.description}</p>
+                )}
+                <div className="record-index-meta">
+                  <span>
+                    {count} {tr(locale, "variants")}
+                  </span>
+                  {country.slug !== "unconfirmed" && <span>{country.name[locale]}</span>}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      ) : (
+        <EmptyState
+          title="No matching products."
+          description="Try adjusting your search or filters."
+          action={{ label: "Browse catalog", href: "/products" }}
+        />
+      )}
+    </div>
+  );
+}

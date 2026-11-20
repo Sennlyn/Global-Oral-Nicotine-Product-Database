@@ -1,6 +1,6 @@
-# Global Oral Nicotine Product Database / 全球口腔尼古丁产品数据库
+# Global Oral Nicotine Product Database / 全球口含尼古丁产品数据库
 
-V1.9.2 is a source-linked research website for oral nicotine and oral smokeless tobacco products. Each product-country pair records its market status separately; uncertain details are clearly marked. This is not an e-commerce site.
+V3.0.0 is a source-linked research website for oral nicotine and oral smokeless tobacco products. Each product-country pair records its market status separately; uncertain details are marked pending verification. This is not an e-commerce site.
 
 ## Stack
 
@@ -49,7 +49,9 @@ src/
 
 ## Routes
 
-`/`, `/products`, `/products/template`, `/products/[slug]`, `/categories`, `/categories/[slug]`, `/formats`, `/formats/[slug]`, `/brands`, `/brands/[slug]`, `/countries`, `/countries/[slug]`, `/compare`, `/about`.
+`/`, `/products`, `/products/template`, `/products/[slug]`, `/categories`, `/categories/[slug]`, `/formats`, `/formats/[slug]`, `/brands`, `/brands/[slug]`, `/countries`, `/countries/[slug]`, `/news`, `/compare`, `/about`.
+
+Top-level navigation: Products, Categories (includes Physical Forms), Brands, Countries, Updates. Compare is accessible from the Products view; About and Record Schema live in the footer.
 
 `/products/template` is a field layout preview and contains no product claim. Dynamic product and brand routes show actual profiles only when matching records have been entered. Unknown slugs return 404.
 
@@ -81,13 +83,13 @@ Physical specifications are a discriminated union selected by `specifications.ki
 4. Keep official product images linked to an `imageSource`; do not create fictional packaging or imagery.
 5. Keep non-oral inhaled cigarettes, vapes, heated tobacco sticks and waterpipe products outside this database.
 
-## V1.9.2 interface status
+## V3.0.0 interface status
 
-Search, filtering, sorting, grid/list controls, taxonomy navigation, category and format detail pages, brand and country/region profiles, product records, country-specific listing status and a neutral comparison table are available. “Not on market” includes pre-market, withdrawn and historical records; lifecycle remains a separate field.
+Apple-inspired hardware gallery design system (`#FFFFFF` / `#F5F5F7` light gallery ground + `#0A0B0A` obsidian showcase stage strictly for verified transparent-RGBA cutouts + `#135D43` deep research emerald accent), frosted translucent sticky header, Spotlight search with quick dosage/format jump pills, GPU-composited native CSS scroll-driven choreography (`animation-timeline: view()` / `scroll()` with `IntersectionObserver` progressive fallback and full `prefers-reduced-motion` safety), typographic specimen slates for variants without photographs, and Apple Tech-Specs detail/comparison layouts across English and Simplified Chinese. Search, filtering, sorting, grid/list controls, unified classification (`/categories` + `/formats`), brand and country profiles (with coverage map on both `/` and `/countries`), news updates (`/news`), country-specific market status (`On market` / `Unconfirmed`), and a side-by-side comparison matrix with thumbnail headers are available.
 
 ## Suggested next phase
 
-After reviewing V1.9.2, continue expanding source-backed product records across formats and markets. Database migration can follow once the content workflow is stable. New records must be supported by traceable sources and an exact product-image match.
+Continue expanding source-backed product records across formats and markets, verifying `pending` records, confirming the 58 unattributed brand countries, and matching product images for the remaining 347 variants. Database migration can follow once the content workflow is stable. New records must be supported by traceable sources and an exact product-image match.
 
 ## Broad catalog research — 2026-10-09
 

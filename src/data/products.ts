@@ -22,14 +22,6 @@ function userProvidedSource(id: string, sourceName: string, sourceUrl?: string, 
   return { id, sourceName, sourceType: "user-provided", sourceUrl, accessedAt, notes };
 }
 
-function regulatorSource(id: string, sourceName: string, sourceUrl: string, notes?: string): Source {
-  return { id, sourceName, sourceType: "regulator", sourceUrl, accessedAt, verifiedAt: accessedAt, notes };
-}
-
-function retailReferenceSource(id: string, sourceName: string, sourceUrl: string, notes?: string): Source {
-  return { id, sourceName, sourceType: "retail-reference", sourceUrl, accessedAt, verifiedAt: accessedAt, notes };
-}
-
 function currentOfficialSource(id: string, sourceName: string, sourceUrl: string, notes?: string): Source {
   return { id, sourceName, sourceType: "official-brand", sourceUrl, accessedAt: researchAccessedAt, verifiedAt: researchAccessedAt, notes };
 }

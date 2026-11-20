@@ -15,5 +15,60 @@ import type { ProductFormat } from "@/types/catalog";
 export function FormatDetailClient({ format }: { format: ProductFormat }) {
   const { locale } = useLanguage();
   const matched = products.filter((item) => resolveFormatId(item.formatId) === format.id);
-  return <div className="container page-shell"><Breadcrumb items={[{label:"Formats",href:"/formats"},{label:format.name[locale]}]}/><div className="detail-hero"><span className="detail-icon format-detail-icon">{format.name.en.slice(0,2).toUpperCase()}</span><div><p className="eyebrow">{tr(locale,"FORMAT / PHYSICAL FORM")}</p><h1>{format.name[locale]}<span className="heading-period">.</span></h1><p className="detail-lede">{format.description[locale]}</p></div></div><div className="detail-main"><section className="content-panel"><h2>{tr(locale,"Format overview")}</h2><p>{format.description[locale]}</p><div className="definition-row"><span>{tr(locale,"Typical structure")}</span><strong>{format.typicalStructure[locale]}</strong></div></section><section className="content-panel"><h2>{tr(locale,"Classification boundary")}</h2><p>{tr(locale,"This definition describes the product's structure. Product category, unitization, use mode and flavour are recorded separately.")}</p></section><section className="content-panel"><div className="panel-title-row"><h2>{tr(locale,"Related products")} <span className="count-pill">{matched.length}</span></h2><Link href={`/products?format=${format.slug}`} className="text-link">{tr(locale,"View all")} <ArrowUpRight size={16}/></Link></div>{matched.length ? <div className="product-grid category-product-grid">{groupProductFamilies(matched).slice(0, 6).map((family) => <ProductFamilyCard key={family.id} family={family} />)}</div> : <EmptyState title="No product records yet." description="Records for products using this physical format appear here as they are documented." action={{label:"Browse product database",href:`/products?format=${format.slug}`}}/>}</section></div></div>;
+  const families = groupProductFamilies(matched);
+
+  return (
+    <div className="container page-shell">
+      <Breadcrumb
+        items={[{ label: "Formats", href: "/formats" }, { label: format.name[locale] }]}
+      />
+
+      <div className="page-heading">
+        <h1>{format.name[locale]}</h1>
+        <p>{format.description[locale]}</p>
+      </div>
+
+      <div className="detail-main">
+        <section className="content-panel">
+          <div className="spec-table">
+            <div className="spec-row">
+              <span>{tr(locale, "Typical structure")}</span>
+              <strong>{format.typicalStructure[locale]}</strong>
+            </div>
+            <div className="spec-row">
+              <span>{tr(locale, "Key parameters")}</span>
+              <strong>
+                {format.typicalParameters.map((item) => tr(locale, item)).join(", ")}
+              </strong>
+            </div>
+          </div>
+        </section>
+
+        <section className="content-panel">
+          <div className="panel-title-row">
+            <h2>
+              {tr(locale, "Related products")}{" "}
+              <span className="count-pill">{matched.length}</span>
+            </h2>
+            <Link href={`/products?format=${format.slug}`} className="text-link">
+              {tr(locale, "View all")} <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+          {matched.length ? (
+            <div className="product-grid category-product-grid">
+              {families.slice(0, 6).map((family) => (
+                <ProductFamilyCard key={family.id} family={family} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              title="No matching products."
+              description="Try adjusting your search or filters."
+              action={{ label: "Browse catalog", href: "/products" }}
+            />
+          )}
+        </section>
+      </div>
+    </div>
+  );
 }

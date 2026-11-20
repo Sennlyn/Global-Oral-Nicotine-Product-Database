@@ -7,11 +7,34 @@ import { TaxonomyIcon } from "@/components/ui/taxonomy-icon";
 import { useLanguage } from "@/components/layout/language-provider";
 import { tr } from "@/lib/i18n";
 
-export function CategoryCard({ category, index }: { category: Category; index: number }) {
+export function CategoryCard({
+  category,
+  count,
+}: {
+  category: Category;
+  count?: number;
+}) {
   const { locale } = useLanguage();
-  return <Link href={`/categories/${category.slug}`} className="category-card">
-    <div className="card-top"><span className="category-icon"><TaxonomyIcon type={category.icon}/></span><span className="card-index">{String(index + 1).padStart(2, "0")}</span></div>
-    <div><h3>{category.name[locale]}</h3><p className="card-description">{category.description[locale]}</p></div>
-    <span className="card-action">{tr(locale,"Explore category")} <ArrowUpRight size={16}/></span>
-  </Link>;
+  return (
+    <Link href={`/categories/${category.slug}`} className="category-card">
+      <div className="category-card-top">
+        <span className="category-icon">
+          <TaxonomyIcon type={category.icon} size={22} />
+        </span>
+        {count !== undefined && (
+          <span className="category-count">
+            {count} {tr(locale, "variants")}
+          </span>
+        )}
+      </div>
+      <div className="category-card-body">
+        <h3>{category.name[locale]}</h3>
+        <p>{category.description[locale]}</p>
+      </div>
+      <span className="card-link-cue">
+        {tr(locale, "View all")}
+        <ArrowUpRight size={15} aria-hidden="true" />
+      </span>
+    </Link>
+  );
 }

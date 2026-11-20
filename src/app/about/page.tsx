@@ -1,10 +1,89 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Fingerprint } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { tr } from "@/lib/i18n";
 import { useLanguage } from "@/components/layout/language-provider";
 
-const sourceTypes=["Official brand websites","Manufacturers","Regulators & government databases","Company documentation","Scientific publications","Reliable industry sources","Historical reports & archives"];
-export default function AboutPage() { const { locale }=useLanguage(); return <div className="container page-shell"><Breadcrumb items={[{label:"About"}]}/><div className="about-hero"><p className="eyebrow">{tr(locale,"ABOUT THE PROJECT")}</p><h1>{tr(locale,"A clearer structure for a complex product landscape")}<span className="heading-period">.</span></h1><p>{tr(locale,"Global Oral Nicotine Product Database is a structured research database for oral nicotine and smokeless tobacco products.")}</p><span>{tr(locale,"A database for product information organization and technical research.")}</span></div><div className="about-main"><section className="content-panel"><p className="eyebrow">{tr(locale,"OUR SCOPE")}</p><h2>{tr(locale,"What belongs here")}</h2><p>{tr(locale,"Products primarily used, dissolved, chewed or delivered through the oral cavity: nicotine pouches, films, gum, lozenges, tablets, confectionery formats, snus and other oral smokeless tobacco.")}</p><p>{tr(locale,"Ordinary cigarettes, cigars, vapes, heated tobacco sticks, waterpipe products and other primarily inhaled products are outside this catalog.")}</p></section><section className="content-panel"><p className="eyebrow">{tr(locale,"DATA METHOD")}</p><h2>{tr(locale,"Evidence before entries")}</h2><p>{tr(locale,"Every product has traceable sources and a separate lifecycle record. Listed status is assigned to a product in a specific country only when an official product listing and evidence of local sale authorization or requirements are both available.")}</p><p>{tr(locale,"Not on market includes products that are planned, withdrawn or historical, as well as products whose country-specific evidence is incomplete. Brand country, manufacturing location and sales market are recorded separately.")}</p><p>{tr(locale,"Source-backed historical and discontinued oral products are included. Reports, scientific papers, regulatory records and archives can establish identity; current availability and legal status are checked separately.")}</p><div className="source-type-grid">{sourceTypes.map((source)=><div key={source}><Fingerprint size={17}/>{tr(locale,source)}</div>)}</div></section><section className="content-panel"><p className="eyebrow">{tr(locale,"CLASSIFICATION MODEL")}</p><h2>{tr(locale,"Multiple dimensions, one record")}</h2><p>{tr(locale,"A product is described by its category, physical format, nicotine source, tobacco status, oral delivery route and optional technology. Each physical format can carry its own professional measurements.")}</p><div className="about-links"><Link href="/categories">{tr(locale,"Explore categories")} <ArrowUpRight size={16}/></Link><Link href="/formats">{tr(locale,"Explore formats")} <ArrowUpRight size={16}/></Link><Link href="/products/template">{tr(locale,"View record template")} <ArrowUpRight size={16}/></Link></div></section></div></div>; }
+export default function AboutPage() {
+  const { locale } = useLanguage();
+
+  return (
+    <div className="container page-shell">
+      <Breadcrumb items={[{ label: "About" }]} />
+
+      <div className="page-heading">
+        <h1>{tr(locale, "About GONPD")}</h1>
+        <p>
+          {tr(
+            locale,
+            "Methodology, scope, and source standards for the Global Oral Nicotine Product Database.",
+          )}
+        </p>
+      </div>
+
+      <div className="about-main">
+        <section className="content-panel">
+          <h2>{tr(locale, "Scope")}</h2>
+          <p>
+            {tr(
+              locale,
+              "GONPD indexes oral nicotine and oral smokeless tobacco products worldwide—including nicotine pouches, oral films, gum, confectionery, lozenges, tablets, snus, moist snuff, and chewing tobacco.",
+            )}
+          </p>
+          <p>
+            {tr(
+              locale,
+              "Inhaled products—ordinary cigarettes, cigars, e-cigarettes, heated tobacco sticks, and waterpipes—are excluded.",
+            )}
+          </p>
+        </section>
+
+        <section className="content-panel">
+          <h2>{tr(locale, "Sources & verification")}</h2>
+          <p>
+            {tr(
+              locale,
+              "Every entry links to traceable documentation: brand and manufacturer sites, government and regulatory registers, scientific publications, or major retail records.",
+            )}
+          </p>
+          <p>
+            {tr(
+              locale,
+              "Records with incomplete attributes or unverified imagery are marked Pending verification; unconfirmed fields are omitted rather than inferred.",
+            )}
+          </p>
+        </section>
+
+        <section className="content-panel">
+          <h2>{tr(locale, "Market status definitions")}</h2>
+          <p>
+            {tr(
+              locale,
+              "On market indicates both an official product record and confirmation of local market authorization or compliance. Unconfirmed covers pre-market, withdrawn, historical, and unverified product-country pairs.",
+            )}
+          </p>
+        </section>
+
+        <section className="content-panel">
+          <h2>{tr(locale, "Data architecture")}</h2>
+          <p>
+            {tr(
+              locale,
+              "Product category, physical form, flavor, brand country, manufacturing site, lifecycle status, and country-specific market status are stored as independent fields.",
+            )}
+          </p>
+          <div className="about-links">
+            <Link href="/categories">
+              {tr(locale, "View classification")} <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+            <Link href="/products/template">
+              {tr(locale, "View record schema")} <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

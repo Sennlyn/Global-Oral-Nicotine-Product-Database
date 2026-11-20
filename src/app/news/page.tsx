@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import NewsPageClient from "./news-page-client";
 
 export const metadata: Metadata = {
-  title: "Product & regulatory updates | GONPD",
-  description: "Browse source-linked official product announcements and regulatory updates in chronological order.",
+  title: "Product & regulatory updates",
+  description: "Official oral nicotine product announcements and regulatory decisions with primary sources.",
 };
 
 export default function NewsPage() {

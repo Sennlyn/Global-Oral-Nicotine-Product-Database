@@ -1,1 +1,37 @@
-export function OralNicotineMark({className}:{className?:string}) {return <svg className={className} viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M31.8 7.9A17 17 0 1 0 36.7 23" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/><path d="M11 15.2 23.8 10c2.1-.8 3.5.1 4.2 2.2l3.3 10.2c.6 1.9-.2 3.4-2.1 4.2l-12.8 5.2c-2.1.8-3.6-.1-4.2-2.2L8.9 19.4c-.6-1.9.2-3.4 2.1-4.2Z" fill="currentColor" fillOpacity=".09" stroke="currentColor" strokeWidth="1.9"/><path d="m12 18 13.3-5.4M15 28l13.3-5.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/><path d="m17 22 5-2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><circle cx="34" cy="10" r="3" fill="currentColor"/></svg>;}
+export function OralNicotineMark({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect
+        x="3"
+        y="3"
+        width="26"
+        height="26"
+        rx="8"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      <rect
+        x="9.5"
+        y="10.25"
+        width="13"
+        height="11.5"
+        rx="3.75"
+        transform="rotate(-14 16 16)"
+        fill="currentColor"
+        fillOpacity="0.1"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <line
+        x1="12.6"
+        y1="16.85"
+        x2="19.4"
+        y2="15.15"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <circle cx="24" cy="8" r="1.9" fill="currentColor" />
+    </svg>
+  );
+}
