@@ -22,16 +22,16 @@ export function Footer() {
 
           <div className="footer-links">
             <div>
-              <strong>{tr(locale, "Explore")}</strong>
+              <strong>{tr(locale, "Brands & Catalog")}</strong>
+              <Link href="/brands">{tr(locale, "Brands")}</Link>
               <Link href="/products">{tr(locale, "Products")}</Link>
-              <Link href="/categories">{tr(locale, "Categories")}</Link>
-              <Link href="/formats">{tr(locale, "Formats")}</Link>
+              <Link href="/compare">{tr(locale, "Compare")}</Link>
             </div>
             <div>
-              <strong>{tr(locale, "Database")}</strong>
-              <Link href="/brands">{tr(locale, "Brands")}</Link>
+              <strong>{tr(locale, "Taxonomy")}</strong>
+              <Link href="/categories">{tr(locale, "Categories")}</Link>
+              <Link href="/formats">{tr(locale, "Formats")}</Link>
               <Link href="/countries">{tr(locale, "Countries")}</Link>
-              <Link href="/compare">{tr(locale, "Compare")}</Link>
             </div>
             <div>
               <strong>{tr(locale, "Project")}</strong>
@@ -56,7 +56,7 @@ export function Footer() {
                 ? "全球口含尼古丁产品数据库"
                 : "Global Oral Nicotine Product Database"}
             </span>
-            <span>{tr(locale, "Version 3.0.0")}</span>
+            <span>{tr(locale, "Version 3.1.1")}</span>
           </div>
         </div>
       </div>

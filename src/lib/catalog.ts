@@ -1,3 +1,4 @@
+import { FEATURED_BRAND_SEQUENCE } from "@/data/brand-order";
 import { brands, manufacturers, products } from "@/data/products";
 import { resolveCategoryId } from "@/data/categories";
 import { resolveFormatId } from "@/data/formats";
@@ -6,6 +7,19 @@ import { countryForBrand } from "@/data/countries";
 import { hasVariantImage } from "@/lib/product-image-policy";
 import { productMatchesMarketListingStatus } from "@/lib/market-listings";
 import { tr, type Locale } from "@/lib/i18n";
+
+function featuredRank(product: Product): [number, number, number, number] {
+  const isHistorical = product.recordKind === "historical" || product.status === "discontinued";
+  const category = resolveCategoryId(product.categoryId);
+  const isTobacco = category === "oral-smokeless-tobacco";
+  const isNrtBrand = product.brandId === "nicorette" || product.brandId === "nicotinell";
+  const tierScore = isHistorical ? 3 : isTobacco ? 2 : isNrtBrand ? 1 : 0;
+  const brandIndex = FEATURED_BRAND_SEQUENCE.indexOf(product.brandId);
+  const brandScore = brandIndex === -1 ? 999 : brandIndex;
+  const photoScore = hasVariantImage(product) ? 0 : 1;
+  const activeScore = product.status === "active" ? 0 : product.status === "unknown" ? 1 : 2;
+  return [tierScore, brandScore, photoScore, activeScore];
+}
 
 export type ProductQuery = {
   query?: string;
@@ -70,7 +84,16 @@ export function searchProducts(filters: ProductQuery, records: Product[] = produ
       (!filters.recordKind || (product.recordKind ?? "current") === filters.recordKind) &&
       (!filters.marketStatus || productMatchesMarketListingStatus(product, filters.marketStatus, filters.market));
   });
-  return matches.sort((a, b) => filters.sort === "name-desc" ? b.productName.localeCompare(a.productName) : a.productName.localeCompare(b.productName));
+  return matches.sort((a, b) => {
+    if (filters.sort === "name-desc") return b.productName.localeCompare(a.productName);
+    if (filters.sort === "name-asc") return a.productName.localeCompare(b.productName);
+    const ra = featuredRank(a);
+    const rb = featuredRank(b);
+    for (let i = 0; i < ra.length; i += 1) {
+      if (ra[i] !== rb[i]) return ra[i] - rb[i];
+    }
+    return a.productName.localeCompare(b.productName);
+  });
 }
 
 export function specificationRows(spec: ProductSpecification, locale: Locale = "en"): { label: string; value: string }[] {

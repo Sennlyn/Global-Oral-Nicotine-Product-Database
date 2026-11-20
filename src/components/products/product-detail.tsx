@@ -105,7 +105,13 @@ export function ProductDetail({ product }: { product: Product }) {
 
   return (
     <div className="container page-shell">
-      <Breadcrumb items={[{ label: "Products", href: "/products" }, { label: product.productName }]} />
+      <Breadcrumb
+        items={[
+          { label: "Brands", href: "/brands" },
+          ...(brand ? [{ label: brand.name, href: `/brands/${brand.slug}` }] : []),
+          { label: product.productName },
+        ]}
+      />
 
       <div className="record-head">
         <div className="record-image">

@@ -3,7 +3,8 @@
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { CategoryCard } from "@/components/categories/category-card";
 import { FormatCard } from "@/components/formats/format-card";
-import { categories, resolveCategoryId } from "@/data/categories";
+import { resolveCategoryId } from "@/data/categories";
+import { orderedCategories } from "@/lib/brands";
 import { formatGroups, formats, resolveFormatId } from "@/data/formats";
 import { products } from "@/data/products";
 import { tr } from "@/lib/i18n";
@@ -18,9 +19,8 @@ export default function CategoriesPage() {
 
       <div className="page-heading">
         <h1>{tr(locale, "Classification")}</h1>
-        <p>{tr(locale, "Product categories and physical forms are tracked as independent dimensions.")}</p>
         <div className="page-jump-links">
-          <a href="#categories">{tr(locale, "Product categories")} ({categories.length})</a>
+          <a href="#categories">{tr(locale, "Product categories")} ({orderedCategories.length})</a>
           <a href="#formats">{tr(locale, "Physical forms")} ({formats.length})</a>
         </div>
       </div>
@@ -28,7 +28,7 @@ export default function CategoriesPage() {
       <section id="categories" className="taxonomy-section">
         <h2 className="section-subhead">{tr(locale, "Product categories")}</h2>
         <div className="category-grid">
-          {categories.map((category) => {
+          {orderedCategories.map((category) => {
             const count = products.filter(
               (item) => resolveCategoryId(item.categoryId) === category.id,
             ).length;

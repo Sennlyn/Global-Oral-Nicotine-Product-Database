@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowRight, Search, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { brandDirectoryEntries, currentOralNicotineBrands } from "@/lib/brands";
 import { useLanguage } from "@/components/layout/language-provider";
 import { tr } from "@/lib/i18n";
 
@@ -37,6 +39,26 @@ export function GlobalSearch() {
     }
   }, [open]);
 
+  const matchedBrands = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return currentOralNicotineBrands.slice(0, 6);
+    return brandDirectoryEntries
+      .filter((entry) => {
+        const text = [
+          entry.brand.name,
+          entry.brand.parentCompany,
+          entry.country.name.en,
+          entry.country.name.zh,
+          ...entry.formats.flatMap((f) => [f.name.en, f.name.zh]),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return text.includes(q);
+      })
+      .slice(0, 6);
+  }, [query]);
+
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = query.trim();
@@ -46,7 +68,12 @@ export function GlobalSearch() {
 
   function isOutsideDialog(event: React.PointerEvent<HTMLDialogElement>, dialog: HTMLDialogElement) {
     const r = dialog.getBoundingClientRect();
-    return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+    return (
+      event.clientX < r.left ||
+      event.clientX > r.right ||
+      event.clientY < r.top ||
+      event.clientY > r.bottom
+    );
   }
 
   return (
@@ -74,7 +101,12 @@ export function GlobalSearch() {
           }
         }}
         onPointerUp={(event) => {
-          if (!("closedBy" in HTMLDialogElement.prototype) && dialogRef.current && pressedOutsideRef.current && isOutsideDialog(event, dialogRef.current)) {
+          if (
+            !("closedBy" in HTMLDialogElement.prototype) &&
+            dialogRef.current &&
+            pressedOutsideRef.current &&
+            isOutsideDialog(event, dialogRef.current)
+          ) {
             setOpen(false);
           }
           pressedOutsideRef.current = false;
@@ -86,13 +118,48 @@ export function GlobalSearch() {
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={tr(locale, "Search products, brands, flavors...")}
+            placeholder={tr(locale, "Search brands, products, or mg...")}
             aria-label={tr(locale, "Search catalog")}
           />
-          <button type="button" onClick={() => setOpen(false)} aria-label={tr(locale, "Close search")}>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label={tr(locale, "Close search")}
+          >
             <X size={18} aria-hidden="true" />
           </button>
         </form>
+
+        {matchedBrands.length > 0 && (
+          <div className="search-dialog-brands">
+            <p className="search-dialog-label">
+              {query.trim()
+                ? tr(locale, "Matching brands")
+                : tr(locale, "Oral nicotine brands")}
+            </p>
+            <div className="search-dialog-brand-list">
+              {matchedBrands.map((entry) => (
+                <Link
+                  key={entry.brand.id}
+                  href={`/brands/${entry.brand.slug}`}
+                  className="search-dialog-brand-item"
+                  onClick={() => setOpen(false)}
+                >
+                  <div>
+                    <strong>{entry.brand.name}</strong>
+                    <span>
+                      {entry.formats.map((f) => f.name[locale]).join(" · ")} ·{" "}
+                      {entry.products.length}{" "}
+                      {locale === "zh" ? "款规格" : "variants"}
+                    </span>
+                  </div>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="search-dialog-footer">
           <button
             type="button"

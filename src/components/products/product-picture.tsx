@@ -3,6 +3,7 @@
 import type { Product } from "@/types/catalog";
 import { useId, useState } from "react";
 import { formats, resolveFormatId } from "@/data/formats";
+import { categories, resolveCategoryId } from "@/data/categories";
 import { publicAssetPath } from "@/lib/public-path";
 import { useLanguage } from "@/components/layout/language-provider";
 import { hasVariantImage } from "@/lib/product-image-policy";
@@ -15,6 +16,7 @@ export function ProductPicture({ product, lazy = false }: { product: Product; la
 
   if (!hasVariantImage(product) || failedSource === product.productImage) {
     const format = formats.find((item) => item.id === resolveFormatId(product.formatId));
+    const category = categories.find((item) => item.id === resolveCategoryId(product.categoryId));
     const strength =
       product.nicotine?.nicotineStrengthMg !== undefined
         ? `${product.nicotine.nicotineStrengthMg} mg`
@@ -24,7 +26,7 @@ export function ProductPicture({ product, lazy = false }: { product: Product; la
             ? `${product.nicotine.nicotinePerGram} mg/g`
             : product.nicotine?.strengthLabel && product.nicotine.strengthLabel !== "unknown"
               ? product.nicotine.strengthLabel
-              : (format?.name[locale] ?? product.brandId.toUpperCase());
+              : (category?.name[locale] ?? product.brandId.toUpperCase());
 
     return (
       <div className="image-placeholder specimen-slate">

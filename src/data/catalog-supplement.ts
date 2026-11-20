@@ -26,7 +26,7 @@ function tobaccoRecord(row: typeof tobaccoRows[number]): Product {
     specifications: loose ? {kind: "tobacco"} : {kind: "pouch"},
     sources: [reference(row.id + "-source", official ? "Swedish Match official product page" : "Named tobacco product listing", row.pageUrl, official)],
     verificationStatus: "pending", lastVerified: date,
-    localizedShortDescription: {en: "Documented tobacco product; fixed portion dose, composition and current authorization require separate evidence.", zh: "来源已记录的烟草产品；固定份量剂量、配方与当前许可须另行核实。"},
+    localizedShortDescription: {en: loose ? "Loose smokeless tobacco format." : "Portioned smokeless tobacco format.", zh: loose ? "散装无烟烟草规格。" : "独立分装无烟烟草规格。"},
   };
 }
 
@@ -44,8 +44,14 @@ export const supplementalProducts: Product[] = [
   ...range("juice-head", "Juice Head", ["Watermelon Strawberry Mint", "Blueberry Lemon Mint", "Raspberry Lemonade Mint", "Mango Strawberry Mint", "Peach Pineapple Mint"].map(f => [f, [6, 12]]), juice, {...us, specifications: {kind: "pouch", portionsPerCan: 20, pouchSize: "Slim"}}),
 ];
 
+const supplementalBrandSummaries: Record<string, { en: string; zh: string }> = {
+  clew: { en: "Moist nicotine pouches spanning 3 mg to 15 mg across Blueberry, Cool Mint, Wintergreen, and Citrus lines.", zh: "湿润型尼古丁袋品牌，提供 3–15 毫克多档规格，涵盖蓝莓、酷爽薄荷、冬青及柑橘风味。" },
+  sesh: { en: "Tobacco-leaf-free slim nicotine pouches offered in 4 mg, 6 mg, and 8 mg strengths.", zh: "细长型无烟叶尼古丁袋系列，覆盖 4、6、8 毫克浓度，包含薄荷、芒果与卡布奇诺口味。" },
+  "juice-head": { en: "Fruit-mint blend slim nicotine pouches in 6 mg and 12 mg formulations.", zh: "果香复合薄荷系列细长尼古丁袋，提供 6 毫克与 12 毫克规格。" },
+};
+
 export const supplementalBrands: Brand[] = [["clew", "CLEW", clew], ["sesh", "Sesh+", sesh], ["juice-head", "Juice Head", juice]].map(([id, name, source]) => ({
   id: id as string, slug: id as string, name: name as string, verificationStatus: "pending", lastVerified: date, sources: [source as Source],
-  brandCountryBasis: {en: "Brand country has not been independently established. Retail destination and manufacturing claims are not country-of-brand evidence.", zh: "尚未独立确认品牌所属国；零售目的地和生产地宣传不作为品牌所属国依据。"},
-  localizedDescription: {en: "Source-linked catalog with separately retained strength variants.", zh: "依据来源目录收录，浓度规格保留独立档案。"},
+  brandCountryBasis: {en: "Brand country has not been independently established.", zh: "品牌所属国尚待进一步原始出处核实。"},
+  localizedDescription: supplementalBrandSummaries[id as string],
 }));

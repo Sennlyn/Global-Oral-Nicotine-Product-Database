@@ -35,6 +35,7 @@ const refs = {
   nicotinell: source("nicotinell-medicines-20261009", "emc: Nicotinell medicine records", "https://www.medicines.org.uk/emc/search?q=Nicotinell", "manufacturer"),
   historical: source("historical-snus-paper-2008", "Stepanov et al. (2008): New and traditional smokeless tobacco", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2892835/", "scientific", "Named test-market products sampled for the 2008 publication. Historical formulation and measurements must not be treated as today's pack specifications. / 2008 年论文所采集的具名试销产品；历史配方及测量不作为今天的包装规格。"),
   arivaFDA: source("ariva-stonewall-nse-20261009", "FDA: products receiving NSE orders and named enforcement records", "https://www.fda.gov/tobacco-products/market-and-distribute-tobacco-product/marketed-tobacco-products-receive-nse", "regulator"),
+  arivaStonewallDiscontinued: source("ariva-stonewall-discontinued-20261009", "Star Scientific: December 2012 SEC Form 8-K announcing Ariva and Stonewall discontinuation", "https://www.sec.gov/Archives/edgar/data/776008/000114420412068279/v330419_8k.htm", "manufacturer"),
   stonewallSEC: source("stonewall-sec-2011", "Star Scientific 2010 Form 10-K: Stonewall blends introduced in 2007", "https://www.sec.gov/Archives/edgar/data/776008/000095012311025988/c14074e10vk.htm", "manufacturer"),
   niquitin: source("niquitin-hpra-withdrawn", "HPRA Ireland: NiQuitin Strips Mint 2.5 mg withdrawn medicine", "https://www.hpra.ie/find-a-medicine/for-human-use/withdrawn-medicines/details/25393", "regulator"),
   oliverUK: source("oliver-uk-assortment-20261009", "Oliver Twist: UK chewing tobacco bits assortment", "https://oliver-twist.dk/en/the-assortment/", "official-brand"),
@@ -45,10 +46,7 @@ const refs = {
 };
 
 const slugify = (name: string) => name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const researchNotes = {
-  en: "Product identity is documented in the linked source. Commercial listings and historical mentions do not establish present regulatory authorization. Unconfirmed parameters remain blank. No exact variant image has been verified for this added record; no substitute packaging image is used.",
-  zh: "所列来源记录了该产品身份。购物网站展示或历史记载不等于已确认当前销售许可。未核实的参数留空；本次尚未核对到该具体规格的实物图片，不使用其他款式包装图替代。",
-};
+const researchNotes: Product["researchNotes"] = undefined;
 
 export function pouch(brandId: string, brandName: string, flavor: string, strength: number | undefined, reference: Source, options: Partial<Product> = {}): Product {
   const productName = `${brandName} ${flavor}${strength === undefined ? "" : ` ${strength} mg`}`;
@@ -60,8 +58,8 @@ export function pouch(brandId: string, brandName: string, flavor: string, streng
     tobaccoFree: true, containsTobacco: false, deliveryRoute: ["buccal", "gingival"], productTechnology: ["pouch-matrix"],
     specifications: { kind: "pouch" }, sources: [reference], verificationStatus: "pending", lastVerified: reviewed,
     localizedShortDescription: {
-      en: `${flavor}${strength === undefined ? "; numeric strength not established" : `; ${strength} mg nicotine per pouch`}. See linked evidence and unconfirmed fields.`,
-      zh: `${flavor}${strength === undefined ? "；尚未确认数值强度" : `；每袋标称尼古丁 ${strength} 毫克`}。产品依据和未确认字段见详情。`,
+      en: strength === undefined ? `${flavor} · Nicotine pouch` : `${flavor} · ${strength} mg per pouch`,
+      zh: strength === undefined ? `${flavor} · 尼古丁袋` : `${flavor} · 每袋 ${strength} 毫克`,
     }, researchNotes, ...options,
   };
 }
@@ -216,20 +214,21 @@ const historicalExtra = [
   ...["Regular", "Cinnamon", "Menthol"].map(f => historicalPouch("skoal", `Skoal Dry ${f}`, f)),
   ...["Original", "Green"].map(f => historicalPouch("taboka", `Taboka ${f}`, f)),
   ...["Cinnamon", "Mint", "Java", "Citrus"].map(flavor => oralProduct("ariva", `Ariva ${flavor}`, "tablet", { kind: "tablet" }, refs.arivaFDA, {
-    categoryId: "oral-smokeless-tobacco", subcategory: "Dissolvable Tobacco", recordKind: "historical", markets: ["united-states"],
-    containsTobacco: true, tobaccoFree: false, flavor: { name: flavor },
-    recordContext: { en: "Named historical dissolvable tobacco variant in FDA NSE/enforcement records from 2014–2015. No present availability or exact pack photo established.", zh: "FDA 2014—2015 年 NSE／执法记录中的具名历史可溶烟草。未确认当前供应或对应包装照片。" },
+    categoryId: "oral-smokeless-tobacco", subcategory: "Dissolvable Tobacco", recordKind: "historical", status: "discontinued", markets: ["united-states"],
+    containsTobacco: true, tobaccoFree: false, flavor: { name: flavor }, sources: [refs.arivaFDA, refs.arivaStonewallDiscontinued],
+    recordContext: { en: "Discontinued Star Scientific dissolvable tobacco tablet cited in FDA enforcement and December 2012 SEC closure records.", zh: "已停产的 Star Scientific 可溶烟草片剂，载于 FDA 执法及 2012 年 12 月 SEC 停产公告。" },
   })),
   ...["Natural", "Wintergreen"].map(flavor => oralProduct("stonewall", `Stonewall ${flavor}`, "tablet", { kind: "tablet" }, refs.stonewallSEC, {
-    categoryId: "oral-smokeless-tobacco", subcategory: "Dissolvable Tobacco", recordKind: "historical", markets: ["united-states"],
-    containsTobacco: true, tobaccoFree: false, flavor: { name: flavor },
-    recordContext: { en: "Star Scientific's 2010 annual report documents this dissolvable blend. Current availability and exact pack photo are not established.", zh: "Star Scientific 2010 年年报记录该可溶烟草口味；未确认当前供应和对应包装照片。" },
+    categoryId: "oral-smokeless-tobacco", subcategory: "Dissolvable Tobacco", recordKind: "historical", status: "discontinued", markets: ["united-states"],
+    containsTobacco: true, tobaccoFree: false, flavor: { name: flavor }, sources: [refs.stonewallSEC, refs.arivaStonewallDiscontinued],
+    recordContext: { en: "Discontinued Star Scientific dissolvable tobacco tablet introduced in 2007 and ended in December 2012.", zh: "已停产的 Star Scientific 可溶烟草片剂（2007 年推出，2012 年 12 月终止生产）。" },
   })),
   oralProduct("niquitin", "NiQuitin Strips Mint 2.5 mg", "film", { kind: "film" }, refs.niquitin, {
     subcategory: "Nicotine replacement oral film", recordKind: "historical", markets: ["ireland"], flavor: { name: "Mint" },
+    containsTobacco: false, tobaccoFree: true,
     nicotine: { nicotineStrengthMg: 2.5, nicotinePerUnit: 2.5, nicotineStrength: "2.5 mg per orodispersible film" },
     physicalFormDetails: { shape: "strip", unitization: "pre-portioned", useMode: "dissolution" },
-    recordContext: { en: "Listed in HPRA Ireland's withdrawn-medicines directory. Withdrawal in Ireland does not establish global discontinuation. No verified exact product image.", zh: "载于爱尔兰 HPRA 已撤回药品目录；该市场撤回不等于全球停产。尚未核实对应产品照片。" },
+    recordContext: { en: "Listed in HPRA Ireland's withdrawn-medicines directory.", zh: "载于爱尔兰 HPRA 已撤回药品目录。" },
   }),
 ];
 
@@ -244,6 +243,7 @@ const oliver = ["Original", "Tropical", "Black", "Royal", "Arctic", "Frosted", "
 });
 const toothpicks = ["Cinnamon", "Original Flavor", "Tobacco Flavor", "Winter Ice"].map(flavor => oralProduct("pixotine", `Pixotine ${flavor} (15 nicotine toothpicks)`, "stick", { kind: "other", attributes: { "Picks per pack": "15", "Carrier": "Toothpick; not a dissolving tobacco stick" } }, refs.pixotine, {
   categoryId: "other-oral-nicotine", subcategory: "Nicotine-infused toothpick", markets: ["united-states"], flavor: { name: flavor },
+  containsTobacco: false, tobaccoFree: true,
   physicalFormDetails: { shape: "stick", unitization: "pre-portioned", useMode: "placement" }, deliveryRoute: ["oral-mucosal"],
 }));
 
@@ -300,9 +300,46 @@ const brandRows: [string, string, Source][] = [
   ...otherEuropeanRows.map(([id, name, , reference]) => [id, name, reference] as [string, string, Source]),
   ...new Map(allIndiaRows.map(([id, name]) => [id, [id, name.replace(/ (Plain Chewing Tobacco|Gutkha \/ Gutkha-like Tobacco|Companion Tobacco for Pan Masala|Pan Masala with Companion Tobacco|Gutkha-like Tobacco)$/, ""), refs.india] as [string, string, Source]])).values(),
 ];
+const brandDescriptions: Record<string, { en: string; zh: string }> = {
+  on: { en: "Mini dry tobacco-free nicotine pouches offered in 2 mg, 4 mg, and 8 mg across Mint, Citrus, Coffee, and Original.", zh: "干爽型迷你无烟叶尼古丁袋品牌，涵盖 2、4、8 毫克三档浓度及薄荷、柑橘、咖啡等风味。" },
+  rogue: { en: "Tobacco-leaf-free nicotine pouches spanning 3 mg, 6 mg, and slim moist Max lines up to 15 mg.", zh: "无烟叶尼古丁袋系列，覆盖 3、6 毫克标准规格及最高 15 毫克 Slim 湿润 Max 系列。" },
+  lucy: { en: "U.S. modern oral nicotine portfolio featuring Slim pouches, capsule-burst Breakers pouches, and 2–6 mg nicotine gums.", zh: "美国新型口含尼古丁品牌，涵盖 Slim 袋装、内嵌爆珠的 Breakers 系列及 2–6 毫克尼古丁口香糖。" },
+  zone: { en: "Slim tobacco-leaf-free pouches in 6 mg, 9 mg, and select 3/12 mg variants across mint, citrus, spice, and tobacco profiles.", zh: "细长型无烟叶尼古丁袋系列，主力覆盖 6 毫克与 9 毫克，提供薄荷、柑橘、辣味及烟草风味。" },
+  fre: { en: "Multi-strength tobacco-free nicotine pouches ranging from 3 mg to 15 mg in standard cans and Mega Pack formats.", zh: "跨 3 至 15 毫克五档强度的无烟叶尼古丁袋品牌，包含标准罐及 Mega Pack 大包装系列。" },
+  alp: { en: "U.S. tobacco-leaf-free pouch brand covering 3 mg, 6 mg, 9 mg, and 12 mg mint and fruit profiles.", zh: "无烟叶尼古丁袋品牌，覆盖 3、6、9 及 12 毫克多档强度及薄荷与果味风味线。" },
+  "grizzly-pouches": { en: "Tobacco-leaf-free pouch line under the Grizzly name across 6 mg to 15 mg Mint, Wintergreen, Original, and Southern variants.", zh: "Grizzly 旗下无烟叶尼古丁袋系列，提供 6–15 毫克薄荷、冬青、原味与南方风味规格。" },
+  "nordic-spirit": { en: "European tobacco-free nicotine pouch portfolio across Mellow, Regular, Strong, X-Strong, and Max mint and berry lines.", zh: "欧洲无烟叶尼古丁袋主流品牌，囊括 Mellow 至 Max 五级强度及薄荷、浆果风味矩阵。" },
+  loop: { en: "Swedish tobacco-free nicotine pouch brand featuring chili-fruit, mint, and citrus blends in Mini, Slim, and Hyper Strong tiers.", zh: "瑞典无烟叶尼古丁袋品牌，涵盖辣椒青柠、薄荷及柑橘等复合风味，分 Mini、Slim 及 Hyper Strong 强度。" },
+  klint: { en: "All-white slim and max nicotine pouches featuring Arctic Mint, Cola Lime, Honeymelon, and Scandinavian botanical notes.", zh: "全白无烟叶细长尼古丁袋品牌，提供薄荷、可乐青柠、蜜瓜及北欧植物香型。" },
+  nicotinell: { en: "Licensed nicotine replacement therapy line featuring 2 mg and 4 mg medicated chewing gums alongside 1 mg and 2 mg lozenges.", zh: "持牌尼古丁替代（NRT）医药品牌，在售 2/4 毫克药用口香糖及 1/2 毫克含片。" },
+  taboka: { en: "Historical U.S. test-market dry snuff tobacco pouch line in Original and Green flavors.", zh: "美国早期试销型干鼻烟袋装历史品牌，包含原味（Original）与 Green 口味。" },
+  niquitin: { en: "Pharmaceutical NRT oral dissolving film record archived from Ireland's withdrawn-medicines register.", zh: "爱尔兰药监已撤回目录中记载的 2.5 毫克 NRT 尼古丁口腔速溶膜历史记录。" },
+  "oliver-twist": { en: "Traditional spun, rolled chewing tobacco bits available in Classic, Tropical, Arctic, and Wintergreen assortments.", zh: "传统卷制切粒嚼烟（Tobacco Bits）品牌，代表无烟草袋之外的小粒口含烟草形态。" },
+  pixotine: { en: "Birch wood oral toothpicks infused with nicotine in Cinnamon, Original, Tobacco Flavor, and Winter Ice.", zh: "尼古丁浸渍白桦木口含牙签，非烟叶载体，覆盖肉桂、原味、烟草风味与冬冰味。" },
+  ace: { en: "European high-strength tobacco-free nicotine pouches led by Cosmic Cool Mint, Eucalyptus, and citrus series.", zh: "欧洲强效无烟叶尼古丁袋品牌，代表作为 Cosmic Cool Mint、桉树及柑橘系列。" },
+  "skruf-superwhite": { en: "All-white plant-fiber nicotine pouch range from Skruf spanning Freshmint, Berry, and numbered strength grades.", zh: "Skruf 旗下全白植物纤维无烟叶尼古丁袋系列，以 Freshmint 及编号分级体系为特色。" },
+  apres: { en: "Stockholm-styled tobacco-free pouches spanning Ice Tea Peach, Cactus Lime, Cola, and Hypèr Strong editions.", zh: "无烟叶尼古丁袋品牌，聚焦冰茶桃子、仙人掌青柠、可乐等特调香型及高强度版本。" },
+  thor: { en: "European all-white nicotine pouch line featuring Honeymelon Heaven, Mint, and fruit blends.", zh: "欧洲全白无烟叶尼古丁袋品牌，主打蜜瓜、薄荷及复合果香风味。" },
+};
+const indiaSubZh: Record<string, string> = {
+  "Packaged plain tobacco": "包装原味咀嚼烟草",
+  Khaini: "Khaini（石灰揉制嚼烟）",
+  "Pan masala with tobacco": "含烟草槟榔粉（Pan masala）",
+  "Gutkha-like tobacco mixture": "Gutkha 类烟草混合物",
+  "Gutkha / gutkha-like tobacco mixture": "Gutkha 类复合烟草",
+  "Companion tobacco for pan masala": "Pan masala 配套烟草",
+};
+const indiaBrandDesc = (brandId: string) => {
+  const row = allIndiaRows.find(([id]) => id === brandId);
+  const sub = row?.[2] ?? "Smokeless tobacco";
+  return {
+    en: `Mumbai 2019 smokeless tobacco surveillance sample (${sub}); archived in the historical research registry.`,
+    zh: `2019 年孟买无烟烟草监测研究采样品牌（${indiaSubZh[sub] ?? sub}），归入历史研究档案。`,
+  };
+};
 export const expandedBrands: Brand[] = brandRows.map(([id, name, reference]) => ({
   id, slug: id, name, sources: [reference], lastVerified: reviewed, verificationStatus: "verified",
   officialWebsite: reference.sourceType === "official-brand" ? reference.sourceUrl : undefined,
-  brandCountryBasis: { en: "Brand country has not been established from the sources reviewed. A sales destination or study location is not a brand-country attribution.", zh: "所查来源尚未确认品牌所属国。销售目的地和研究采样地点不作为品牌所属国依据。" },
-  localizedDescription: { en: "Source-linked oral product identities. Undocumented attributes and current availability are kept separate from evidence of existence.", zh: "依据可追溯来源记录口含产品身份；缺失规格、当前供应与产品曾经存在的证据分开记录。" },
+  brandCountryBasis: { en: "Brand country requires primary headquarters verification.", zh: "品牌所属国尚待进一步原始出处核实。" },
+  localizedDescription: brandDescriptions[id] ?? indiaBrandDesc(id),
 }));

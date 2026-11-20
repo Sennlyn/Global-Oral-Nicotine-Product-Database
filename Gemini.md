@@ -18,7 +18,7 @@
 
 - 线上站点：https://sennlyn.github.io/Global-Oral-Nicotine-Product-Database/
 - 仓库：https://github.com/Sennlyn/Global-Oral-Nicotine-Product-Database（账号 `Sennlyn`）
-- 当前版本：**3.0.0**，763 个产品变体 / 82 个品牌（数据截至 2026-10-19；界面于 2026-11-20 升级至 V3.0.0 苹果硬件画廊与丝滑滚动叙事体系）
+- 当前版本：**3.1.1**，763 个产品变体 / 82 个品牌（数据截至 2026-10-19；2026-11-20 升级至 V3.1.1 极简苹果官网产品陈列与品牌优先四级全站版式）
 - 它是**信息资源，不是商店**；价值在于准确、可追溯、中立，不在记录数量。
 
 **收录范围：** 尼古丁袋、尼古丁口含膜、尼古丁口香糖与糖果、含片/片剂等固体形态、口含烟草（snus、湿鼻烟、咀嚼烟等）、其他口含尼古丁产品。
@@ -120,6 +120,7 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 - [x] 清除 4 个 lint 警告（`categories/[slug]/page.tsx`、`formats/[slug]/page.tsx` 与 `data/products.ts` 中未使用代码）
 - [x] V2.0.0 改版：简约黑白+深绿设计、5 项导航、统一「口含」术语、去掉防御性表述
 - [x] V3.0.0 改版：苹果风高净度画廊（`#F5F5F7`/`#FFFFFF` + 透明抠图专属深墨 `#0A0B0A` 粘滞展台）、原生 CSS Scroll-Driven 视差、无图条目排版标牌与 Tech-Specs 参数详情页
+- [x] V3.1.0/3.1.1 内容与版式推倒重做：以全部口含尼古丁品牌优先（22 个消费/研发 + 2 个医药 NRT），传统口含烟草（7 个）与已停售/历史研究档案（51 个）收束至底部三栏索引与独立档案区；剥离全部累赘解释文字与 AI 卡片堆叠感，重构 Apple 官网式横向产品架、2-Up 旗舰大陈列台、四列纯图素雅品牌矩阵；修正 `Ariva`/`Stonewall`/`HUABAO`/`NiQuitin`/`Pixotine` 数据并清理全库防御文案
 - [ ] 为仍用占位图的约 347 个变体找到匹配图片（约 416 个已有匹配图）
 - [ ] 把 `pending` 记录用一手来源核实并补全规格
 - [ ] 确认约 58 个归属未确认的品牌国家
@@ -129,4 +130,4 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 ## 当前状态
 
-- **2026-11-20（V3.0.0）：** 在分支 `gemini/redesign-2026-11-20` 完成 V3.0.0 苹果风改版与丝滑滚动体验升级（覆盖 `globals.css`、`page.tsx`、`header.tsx`、`footer.tsx`、`oral-nicotine-mark.tsx`、`scroll-choreography.tsx`、`product-picture.tsx`、`compare/page.tsx`、`i18n.ts`），同步更新 `package.json`、`README.md`、`DESIGN.md` 与 `scripts/research/redesign-v3-2026-11-20.md`。已完成自动化校验与实机多页面截图修补；待用户预览确认后决定是否合并推送 `main`。
+- **2026-11-20（V3.1.1）：** 在分支 `gemini/brand-first-v3-2026-11-20` 按 Apple 官网硬件画廊节奏进一步去繁就简、推倒重构全站内容与版式：删除首页与列表页全部冗余解释文案和卡片标签气泡堆砌；将首页重构为极简首屏 + 11 品牌横向产品架（Apple Shelf）+ 2-Up 旗舰硬件大展台（`ZYN` 深墨 / `VELO` / `HUABAO` / `on! PLUS`）+ 四列精简纯图品牌矩阵（仅留名称与单行规格）+ 粘滞剂型对比区 + 三栏紧凑文字索引（传统烟草／分类／历史档案）+ 时间线与地图；`/brands` 与 `/brands/[slug]`、`/categories`、`/countries` 同步精简化；`package.json` 与页脚升级至 `3.1.1`。待全套验证通过后供用户本地审阅。

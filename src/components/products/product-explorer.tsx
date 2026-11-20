@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { ArrowRightLeft, ChevronDown, Grid2X2, List, Search } from "lucide-react";
 import { categories, resolveCategoryId } from "@/data/categories";
 import { formats, resolveFormatId } from "@/data/formats";
-import { brands, products } from "@/data/products";
+import { products } from "@/data/products";
+import { brandDirectoryEntries } from "@/lib/brands";
 import { countryProfiles } from "@/lib/countries";
 import { searchProducts, type ProductQuery } from "@/lib/catalog";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -193,7 +194,10 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
                 name="brand"
                 label="Brand"
                 value={initial.brand}
-                options={brands.map((item) => ({ value: item.id, label: item.name }))}
+                options={brandDirectoryEntries.map((entry) => ({
+                  value: entry.brand.id,
+                  label: entry.brand.name,
+                }))}
               />
               <FilterSelect
                 locale={locale}
@@ -326,6 +330,51 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
           </div>
         </form>
 
+        <div className="brands-format-pills explorer-quick-pills" role="navigation" aria-label={tr(locale, "Quick jump")}>
+          <button
+            type="button"
+            className={`hero-jump-chip${!initial.containsTobacco && !initial.recordKind && !initial.imageStatus && !selectedCategory ? " is-selected" : ""}`}
+            onClick={() => router.push("/products")}
+          >
+            {locale === "zh" ? "全部规格" : "All products"}
+          </button>
+          <button
+            type="button"
+            className={`hero-jump-chip${initial.containsTobacco === "false" && initial.recordKind !== "historical" ? " is-selected" : ""}`}
+            onClick={() => router.push("/products?containsTobacco=false&recordKind=current")}
+          >
+            {locale === "zh" ? "现行无烟草口含尼古丁" : "Active Oral Nicotine"}
+          </button>
+          <button
+            type="button"
+            className={`hero-jump-chip${initial.imageStatus === "exact" ? " is-selected" : ""}`}
+            onClick={() => router.push("/products?imageStatus=exact")}
+          >
+            {locale === "zh" ? "仅看有匹配实拍图" : "Verified Photos Only"}
+          </button>
+          <button
+            type="button"
+            className={`hero-jump-chip${selectedCategory === "nicotine-films" ? " is-selected" : ""}`}
+            onClick={() => router.push("/products?category=nicotine-films")}
+          >
+            {locale === "zh" ? "口含膜" : "Oral Films"}
+          </button>
+          <button
+            type="button"
+            className={`hero-jump-chip${selectedCategory === "oral-smokeless-tobacco" && initial.recordKind !== "historical" ? " is-selected" : ""}`}
+            onClick={() => router.push("/products?category=oral-smokeless-tobacco&recordKind=current")}
+          >
+            {locale === "zh" ? "传统口含烟草" : "Oral Tobacco"}
+          </button>
+          <button
+            type="button"
+            className={`hero-jump-chip${initial.recordKind === "historical" ? " is-selected" : ""}`}
+            onClick={() => router.push("/products?recordKind=historical")}
+          >
+            {locale === "zh" ? "已停售与历史档案" : "Historical Archive"}
+          </button>
+        </div>
+
         <div className="results-controls">
           <div className="family-display-control">
             <label>
@@ -351,13 +400,14 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
             <label>
               <span>{tr(locale, "Sort")}</span>
               <select
-                defaultValue={initial.sort ?? "name-asc"}
+                defaultValue={initial.sort ?? "featured"}
                 onChange={(event) => {
                   const params = new URLSearchParams(window.location.search);
                   params.set("sort", event.target.value);
                   navigate(params);
                 }}
               >
+                <option value="featured">{tr(locale, "Recommended · Oral Nicotine First")}</option>
                 <option value="name-asc">{tr(locale, "Name A–Z")}</option>
                 <option value="name-desc">{tr(locale, "Name Z–A")}</option>
               </select>

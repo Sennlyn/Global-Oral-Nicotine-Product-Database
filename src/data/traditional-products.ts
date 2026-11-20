@@ -107,9 +107,18 @@ export const traditionalProducts: Product[] = [
     recordContext: { en: "Historical Original tobacco-coated stick, documented in the 2014 report and introduced in 2011 test markets. Ten sticks are labelled on the pack. It is distinct from Skoal loose moist snuff and oral tobacco pouches.", zh: "2014 年报告收录的历史 Original 烟草涂覆棒，2011 年进入测试市场。包装标注十支；区别于 Skoal 散装湿鼻烟及口含烟草袋。" } }),
 ];
 
+const traditionalDescriptions: Record<string, { en: string; zh: string }> = {
+  copenhagen: { en: "U.S. smokeless moist snuff and portioned tobacco line founded in 1822.", zh: "创立于 1822 年的美国传统湿鼻烟与袋装口含烟草品牌。" },
+  "americas-best-chew": { en: "Traditional American loose-leaf chewing tobacco line (formerly marketed as Red Man).", zh: "美国传统散叶嚼烟品牌（曾用历史名称 Red Man）。" },
+  ariva: { en: "Discontinued U.S. compressed dissolvable tobacco tablet line (Star Scientific, ended Dec 2012).", zh: "已停产的美国压制可溶烟草片剂历史品牌（Star Scientific，2012 年 12 月停产）。" },
+  stonewall: { en: "Discontinued U.S. compressed dissolvable tobacco tablet line (Star Scientific, 2007–2012).", zh: "已停产的美国可溶烟草片剂历史品牌（Star Scientific，2007–2012 年）。" },
+  "camel-oral": { en: "Historical U.S. Camel oral tobacco portfolio encompassing Snus and Orbs/Strips/Sticks dissolvables.", zh: "美国 Camel 历史口含烟草系列档案，包含早期 Snus 袋及 Orbs／Strips／Sticks 可溶形态。" },
+  "marlboro-oral-us": { en: "Historical U.S. test-market Marlboro Snus pouches and tobacco-coated oral sticks.", zh: "美国 Marlboro 历史试销口含烟草档案，涵盖早期 Snus 与烟草涂覆口含棒。" },
+  skoal: { en: "Skoal historical dry snuff pouch and test-market tobacco-coated stick entries.", zh: "Skoal 历史干鼻烟袋与试销烟草涂覆棒研究档案。" },
+};
 function americanBrand(id: string, name: string, manufacturerId: string, sources: Source[], basis: Brand["brandCountryBasis"], formats: string[]): Brand {
   const parentCompanies: Record<string,string> = {copenhagen:"Altria Group, Inc.",skoal:"Altria Group, Inc.","americas-best-chew":"Swedish Match (a Philip Morris International subsidiary)",ariva:"Star Scientific, Inc. (historical)",stonewall:"Star Scientific, Inc. (historical)","camel-oral":"R.J. Reynolds Tobacco Company (historical oral line)","marlboro-oral-us":"Philip Morris USA (historical oral line)"};
-  return { id, slug: id, name, parentCompany:parentCompanies[id], brandCountry: "United States", brandCountryBasis: basis, localizedDescription:{en:"Source-linked oral tobacco profile. Historical product names, manufacturing identity and present market status are recorded separately.",zh:"有来源的口腔烟草品牌档案。历史产品名称、制造主体与当前市场状态分别记录。"}, manufacturerIds: [manufacturerId], categoryIds: ["oral-smokeless-tobacco"], formatIds: formats, marketIds: ["united-states"], sources, lastVerified: reviewed };
+  return { id, slug: id, name, parentCompany:parentCompanies[id], brandCountry: "United States", brandCountryBasis: basis, localizedDescription: traditionalDescriptions[id] ?? { en: "U.S. oral smokeless tobacco brand.", zh: "美国口含无烟烟草品牌档案。" }, manufacturerIds: [manufacturerId], categoryIds: ["oral-smokeless-tobacco"], formatIds: formats, marketIds: ["united-states"], sources, lastVerified: reviewed };
 }
 const historicalBasis = { en: "U.S. affiliation of the oral product line and manufacturer documented in the NCI/CDC report. This does not establish the manufacturing plant or a present sales market.", zh: "按 NCI/CDC 报告所记载的美国口用产品系列及制造主体归属；不据此确定制造工厂或当前销售市场。" };
 export const traditionalBrands: Brand[] = [

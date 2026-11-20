@@ -863,8 +863,8 @@ const brandRecords: Brand[] = [
     countryOfOrigin: "China",
     manufacturerIds: ["huabao-research-institute-reported"],
     localizedDescription: {
-      en: "HUABAO is recorded as a Chinese brand. The project owner identifies Shenzhen Huabao Collaborative Innovation Technology Research Institute Co., Ltd. as manufacturer of NF1.0, NF2.0/AERO and MO; Huabao International's website lists the company among its NGP enterprises. Manufacturing locations are recorded separately for each product, and no sales market is inferred from brand country.",
-      zh: "HUABAO 品牌归属中国。项目提供者确认 NF1.0、NF2.0/AERO 和 MO 的制造商为深圳华宝协同创新技术研究院有限公司；华宝国际官网将该公司列为旗下 NGP 企业。各款产品的生产地分别记录，不根据品牌所属国推断销售市场。",
+      en: "Chinese oral nicotine R&D brand by Shenzhen Huabao Collaborative Innovation Technology Research Institute, spanning oral gel films (NF1.0) and hybrid gel/aero pouches (NF2.0, MO).",
+      zh: "中国深圳华宝协同创新技术研究院研发的口含尼古丁系列，覆盖凝胶口含膜（NF1.0）及膜囊／凝胶微粒复合袋装体系（NF2.0 AERO、MO）。",
     },
     categoryIds: ["nicotine-films", "nicotine-pouches"],
     formatIds: ["film", "pouch"],

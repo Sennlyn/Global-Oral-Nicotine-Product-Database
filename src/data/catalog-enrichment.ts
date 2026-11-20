@@ -23,6 +23,11 @@ export function enrichProduct(record: Product): Product {
   p.subcategory ??= kind === "tobacco" && p.formatId === "pouch" ? "Portion snus" : kind === "gum" ? "Nicotine replacement gum" : kind === "lozenge" ? "Nicotine replacement lozenge" : kind === "tablet" ? "Sublingual nicotine tablet" : kind === "film" ? "Gel oral film" : p.brandId === "huabao" ? (p.productName.includes("AERO") ? "Film-in-pouch" : "Gel-fragment pouch") : kind === "pouch" ? "Tobacco-leaf-free nicotine pouch" : undefined;
   p.nicotine!.strengthLabel ??= p.nicotine?.nicotineStrength;
   if (p.tobaccoFree !== undefined) p.containsTobacco ??= !p.tobaccoFree;
+  if (p.containsTobacco !== undefined) p.tobaccoFree ??= !p.containsTobacco;
+  if ((p.categoryId === "nicotine-pouches" || p.categoryId === "nicotine-films") && p.containsTobacco === undefined) {
+    p.containsTobacco = false;
+    p.tobaccoFree = true;
+  }
   if (p.brandId === "zyn") { p.containsTobacco = false; p.tobaccoFree = true; }
   if (p.containsTobacco === true) {
     p.nicotine!.nicotineSource = "tobacco-material";

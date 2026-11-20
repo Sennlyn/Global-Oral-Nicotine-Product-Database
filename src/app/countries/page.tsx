@@ -24,7 +24,6 @@ export default function CountriesPage() {
 
       <div className="page-heading">
         <h1>{tr(locale, "Countries")}</h1>
-        <p>{tr(locale, "Browse brands and products by documented brand country.")}</p>
       </div>
 
       <HomeCoverageMap locale={locale} />

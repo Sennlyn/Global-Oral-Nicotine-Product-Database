@@ -572,6 +572,31 @@ const zh: Record<string, string> = {
   "A qualifying government listing or sale authorization was not confirmed for this exact product in Sweden. The product and lifecycle record is retained for research.": "瑞典监管清单尚未确认该具体规格。",
   "A qualifying government listing or sale authorization was not confirmed for this exact product in Switzerland. The product and lifecycle record is retained for research.": "瑞士监管清单尚未确认该具体规格。",
   "Classification describes the documented format, packaging and use. Missing values are explicitly marked as not documented in reviewed sources, not zero. Cooling and sweetness are not inferred from flavour names. Strength and unit mass are never copied between different variants. Sources are listed below.": "分类依据产品剂型、包装及使用方式整理，未载明字段不作为零值或推断值展示，详情见来源。",
+
+  // V3.1 Brand-First Architecture & UI labels
+  "Recommended · Oral Nicotine First": "推荐排序 · 口含尼古丁品牌优先",
+  "Search brand, flavor, mg...": "搜索品牌、口味或毫克...",
+  "Search brands, products, or mg...": "搜索品牌、产品或毫克...",
+  "All brands": "全部品牌",
+  "Brands & Catalog": "品牌与目录",
+  "Taxonomy": "分类体系",
+  "Brand directory tiers": "品牌分级导航",
+  "Filter brands": "筛选品牌",
+  "Featured oral nicotine brands": "重点口含尼古丁品牌展示",
+  "Brand groups": "品牌分组切换",
+  "Studio specimen": "棚拍规格样本",
+  "Catalog record": "收录档案规格",
+  "Open product sheet": "查看规格档案",
+  "Inspect specimen": "查看当前规格",
+  "View section": "查看该分区",
+  "Open archive": "进入历史档案",
+  "Filter in catalog": "在产品库筛选全部",
+  "Matching brands": "匹配品牌",
+  "Oral nicotine brands": "口含尼古丁品牌",
+  "Browse brands": "浏览品牌目录",
+  "Flagship oral nicotine": "核心口含尼古丁品牌",
+  "Version 3.1.1": "版本 3.1.1",
+  "Version 3.1.0": "版本 3.1.0",
 };
 
 export function tr(locale: Locale, english: string): string {

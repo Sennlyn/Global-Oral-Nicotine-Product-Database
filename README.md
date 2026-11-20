@@ -1,6 +1,6 @@
 # Global Oral Nicotine Product Database / 全球口含尼古丁产品数据库
 
-V3.0.0 is a source-linked research website for oral nicotine and oral smokeless tobacco products. Each product-country pair records its market status separately; uncertain details are marked pending verification. This is not an e-commerce site.
+V3.1.1 is a source-linked research website organizing 82 oral nicotine and oral smokeless tobacco brands (763 product variants across 422 families) with active oral nicotine brands featured first. Each product-country pair records its market status separately; uncertain details are marked pending verification. This is not an e-commerce site.
 
 ## Stack
 
@@ -51,7 +51,7 @@ src/
 
 `/`, `/products`, `/products/template`, `/products/[slug]`, `/categories`, `/categories/[slug]`, `/formats`, `/formats/[slug]`, `/brands`, `/brands/[slug]`, `/countries`, `/countries/[slug]`, `/news`, `/compare`, `/about`.
 
-Top-level navigation: Products, Categories (includes Physical Forms), Brands, Countries, Updates. Compare is accessible from the Products view; About and Record Schema live in the footer.
+Top-level navigation: Brands, Products, Categories (includes Physical Forms), Countries, Updates. Compare is accessible from the Products and Brand views; About and Record Schema live in the footer.
 
 `/products/template` is a field layout preview and contains no product claim. Dynamic product and brand routes show actual profiles only when matching records have been entered. Unknown slugs return 404.
 
@@ -83,9 +83,13 @@ Physical specifications are a discriminated union selected by `specifications.ki
 4. Keep official product images linked to an `imageSource`; do not create fictional packaging or imagery.
 5. Keep non-oral inhaled cigarettes, vapes, heated tobacco sticks and waterpipe products outside this database.
 
-## V3.0.0 interface status
+## V3.1.1 interface & brand-first architecture
 
-Apple-inspired hardware gallery design system (`#FFFFFF` / `#F5F5F7` light gallery ground + `#0A0B0A` obsidian showcase stage strictly for verified transparent-RGBA cutouts + `#135D43` deep research emerald accent), frosted translucent sticky header, Spotlight search with quick dosage/format jump pills, GPU-composited native CSS scroll-driven choreography (`animation-timeline: view()` / `scroll()` with `IntersectionObserver` progressive fallback and full `prefers-reduced-motion` safety), typographic specimen slates for variants without photographs, and Apple Tech-Specs detail/comparison layouts across English and Simplified Chinese. Search, filtering, sorting, grid/list controls, unified classification (`/categories` + `/formats`), brand and country profiles (with coverage map on both `/` and `/countries`), news updates (`/news`), country-specific market status (`On market` / `Unconfirmed`), and a side-by-side comparison matrix with thumbnail headers are available.
+Keeping the Apple Hardware Gallery visual language (`#FFFFFF` / `#F5F5F7` light gallery ground + `#0A0B0A` obsidian showcase stage strictly for verified transparent-RGBA cutouts + `#135D43` deep research emerald accent), V3.1.1 strips verbose AI-style prose clutter across index views and rebuilds pages around true Apple product-showcase rhythm:
+
+- **Homepage (`/`):** Minimal display hero + horizontal 11-brand hardware shelf + 4 editorial flagship split stages (`ZYN`, `VELO`, `HUABAO`, `on! PLUS`) + 4-column minimalist active oral nicotine brand matrix (photo, name, 1-line spec telemetry only) + obsidian dosage contrast stage + quiet 3-column typographic directory for smokeless tobacco, categories, and historical archives.
+- **Four-Tier Brand Architecture (`src/lib/brands.ts` & `/brands`):** All 82 brands ordered cleanly across Consumer & R&D Oral Nicotine (`22`), Medicated Oral NRT (`2`), Current Oral Smokeless Tobacco (`7`), and Discontinued & Historical Archive (`51`), with format/keyword filters and a compact Mumbai 2019 surveillance index.
+- **Brand Detail (`/brands/[slug]`), Catalog (`/products`) & Categories (`/categories`):** Un-truncated family galleries, `Recommended · Oral Nicotine First` default sorting, brand-direct `⌘K` spotlight matching, concise factual brand profiles without defensive template boilerplate, and source-aligned discontinuation/tobacco metadata.
 
 ## Suggested next phase
 

@@ -10,9 +10,9 @@ import { tr, type Locale } from "@/lib/i18n";
 import { OralNicotineMark } from "@/components/oral-nicotine-mark";
 
 const links = [
+  { href: "/brands", label: "Brands", prefixes: ["/brands"] },
   { href: "/products", label: "Products", prefixes: ["/products", "/compare"] },
   { href: "/categories", label: "Categories", prefixes: ["/categories", "/formats"] },
-  { href: "/brands", label: "Brands", prefixes: ["/brands"] },
   { href: "/countries", label: "Countries", prefixes: ["/countries"] },
   { href: "/news", label: "Updates", prefixes: ["/news"] },
 ];
