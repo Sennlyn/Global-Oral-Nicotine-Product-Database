@@ -49,6 +49,12 @@ export function Footer() {
               "For industry and research reference only. No products are sold here. Nicotine is addictive.",
             )}
           </p>
+          <p className="footer-disclaimer">
+            {tr(
+              locale,
+              "Product images are sourced from the web for research display only and will be removed upon copyright request.",
+            )}
+          </p>
           <div className="footer-meta">
             <span>
               © {new Date().getFullYear()}{" "}
