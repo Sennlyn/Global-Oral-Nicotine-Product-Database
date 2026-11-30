@@ -31,6 +31,8 @@ import type { Product } from "@/types/catalog";
 const SHELF_BRAND_IDS = [
   "zyn",
   "velo",
+  "on",
+  "rogue",
   "on-plus",
   "zimo",
   "zar",
@@ -38,18 +40,25 @@ const SHELF_BRAND_IDS = [
   "loop",
   "klint",
   "apres",
-  "on",
   "lucy",
-  "rogue",
   "nicorette",
 ] as const;
 
 const STAGE_SPECIMEN_SLUGS = [
   "zyn-us-coolmint-1-5mg",
-  "zyn-us-ultra-peppermint-frost-11mg",
+  "on-citrus-4-mg",
+  "velo-plus-mint-6-mg",
+  "rogue-wintergreen-6-mg",
   "on-plus-mint-6mg",
+  "zyn-us-ultra-peppermint-frost-11mg",
+  "fre-mint-12-mg",
+  "velo-bright-spearmint-14-mg",
+  "nordic-spirit-icy-peppermint-max",
+  "lucy-gum-berry-citrus-4-mg",
+  "nicorette-uk-fruit-lozenge-2mg-40",
   "nicorette-uk-microtab-2mg-100",
   "general-sweden-white-portion",
+  "grov-sweden-original-portion",
 ] as const;
 
 type HomeBrandTab = "all-oral" | "consumer" | "films-other" | "nrt";
@@ -103,8 +112,8 @@ export default function Home() {
 
   const zynEntry = useMemo(() => getBrandDirectoryEntry("zyn"), []);
   const veloEntry = useMemo(() => getBrandDirectoryEntry("velo"), []);
-  const zarEntry = useMemo(() => getBrandDirectoryEntry("zar"), []);
-  const onPlusEntry = useMemo(() => getBrandDirectoryEntry("on-plus"), []);
+  const onEntry = useMemo(() => getBrandDirectoryEntry("on"), []);
+  const rogueEntry = useMemo(() => getBrandDirectoryEntry("rogue"), []);
   const zynHeroProduct = useMemo(
     () => products.find((p) => p.slug === "zyn-us-ultra-peppermint-frost-11mg"),
     [],
@@ -113,12 +122,12 @@ export default function Home() {
     () => products.find((p) => p.slug === "velo-plus-mint-6-mg"),
     [],
   );
-  const zarHeroProduct = useMemo(
-    () => products.find((p) => p.slug === "zar-airpouch-fresh-mint-6mg"),
+  const onHeroProduct = useMemo(
+    () => products.find((p) => p.slug === "on-citrus-4-mg"),
     [],
   );
-  const onPlusHeroProduct = useMemo(
-    () => products.find((p) => p.slug === "on-plus-mint-6mg"),
+  const rogueHeroProduct = useMemo(
+    () => products.find((p) => p.slug === "rogue-wintergreen-6-mg"),
     [],
   );
 
@@ -162,7 +171,7 @@ export default function Home() {
           }
         }
       },
-      { rootMargin: "-38% 0px -42% 0px", threshold: 0.1 },
+      { rootMargin: "-34% 0px -46% 0px", threshold: 0.1 },
     );
 
     nodes.forEach((node) => observer.observe(node));
@@ -236,10 +245,10 @@ export default function Home() {
             {locale === "zh" ? (
               <>
                 <span className="hero-phrase">口含尼古丁</span>
-                <span className="hero-phrase">品牌档案。</span>
+                <span className="hero-phrase">全球图鉴</span>
               </>
             ) : (
-              "Oral Nicotine."
+              "Oral Nicotine"
             )}
           </h1>
 
@@ -331,42 +340,42 @@ export default function Home() {
               </Link>
             )}
 
-            {zarHeroProduct && (
-              <Link href="/brands/zar" className="apple-promo-tile is-emerald-wash">
+            {onHeroProduct && (
+              <Link href="/brands/on" className="apple-promo-tile is-white-frame">
                 <div className="apple-promo-copy">
-                  <h2>ZAR AirPouch</h2>
+                  <h2>on!</h2>
                   <p className="tabular">
                     {locale === "zh"
-                      ? `${zarEntry?.strengthRange ? `${zarEntry.strengthRange.min}–${zarEntry.strengthRange.max} mg · ` : ""}${zarEntry?.products.length ?? 0} 款规格 · 口含膜`
-                      : `${zarEntry?.strengthRange ? `${zarEntry.strengthRange.min}–${zarEntry.strengthRange.max} mg · ` : ""}${zarEntry?.products.length ?? 0} variants · Oral Film`}
+                      ? `${onEntry?.strengthRange ? `${onEntry.strengthRange.min}–${onEntry.strengthRange.max} mg · ` : ""}${onEntry?.products.length ?? 0} 款规格 · 袋装`
+                      : `${onEntry?.strengthRange ? `${onEntry.strengthRange.min}–${onEntry.strengthRange.max} mg · ` : ""}${onEntry?.products.length ?? 0} variants · Pouch`}
                   </p>
                   <span className="apple-promo-link">
-                    {locale === "zh" ? "浏览 ZAR AirPouch" : "Explore ZAR AirPouch"}
+                    {locale === "zh" ? "浏览 on!" : "Explore on!"}
                     <ArrowRight size={15} aria-hidden="true" />
                   </span>
                 </div>
                 <div className="apple-promo-stage">
-                  <ProductPicture product={zarHeroProduct} />
+                  <ProductPicture product={onHeroProduct} />
                 </div>
               </Link>
             )}
 
-            {onPlusHeroProduct && (
-              <Link href="/brands/on-plus" className="apple-promo-tile is-white-frame">
+            {rogueHeroProduct && (
+              <Link href="/brands/rogue" className="apple-promo-tile is-emerald-wash">
                 <div className="apple-promo-copy">
-                  <h2>on! PLUS</h2>
+                  <h2>Rogue</h2>
                   <p className="tabular">
                     {locale === "zh"
-                      ? `${onPlusEntry?.strengthRange ? `${onPlusEntry.strengthRange.min}–${onPlusEntry.strengthRange.max} mg · ` : ""}${onPlusEntry?.products.length ?? 0} 款规格 · 美国`
-                      : `${onPlusEntry?.strengthRange ? `${onPlusEntry.strengthRange.min}–${onPlusEntry.strengthRange.max} mg · ` : ""}${onPlusEntry?.products.length ?? 0} variants · United States`}
+                      ? `${rogueEntry?.strengthRange ? `${rogueEntry.strengthRange.min}–${rogueEntry.strengthRange.max} mg · ` : ""}${rogueEntry?.products.length ?? 0} 款规格 · 袋装`
+                      : `${rogueEntry?.strengthRange ? `${rogueEntry.strengthRange.min}–${rogueEntry.strengthRange.max} mg · ` : ""}${rogueEntry?.products.length ?? 0} variants · Pouch`}
                   </p>
                   <span className="apple-promo-link">
-                    {locale === "zh" ? "浏览 on! PLUS" : "Explore on! PLUS"}
+                    {locale === "zh" ? "浏览 Rogue" : "Explore Rogue"}
                     <ArrowRight size={15} aria-hidden="true" />
                   </span>
                 </div>
                 <div className="apple-promo-stage">
-                  <ProductPicture product={onPlusHeroProduct} />
+                  <ProductPicture product={rogueHeroProduct} />
                 </div>
               </Link>
             )}
@@ -420,6 +429,11 @@ export default function Home() {
           <div className="container">
             <div className="obsidian-stage-head" data-scroll-reveal>
               <h2>{locale === "zh" ? "剂型结构对照" : "Dosage & Form"}</h2>
+              <span className="obsidian-stage-count tabular">
+                {locale === "zh"
+                  ? `${stageSpecimens.length} 款透明实拍标本 · 跨形态对照`
+                  : `${stageSpecimens.length} cutout specimens · cross-form`}
+              </span>
             </div>
 
             <div className="obsidian-stage-grid">
@@ -480,7 +494,9 @@ export default function Home() {
                       aria-pressed={isActive}
                     >
                       <div className="obsidian-chapter-top">
-                        <span className="obsidian-chapter-index">0{idx + 1}</span>
+                        <span className="obsidian-chapter-index">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
                         <span className="obsidian-chapter-format">{format?.name[locale]}</span>
                       </div>
                       <h3>{item.productName}</h3>
