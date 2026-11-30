@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { brands } from "@/data/products";
 import { tr } from "@/lib/i18n";
 import { useLanguage } from "@/components/layout/language-provider";
 
@@ -41,7 +42,7 @@ export default function AboutPage() {
           <h2>{locale === "zh" ? "品牌优先级与分级结构" : "Brand-first hierarchy"}</h2>
           <p>
             {locale === "zh"
-              ? "全库将 82 个品牌划分为清晰四层：1）现行消费与研发口含尼古丁品牌优先置于主视觉位置；2）持牌 NRT 口用戒烟制剂分列其旁；3）现行传统口含无烟烟草品牌独立列于次级区；4）已停产、市场注销及学术采样记录统一归入历史研究档案区。"
+              ? `全库将 ${brands.length} 个品牌划分为清晰四层：1）现行消费与研发口含尼古丁品牌优先置于主视觉位置；2）持牌 NRT 口用戒烟制剂分列其旁；3）现行传统口含无烟烟草品牌独立列于次级区；4）已停产、市场注销及学术采样记录统一归入历史研究档案区。`
               : "Brands are partitioned into four distinct tiers: active consumer & R&D oral nicotine brands lead the index, followed by licensed OTC NRT brands, current oral smokeless tobacco brands, and a dedicated discontinued & historical research archive."}
           </p>
         </section>

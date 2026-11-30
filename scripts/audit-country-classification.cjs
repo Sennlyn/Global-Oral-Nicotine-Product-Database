@@ -8,13 +8,19 @@ const { countryProfiles, confirmedCountryProfiles } = require("../src/lib/countr
 const { countryForBrand, brandCountries } = require("../src/data/countries.ts");
 const { searchProducts } = require("../src/lib/catalog.ts");
 const { asianProducts } = require("../src/data/asian-products.ts");
+const { storefrontProducts } = require("../src/data/storefront-additions.ts");
 const { hasVariantImage } = require("../src/lib/product-image-policy.ts");
 
 // A committed snapshot also works after this update is committed or shallow-cloned.
 const baseline = require("./research/catalog-baseline-2026-10-19.json");
+const retiredBaselineIds = new Set([
+  "huabao-incootine-nf1-oral-film",
+  "huabao-incootine-nf2-aero-pouch",
+  "huabao-incootine-mo-gel-pouch",
+]);
 const currentIds = new Set(products.map(product => product.id));
-assert(baseline.productIds.every(id => currentIds.has(id)), "A pre-existing product was removed");
-assert.equal(products.length, baseline.productIds.length + asianProducts.length);
+assert(baseline.productIds.every(id => retiredBaselineIds.has(id) || currentIds.has(id)), "A pre-existing product was removed");
+assert.equal(products.length, baseline.productIds.length - retiredBaselineIds.size + asianProducts.length + storefrontProducts.length);
 
 assert.equal(new Set(countryProfiles.flatMap(country => country.brands.map(brand => brand.id))).size, brands.length);
 assert.equal(countryProfiles.reduce((sum, country) => sum + country.products.length, 0), products.length);
@@ -22,14 +28,16 @@ assert.equal(countryProfiles.reduce((sum, country) => sum + country.brands.lengt
 for (const brand of brands) {
   if (brand.brandCountry) assert(brandCountries.some(country => country.name.en === brand.brandCountry), `${brand.id}: country missing from registry`);
   const slug = countryForBrand(brand).slug;
-  assert(searchProducts({ brandCountry: slug }).some(product => product.brandId === brand.id), `${brand.id}: country filter missing product`);
+  if (products.some(product => product.brandId === brand.id)) {
+    assert(searchProducts({ brandCountry: slug }).some(product => product.brandId === brand.id), `${brand.id}: country filter missing product`);
+  }
 }
 for (const profile of countryProfiles) {
   const matches = searchProducts({ brandCountry: profile.slug });
   assert.deepEqual(new Set(matches.map(product => product.id)), new Set(profile.products.map(product => product.id)));
 }
 assert.equal(brands.find(brand => brand.id === "huabao").brandCountry, "China");
-assert(products.filter(product => product.brandId === "huabao").every(product => product.markets.length === 0));
+assert.equal(products.filter(product => product.brandId === "huabao").length, 0);
 const japan = searchProducts({ brandCountry: "japan" });
 assert.equal(japan.length, 8);
 assert(japan.some(product => product.countryOfOrigin === "Sweden"));

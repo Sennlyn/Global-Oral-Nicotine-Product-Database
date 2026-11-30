@@ -20,7 +20,7 @@ export function enrichProduct(record: Product): Product {
     ...p.physicalFormDetails,
   };
   if (p.formatId === "film") p.physicalFormDetails.shape ??= "sheet";
-  p.subcategory ??= kind === "tobacco" && p.formatId === "pouch" ? "Portion snus" : kind === "gum" ? "Nicotine replacement gum" : kind === "lozenge" ? "Nicotine replacement lozenge" : kind === "tablet" ? "Sublingual nicotine tablet" : kind === "film" ? "Gel oral film" : p.brandId === "huabao" ? (p.productName.includes("AERO") ? "Film-in-pouch" : "Gel-fragment pouch") : kind === "pouch" ? "Tobacco-leaf-free nicotine pouch" : undefined;
+  p.subcategory ??= kind === "tobacco" && p.formatId === "pouch" ? "Portion snus" : kind === "gum" ? "Nicotine replacement gum" : kind === "lozenge" ? "Nicotine replacement lozenge" : kind === "tablet" ? "Sublingual nicotine tablet" : kind === "film" ? "Gel oral film" : kind === "pouch" ? "Tobacco-leaf-free nicotine pouch" : undefined;
   p.nicotine!.strengthLabel ??= p.nicotine?.nicotineStrength;
   if (p.tobaccoFree !== undefined) p.containsTobacco ??= !p.tobaccoFree;
   if (p.containsTobacco !== undefined) p.tobaccoFree ??= !p.containsTobacco;

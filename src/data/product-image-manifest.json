@@ -1697,17 +1697,19 @@
   },
   {
     "productId": "nicorette-original-gum-4-mg",
-    "imageUrl": "https://images.ctfassets.net/hziwb47cmkp3/2Wi6IDjdAqnj52xQ2w0CE9/da7a70355f2e9c6c7c2b887a7a719fb9/NIC_3574660413076_Original_Flavor_Gum_4mg_105ct_994166694_000-en-gb",
-    "pageUrl": "https://kenvuepro.com/en-gb/brands/nicorette/products/nicorette-original-4mg-gum-105s",
-    "label": "Nicorette Original 4mg Gum (105 Pieces)",
-    "match": "pack-reference"
+    "imageUrl": "https://www.chemist-4-u.com/media/catalog/product/n/i/nicorette4mg210.png",
+    "pageUrl": "https://www.chemist-4-u.com/nicorette-original-flavour-sugar-free-gum-4mg-nicotine-210-pieces",
+    "label": "Nicorette Original 4mg Gum – 210 Pieces",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "nicorette-icy-white-gum-4-mg",
-    "imageUrl": "https://121pharmacy.co.uk/cdn/shop/files/nicorette-icy-white-4mg-gum-105s_sp9673_grande.jpg?v=1743006960",
-    "pageUrl": "https://121pharmacy.co.uk/products/nicorette-icy-white-4mg-sugar-free-gum-105s",
-    "label": "Nicorette Icy White 4mg Sugar Free Gum",
-    "match": "pack-reference"
+    "imageUrl": "https://www.chemist-4-u.com/media/catalog/product/n/i/niforetteicywht105-4.png",
+    "pageUrl": "https://www.chemist-4-u.com/nicorette-icy-white-sugar-free-gum-4mg-nicotine-105-pieces",
+    "label": "Nicorette Icy White 4mg Gum – 105 Pieces",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "nicotinell-fruit-medicated-gum-2-mg",
@@ -1977,10 +1979,11 @@
   },
   {
     "productId": "apres-no-4-cola",
-    "imageUrl": "https://snusme.com/__media-service/img/product/1280/ApresColanew_snusme.webp",
-    "pageUrl": "https://snusme.com/no-4-apres-cola-all-white.html",
-    "label": "Aprés Cola - SnusMe.com",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-68f9dbb741503b8fbcdcb83d/1200/630/fill/n/plytix-68f9dbb741503b8fbcdcb83d-png.png",
+    "pageUrl": "https://www.northerner.com/uk/apres/apres-cola-no-4",
+    "label": "Après No.4 Cola 4.4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "nordic-spirit-watermelon-regular",
@@ -2005,24 +2008,27 @@
   },
   {
     "productId": "nordic-spirit-zesty-pear-regular",
-    "imageUrl": "https://dqbqjfuhxmmjh.cloudfront.net/image-factory/e7ba6b85329e98a11a92f6f1bb1900a9e60039a2~930x930%3Acrop%2Cupscale/images/products/Nordic%20Zesty%20Pear%206mg-KtDfOa5L.jpg",
-    "pageUrl": "https://www.electrictobacconist.co.uk/product/nordic-spirit-zesty-pear-nicotine-pouches-13395",
-    "label": "Nordic Spirit Zesty Pear UK 6mg packaging",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b93f57a481b5921b25f6fc/1200/630/fill/n/plytix-69b93f57a481b5921b25f6fc-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-zesty-pear-slim-regular",
+    "label": "Nordic Spirit Zesty Pear 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "nordic-spirit-blueberry-regular",
-    "imageUrl": "https://nordicspirit.co.uk/media/catalog/product/b/l/blueberry_lifestyle.png?height=600&image-type=image&store=default&width=600",
-    "pageUrl": "https://nordicspirit.co.uk/blueberry-nicotine-pouches",
-    "label": "Nordic Spirit Blueberry official UK lifestyle image; strength not established from photograph",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b93ee3ce447bfe4933a5da/1200/630/fill/n/plytix-69b93ee3ce447bfe4933a5da-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-blueberry-slim-regular",
+    "label": "Nordic Spirit Blueberry 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "nordic-spirit-icy-strawberry-regular",
-    "imageUrl": "https://nordicspirit.co.uk/media/wysiwyg/NBW/Homepage/icy_strawberry_home_mob.png",
-    "pageUrl": "https://nordicspirit.co.uk/",
-    "label": "Nordic Spirit Icy Strawberry official UK homepage image; strength not established from photograph",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6aa275e98c8da486a0cf34b1/1200/630/fill/n/plytix-6aa275e98c8da486a0cf34b1-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-icy-strawberry-6mg",
+    "label": "Nordic Spirit Icy Strawberry 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "sesh-clear-6-mg",
@@ -2068,17 +2074,19 @@
   },
   {
     "productId": "velo-mango-ice-10-mg",
-    "imageUrl": "https://aquavape.co.uk/cdn/shop/files/velo-nicotine-pouches-mango-ice_c82e5416-d642-4b91-abc1-b80e8d88baf5.png?height=1000&v=1775029604&width=1000",
-    "pageUrl": "https://aquavape.co.uk/products/mango-ice-velo-nicotine-pouches",
-    "label": "Mango Ice Velo Nicotine Pouches | Lip Pillows – Aquavape",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69958e6e87f981aa9b506a01/1200/630/fill/n/plytix-69958e6e87f981aa9b506a01-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-mango-ice-10mg",
+    "label": "VELO Mango Ice 10mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-mango-flame-14-mg",
-    "imageUrl": "https://snusguys.com/cdn/shop/files/velomangoflame.jpg?v=1705951976",
-    "pageUrl": "https://snusguys.com/products/velo-mango-flame",
-    "label": "VELO MANGO FLAME  – Snus Guys",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67349b7a9fd856dccb5c3582/1200/630/fill/n/plytix-67349b7a9fd856dccb5c3582-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-mango-flame-14mg-uk",
+    "label": "VELO Mango Flame 14mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-rich-elaichi-10-mg",
@@ -2682,45 +2690,51 @@
   },
   {
     "productId": "velo-strawberry-ice-10-mg",
-    "imageUrl": "https://www.velo.com/ch/pub/media/catalog/product/cache/356051a7a77cc0327cb8925a8078adc6/v/e/velo_strawberry_ice_orginal_10.9mg_left.png",
-    "pageUrl": "https://www.velo.com/ch/en/strawberry-ice-10-9mg",
-    "label": "Swiss VELO Strawberry Ice 10.9mg pack reference; not the UK 10mg pack",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-662b974b35f9f4fc8006eed7/1200/630/fill/n/plytix-662b974b35f9f4fc8006eed7-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-strawberry-ice-10mg",
+    "label": "VELO Strawberry Ice 10mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-crispy-peppermint-10-mg",
-    "imageUrl": "https://content-it-live-italy.prod.marketing.bat.net/media/catalog/product/cache/8150d174a0f51513ece8d12f4924c9db/s/h/shirley_crispy_peppermint_10mg_front_v02_rgb_1.jpg",
-    "pageUrl": "https://www.velo.com/it/it/nicotine-pouches/velo-crispy-peppermint-10",
-    "label": "Italy VELO Crispy Peppermint 10mg packaging reference",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abf6b768d50d047eb682312/1200/630/fill/n/plytix-6abf6b768d50d047eb682312-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-crispy-peppermint-10mg",
+    "label": "VELO Crispy Peppermint 10mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-blueberry-ice-8-mg",
-    "imageUrl": "https://cdn.vapeclub.co.uk/img/products/velo-blueberry-ice-nicotine-pouches_7.jpg",
-    "pageUrl": "https://www.vapeclub.co.uk/nicotine-pouches/velo/blueberry-ice-velo-nicotine-pouch",
-    "label": "UK VELO Blueberry Ice pack photograph; selected strength remains unconfirmed in the photograph",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abf6a714193266d631cf6f1/1200/630/fill/n/plytix-6abf6a714193266d631cf6f1-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-blueberry-ice-8mg",
+    "label": "VELO Blueberry Ice 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-peppermint-storm-14-mg",
-    "imageUrl": "https://ae.velo.com/cdn/shop/files/Peppermint14MG_open.png?v=1772440994",
-    "pageUrl": "https://ae.velo.com/products/peppermint-storm",
-    "label": "UAE VELO Peppermint Storm 14mg pack reference",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-679a48958c28d3ee51cc2e83/1200/630/fill/n/plytix-679a48958c28d3ee51cc2e83-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-peppermint-storm-14mg",
+    "label": "VELO Peppermint Storm 14mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-lime-flame-8-mg",
-    "imageUrl": "https://content-de-live-germany.prod.marketing.bat.net/media/catalog/product/v/e/velo_pl_blk_-_front_-_lime_flame_8mg.png",
-    "pageUrl": "https://www.velo.com/pl/pl/produkty-velo/lime-flame-8mg",
-    "label": "Poland VELO Lime Flame 8mg packaging reference",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abf6aad1f362698dfe22ed4/1200/630/fill/n/plytix-6abf6aad1f362698dfe22ed4-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-lime-flame-8mg",
+    "label": "VELO Lime Flame 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-wintry-watermelon-10-mg",
-    "imageUrl": "https://ae.velo.com/cdn/shop/files/ffrf_e508fed5-63af-427a-a262-7f639e42d03d.png?v=1778245091",
-    "pageUrl": "https://ae.velo.com/products/wintry-watermelon",
-    "label": "UAE VELO Wintry Watermelon packaging reference",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67b30aa744b2db2222d124da/1200/630/fill/n/plytix-67b30aa744b2db2222d124da-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-wintry-watermelon-10mg",
+    "label": "VELO Wintry Watermelon 10mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "velo-berry-frost-mini-6-mg",
@@ -2738,10 +2752,11 @@
   },
   {
     "productId": "nordic-spirit-tropical-mix-strong",
-    "imageUrl": "https://nordicspirit.at/cdn/shop/files/JTI_NS_12253498_3D_Open_Angle_TM_Strong.webp?v=1763052092&width=1946",
-    "pageUrl": "https://nordicspirit.at/products/tropical-mix",
-    "label": "Austria Nordic Spirit Tropical Mix Strong packaging reference",
-    "match": "pack-reference"
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b93fccac39ddbc02beaa9c/1200/630/fill/n/plytix-69b93fccac39ddbc02beaa9c-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-tropical-mix-slim-strong",
+    "label": "Nordic Spirit Tropical Mix 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   },
   {
     "productId": "lucy-gum-mango-4-mg",
@@ -2770,5 +2785,3725 @@
     "pageUrl": "https://www.whitepouches.com/global/thor",
     "label": "THOR Arctic Berries Strong",
     "match": "exact-variant"
+  },
+  {
+    "productId": "velo-bright-spearmint-14-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6960b6dfceea0ec1ae9fc4ae/1200/630/fill/n/plytix-6960b6dfceea0ec1ae9fc4ae-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-bright-spearmint-14mg",
+    "label": "VELO Bright Spearmint 14mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-freezing-peppermint-14-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abf6d551f362698dfe230f9/1200/630/fill/n/plytix-6abf6d551f362698dfe230f9-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-freezing-peppermint-14mg",
+    "label": "VELO Freezing Peppermint 14mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-freezing-peppermint-17-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abf6c2003aa7cbacf26c5bd/1200/630/fill/n/plytix-6abf6c2003aa7cbacf26c5bd-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-freezing-peppermint-17mg",
+    "label": "VELO Freezing Peppermint 17mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-crispy-peppermint-6-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abf709d4193266d631cfb82/1200/630/fill/n/plytix-6abf709d4193266d631cfb82-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-crispy-peppermint-6mg",
+    "label": "VELO Crispy Peppermint 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-ruby-berry-14-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67bec598cbf7ba2497d326e9/1200/630/fill/n/plytix-67bec598cbf7ba2497d326e9-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-ruby-berry-ultra-14mg",
+    "label": "VELO Ruby Berry 14mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-ruby-berry-17-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67b82e79386501ba94aad4dc/1200/630/fill/n/plytix-67b82e79386501ba94aad4dc-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-ruby-berry-max-17mg",
+    "label": "VELO Ruby Berry 17mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-tropical-mango-6-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abf6ff88280cb1c8847b4ef/1200/630/fill/n/plytix-6abf6ff88280cb1c8847b4ef-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-tropical-mango-6mg",
+    "label": "VELO Tropical Mango 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-icy-berries-14-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67349be5d1901f3ff4b25df5/1200/630/fill/n/plytix-67349be5d1901f3ff4b25df5-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-icy-berries-14mg-uk",
+    "label": "VELO Icy Berries 14mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-peppermint-storm-17-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-679a47fc8e175ce9ee1b16e7/1200/630/fill/n/plytix-679a47fc8e175ce9ee1b16e7-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-peppermint-storm-17mg",
+    "label": "VELO Peppermint Storm X-Intense 17mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-wintry-watermelon-14-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67c85cfc9bcec1e3dfe77392/1200/630/fill/n/plytix-67c85cfc9bcec1e3dfe77392-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-wintry-watermelon-14mg",
+    "label": "VELO Wintry Watermelon 14mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-wintry-watermelon-17-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67c85fae9bcec1e3dfe77427/1200/630/fill/n/plytix-67c85fae9bcec1e3dfe77427-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-wintry-watermelon-17mg",
+    "label": "VELO Wintry Watermelon X-Intense 17mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-mango-flame-10-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-67b3090344b2db2222d1248f/1200/630/fill/n/plytix-67b3090344b2db2222d1248f-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-mango-flame-10mg",
+    "label": "VELO Mango Flame 10mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-orange-spark-10-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-684abfcb542bea2830831b6c/1200/630/fill/n/plytix-684abfcb542bea2830831b6c-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-orange-spark-10-9mg",
+    "label": "VELO Orange Spark 10mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-watermelon-chill-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-WatermelonChill-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-watermelon-chill-3mg",
+    "label": "VELO Plus Watermelon Chill 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-watermelon-chill-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-WatermelonChill-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-watermelon-chill-9mg",
+    "label": "VELO Plus Watermelon Chill 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-mint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Mint-9mg-03.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-mint-9mg",
+    "label": "VELO Plus Mint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-peppermint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Peppermint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-peppermint-3mg",
+    "label": "VELO Plus Peppermint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-spearmint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Spearmint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-spearmint-3mg",
+    "label": "VELO Plus Spearmint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-wintergreen-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Wintergreen-9mg-02.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-wintergreen-9mg",
+    "label": "VELO Plus Wintergreen 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-citrus-chill-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Citrus-Chill-9mg-03.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-citrus-chill-9mg",
+    "label": "VELO Plus Citrus Chill 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-wild-berry-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Wildberry-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-wild-berry-3mg",
+    "label": "VELO Plus Wild Berry 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-wild-berry-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Wildberry-9mg-02.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-wild-berry-9mg",
+    "label": "VELO Plus Wild Berry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-cappuccino-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Cappuccino-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-cappuccino-3mg",
+    "label": "VELO Plus Cappuccino 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-plus-cappuccino-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Plus-Cappuccino-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-plus-cappuccino-9mg",
+    "label": "VELO Plus Cappuccino 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-mint-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Mint-4mg-03.png",
+    "pageUrl": "https://nicokick.com/us/on-4mg-mint-nicotine-pouches",
+    "label": "On! Mint 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-original-2-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Original-2mg-03.png",
+    "pageUrl": "https://nicokick.com/us/on-2mg-original-nicotine-pouches",
+    "label": "On! Original 2mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-coffee-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Coffee-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/on-4mg-coffee-nicotine-pouches",
+    "label": "On! Coffee 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-wintergreen-2-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Wintergreen-2mg-03.png",
+    "pageUrl": "https://nicokick.com/us/on-2mg-wintergreen-nicotine-pouches",
+    "label": "On! Wintergreen 2mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-cinnamon-2-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Cinnamon-2mg-04.png",
+    "pageUrl": "https://nicokick.com/us/on-2mg-cinnamon-nicotine-pouches",
+    "label": "On! Cinnamon 2mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-cinnamon-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Cinnamon-4mg-04.png",
+    "pageUrl": "https://nicokick.com/us/on-4mg-cinnamon-nicotine-pouches",
+    "label": "On! Cinnamon 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-berry-2-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Berry-2mg-03.png",
+    "pageUrl": "https://nicokick.com/us/on-2mg-berry-nicotine-pouches",
+    "label": "On! Berry 2mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "on-berry-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/O/N/ON-Berry-4mg-03.png",
+    "pageUrl": "https://nicokick.com/us/on-4mg-berry-nicotine-pouches",
+    "label": "On! Berry 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-wintergreen-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Wintergreen-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-wintergreen-3mg-nicotine-pouches",
+    "label": "Rogue Wintergreen 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-peppermint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Peppermint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-peppermint-3mg-nicotine-pouches",
+    "label": "Rogue Peppermint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-spearmint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Spearmint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-spearmint-3mg-nicotine-pouches",
+    "label": "Rogue Spearmint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-berry-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Berry-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-berry-3mg-nicotine-pouches",
+    "label": "Rogue Berry 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-mango-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Mango-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-mango-3mg-nicotine-pouches",
+    "label": "Rogue Mango 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-honey-lemon-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-HoneyLemon-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-honey-lemon-3mg-nicotine-pouches",
+    "label": "Rogue Honey Lemon 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-original-6-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Original-6mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-original-6mg-nicotine-pouches",
+    "label": "Rogue Original 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-bold-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Bold-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-nicotine-pouch-bold-3mg",
+    "label": "Rogue Nicotine Pouch Bold 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-smooth-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-Smooth-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-nicotine-pouch-smooth-3mg",
+    "label": "Rogue Nicotine Pouch Smooth 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-blue-raspberry-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-BlueRaspberry-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-nicotine-pouch-blue-raspberry-3mg",
+    "label": "Rogue Nicotine Pouch Blue Raspberry 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-max-wintergreen-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-MAX-Wintergreen-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-max-wintergreen-12mg",
+    "label": "Rogue Max Wintergreen 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-max-wintergreen-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-MAX-Wintergreen-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-max-wintergreen-15mg",
+    "label": "Rogue Max Wintergreen 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-max-spearmint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-MAX-Spearmint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-max-spearmint-12mg",
+    "label": "Rogue Max Spearmint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-max-spearmint-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-MAX-Spearmint-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-max-spearmint-15mg",
+    "label": "Rogue Max Spearmint 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-max-citrus-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-MAX-Citrus-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-max-citrus-12mg",
+    "label": "Rogue Max Citrus 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-max-citrus-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-MAX-Citrus-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-max-citrus-15mg",
+    "label": "Rogue Max Citrus 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "rogue-max-blue-raspberry-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/R/o/Rogue-MAX-BlueRaspberry-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/rogue-max-blue-raspberry-15mg",
+    "label": "Rogue Max Blue Raspberry 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-tobacco-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Tobacco-9mg-Warning-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-tobacco-9mg",
+    "label": "zone Tobacco 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-wintergreen-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Wintergreen-9mg-Warning-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-wintergreen-9mg",
+    "label": "zone Wintergreen 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-mint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Mint-9mg-Warning-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-mint-9mg",
+    "label": "zone Mint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-spearmint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Spearmint-9mg-Warning-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-spearmint-9mg",
+    "label": "zone Spearmint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-peppermint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Peppermint-9mg-Warning-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-peppermint-9mg",
+    "label": "zone Peppermint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-dragonfruit-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Dragonfruit-9mg-Warning-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-dragon-fruit-9mg",
+    "label": "zone Dragonfruit 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-citrus-6-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Citrus-9mg-Warning-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-citrus-6mg",
+    "label": "zone Citrus 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-chill-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Chill-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-chill-9mg",
+    "label": "zone Chill 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-smooth-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Smooth-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-smooth-9mg",
+    "label": "zone Smooth 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-white-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-White-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-white-9mg",
+    "label": "zone White 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-jalapeno-lime-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-JalapenoLime-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-jalapeno-lime-9mg",
+    "label": "zone Jalapeno Lime 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-spicy-mango-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-SpicyMango-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-spicy-mango-9mg",
+    "label": "zone Spicy Mango 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-spicy-strawberry-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-SpicyStrawberry-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-spicy-strawberry-9mg",
+    "label": "zone Spicy Strawberry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-cranberry-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Cranberry-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-cranberry-9mg",
+    "label": "zone Cranberry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-dragonfruit-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Dragonfruit-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-dragon-fruit-3mg",
+    "label": "zone Dragonfruit 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-dragonfruit-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Dragonfruit-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-dragon-fruit-12mg",
+    "label": "zone Dragonfruit 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-wintergreen-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Wintergreen-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-wintergreen-3mg",
+    "label": "zone Wintergreen 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zone-wintergreen-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/Z/o/Zone-Wintergreen-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/zone-wintergreen-12mg",
+    "label": "zone Wintergreen 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-mint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Mint-9mg-01_e2oi7x.png",
+    "pageUrl": "https://nicokick.com/us/fre-mint-9mg-nicotine-pouches",
+    "label": "FRE Mint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-wintergreen-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Wintergreen-9mg-01_mze5wj.png",
+    "pageUrl": "https://nicokick.com/us/fre-wintergreen-9mg-nicotine-pouches",
+    "label": "FRE Wintergreen 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-wintergreen-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Wintergreen-15mg-01_pgs1pe.png",
+    "pageUrl": "https://nicokick.com/us/fre-wintergreen-15mg-nicotine-pouches",
+    "label": "FRE Wintergreen 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-watermelon-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Watermelon-9mg-01_8y6vby.png",
+    "pageUrl": "https://nicokick.com/us/fre-watermelon-9mg-nicotine-pouches",
+    "label": "FRE Watermelon 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-watermelon-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Watermelon-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-watermelon-12mg-nicotine-pouches",
+    "label": "FRE Watermelon 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-watermelon-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Watermelon-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-watermelon-15mg-nicotine-pouches",
+    "label": "FRE Watermelon 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-lush-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Lush-3mg-01_erkd4c.png",
+    "pageUrl": "https://nicokick.com/us/fre-lush-3mg-nicotine-pouches",
+    "label": "FRE Lush 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-lush-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Lush-9mg-01_ygj8qy.png",
+    "pageUrl": "https://nicokick.com/us/fre-lush-9mg-nicotine-pouches",
+    "label": "FRE Lush 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-lush-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Lush-12mg-01_fb85mg.png",
+    "pageUrl": "https://nicokick.com/us/fre-lush-12mg-nicotine-pouches",
+    "label": "FRE Lush 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-sweet-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Sweet-9mg-01_0yafcc.png",
+    "pageUrl": "https://nicokick.com/us/fre-sweet-9mg-nicotine-pouches",
+    "label": "FRE Sweet 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-original-6-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-Original-6mg-01_n99pxc.png",
+    "pageUrl": "https://nicokick.com/us/fre-original-6mg-nicotine-pouches",
+    "label": "FRE Original 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-chilled-mint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-ChilledMint-3mg-01_t1azk2.png",
+    "pageUrl": "https://nicokick.com/us/alp-chilled-mint-3mg",
+    "label": "ALP Chilled Mint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-chilled-mint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-ChilledMint-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-chilled-mint-9mg",
+    "label": "ALP Chilled Mint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-mountain-wintergreen-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-MountainWintergreen-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-mountain-wintergreen-9mg",
+    "label": "ALP Mountain Wintergreen 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-refreshing-chill-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-RefreshingChill-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-refreshing-chill-9mg",
+    "label": "ALP Refreshing Chill 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-tropical-fruit-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-TropicalFruit-3mg-01_ougiki.png",
+    "pageUrl": "https://nicokick.com/us/alp-tropical-fruit-3mg",
+    "label": "ALP Tropical Fruit 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-tropical-fruit-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-TropicalFruit-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-tropical-fruit-9mg",
+    "label": "ALP Tropical Fruit 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-sweet-nectar-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-SweetNectar-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-sweet-nectar-9mg",
+    "label": "ALP Sweet Nectar 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-spearmint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-Spearmint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-spearmint-3mg",
+    "label": "ALP Spearmint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-classic-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-Classic-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-classic-3mg",
+    "label": "ALP Classic 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "alp-classic-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/A/L/ALP-Classic-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/alp-classic-9mg",
+    "label": "ALP Classic 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Mint-12mg-01_hevceb.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-mint-12mg-nicotine-pouches",
+    "label": "Grizzly Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-wintergreen-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Wintergreen-9mg-01_fek4xy.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-wintergreen-9mg-nicotine-pouches",
+    "label": "Grizzly Wintergreen 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-wintergreen-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Wintergreen-12mg-01_l78mvi.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-wintergreen-12mg-nicotine-pouches",
+    "label": "Grizzly Wintergreen 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-wintergreen-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Wintergreen-15mg-01_zxfsre.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-wintergreen-15mg-nicotine-pouches",
+    "label": "Grizzly Wintergreen 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-original-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Original-9mg-01_an0kun.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-original-9mg-nicotine-pouches",
+    "label": "Grizzly Original 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-original-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Original-12mg-01_e22ef1.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-original-12mg-nicotine-pouches",
+    "label": "Grizzly Original 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-original-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Original-15mg-01_0gripj.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-original-15mg-nicotine-pouches",
+    "label": "Grizzly Original 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "grizzly-nicotine-pouches-southern-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/G/r/Grizzly-Southern-12mg-01_38py2r.png",
+    "pageUrl": "https://nicokick.com/us/grizzly-southern-12mg-nicotine-pouches",
+    "label": "Grizzly Southern 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-mint-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-Mint-4mg-Lucy.png",
+    "pageUrl": "https://nicokick.com/us/lucy-mint-4mg-nicotine-pouches",
+    "label": "Lucy Mint 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-Mint-12mg-Lucy.png",
+    "pageUrl": "https://nicokick.com/us/lucy-mint-12mg-nicotine-pouches",
+    "label": "Lucy Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-breakers-mint-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-Mint-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/lucy-breakers-mint-4mg",
+    "label": "Lucy Breakers Mint 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-breakers-apple-cider-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-AppleCider-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/lucy-breakers-apple-cider-4mg",
+    "label": "Lucy Breakers Apple Cider 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-breakers-berry-citrus-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-BerryCitrus-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/lucy-breakers-berry-citrus-4mg",
+    "label": "Lucy Breakers Berry Citrus 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-breakers-espresso-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-Espresso-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/lucy-breakers-espresso-4mg",
+    "label": "Lucy Breakers Espresso 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-icy-peppermint-max",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6aa275b09f1552cd25a9cca3/1200/630/fill/n/plytix-6aa275b09f1552cd25a9cca3-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-icy-peppermint-max-17mg",
+    "label": "Nordic Spirit Icy Peppermint Max 17mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-sweet-mint-mini-mellow",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6a5a5eb4e3d1ad4c5dabdabe/1200/630/fill/n/plytix-6a5a5eb4e3d1ad4c5dabdabe-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-sweet-mint-mellow-mini-3mg",
+    "label": "Nordic Spirit Sweet Mint Mini 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-raspberry-mini-mellow",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6a5a5f16e3d1ad4c5dabdad1/1200/630/fill/n/plytix-6a5a5f16e3d1ad4c5dabdad1-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-raspberry-mellow-mini-3mg",
+    "label": "Nordic Spirit Raspberry Mini 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-raspberry-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b9406d06ab5bba239e4afa/1200/630/fill/n/plytix-69b9406d06ab5bba239e4afa-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-raspberry-slim-strong",
+    "label": "Nordic Spirit Raspberry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-dark-fizz-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b93f135a7c3698ecbc4dcf/1200/630/fill/n/plytix-69b93f135a7c3698ecbc4dcf-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-dark-fizz-slim-strong",
+    "label": "Nordic Spirit Dark Fizz 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-frosty-mint-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b941024bc2191b73fe4d20/1200/630/fill/n/plytix-69b941024bc2191b73fe4d20-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-frosty-mint-slim-strong",
+    "label": "Nordic Spirit Frosty Mint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-frosty-berry-max",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-691709724781f5af61b738fc/1200/630/fill/n/plytix-691709724781f5af61b738fc-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-frosty-berry-slim-max",
+    "label": "Nordic Spirit Frosty Berry Max 17mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-blueberry-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b93ec7ac39ddbc02beaa6e/1200/630/fill/n/plytix-69b93ec7ac39ddbc02beaa6e-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-blueberry-slim-strong",
+    "label": "Nordic Spirit Blueberry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-frosty-berry-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b940d2ce447bfe4933a617/1200/630/fill/n/plytix-69b940d2ce447bfe4933a617-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-frosty-berry-slim-strong",
+    "label": "Nordic Spirit Frosty Berry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "loop-ice-cool-mint-hyper-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69297b86869d9d2aed91b3a0/1200/630/fill/n/plytix-69297b86869d9d2aed91b3a0-png.png",
+    "pageUrl": "https://www.northerner.com/uk/loop/loop-ice-cool-mint-hyper-strong-nicotine-pouches",
+    "label": "LOOP Ice Cool Mint Hyper Strong 14.8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nicorette-fruit-lozenge-2-mg-80-lozenges",
+    "imageUrl": "https://www.chemist-4-u.com/media/catalog/product/n/i/nicorettefruitlozengemain.png",
+    "pageUrl": "https://www.chemist-4-u.com/nicorette-fruit-2mg-lozenge-80",
+    "label": "Nicorette Fruit 2mg Lozenge - 80 Lozenges",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nicorette-freshmint-gum-4-mg",
+    "imageUrl": "https://www.chemist-4-u.com/media/catalog/product/f/r/freshmint105-4mg.png",
+    "pageUrl": "https://www.chemist-4-u.com/nicorette-freshmint-sugar-free-gum-4mg-nicotine-105-pieces",
+    "label": "Nicorette Freshmint 4mg Gum – 105 Pieces",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nicorette-fruitfusion-gum-4-mg",
+    "imageUrl": "https://www.chemist-4-u.com/media/catalog/product/f/r/fruitgumfusion1054mg.png",
+    "pageUrl": "https://www.chemist-4-u.com/nicorette-4-mg-fruitfusion-gum-pack-of-105",
+    "label": "Nicorette 4mg Fruitfusion Gum – 105 Pieces",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nicorette-cools-lozenge-4-mg",
+    "imageUrl": "https://www.chemist-4-u.com/media/catalog/product/6/1/61ru505ranl._ac_sl1000_.jpg",
+    "pageUrl": "https://www.chemist-4-u.com/nicorette-cools-icy-mint-4mg-lozenge-nicotine-4-x-20-lozenges",
+    "label": "Nicorette Cools Icy Mint 4mg Lozenges – 80 Lozenges",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "apre-s-no-10-tangerine-spritz-extra-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-68f895bb578efa9d3541aa3b/1200/630/fill/n/plytix-68f895bb578efa9d3541aa3b-png.png",
+    "pageUrl": "https://www.northerner.com/uk/apres/no-10-apres-tangerine-spritz-slim-extra-strong",
+    "label": "Après No.10 Tangerine Spritz Extra Strong 8.3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "apre-s-no-3-lemon-curd",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-68f9d505578efa9d3541e3b1/1200/630/fill/n/plytix-68f9d505578efa9d3541e3b1-png.png",
+    "pageUrl": "https://www.northerner.com/uk/apres/no-3-apres-lemon-curd-hyper-strong",
+    "label": "Après No.3 Lemon Curd Hypèr Strong 11mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "apre-s-no-1-menthol-hype-r-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-68f9d553f6971d80a227e337/1200/630/fill/n/plytix-68f9d553f6971d80a227e337-png.png",
+    "pageUrl": "https://www.northerner.com/uk/apres/no-1-apres-menthol-hyper-strong",
+    "label": "Après No.1 Menthol Hypèr Strong 11mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "apre-s-no-3-lemon-curd-extra-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-68f9d96cd9af660fdc8e7853/1200/630/fill/n/plytix-68f9d96cd9af660fdc8e7853-png.png",
+    "pageUrl": "https://www.northerner.com/uk/apres/no-3-apres-lemon-curd-slim-extra-strong",
+    "label": "Après No.3 Lemon Curd Extra Strong 8.3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "thor-nordic-freeze-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69859e6e44af9b6907592ff3/1200/630/fill/n/plytix-69859e6e44af9b6907592ff3-png.png",
+    "pageUrl": "https://www.northerner.com/uk/thor-nicotine-pouches/thor-nordic-freeze-strong",
+    "label": "Thor Nordic Freeze Strong 9.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-apple-ice-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-AppleIce-4mg-Lucy.png",
+    "pageUrl": "https://nicokick.com/us/lucy-apple-ice-4mg-nicotine-pouches",
+    "label": "Lucy Apple Ice 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-apple-ice-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-AppleIce-8mg-Lucy.png",
+    "pageUrl": "https://nicokick.com/us/lucy-apple-ice-8mg-nicotine-pouches",
+    "label": "Lucy Apple Ice 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-espresso-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-Espresso-4mg-Lucy.png",
+    "pageUrl": "https://nicokick.com/us/lucy-espresso-4mg-nicotine-pouches",
+    "label": "Lucy Espresso 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-espresso-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-Espresso-8mg-Lucy.png",
+    "pageUrl": "https://nicokick.com/us/lucy-espresso-8mg-nicotine-pouches",
+    "label": "Lucy Espresso 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "lucy-breakers-apple-ice-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/8/4/840-LucyBreakers-AppleIce-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/lucy-breakers-apple-ice-4mg",
+    "label": "Lucy Breakers Apple Ice 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-watermelon-mega-pack-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Watermelon-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-watermelon-mega-pack-3mg",
+    "label": "FRE Watermelon Mega Pack 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-watermelon-mega-pack-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Watermelon-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-watermelon-mega-pack-9mg",
+    "label": "FRE Watermelon Mega Pack 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-watermelon-mega-pack-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Watermelon-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-watermelon-mega-pack-12mg",
+    "label": "FRE Watermelon Mega Pack 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-watermelon-mega-pack-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Watermelon-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-watermelon-mega-pack-15mg",
+    "label": "FRE Watermelon Mega Pack 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-mint-mega-pack-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Mint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-mint-mega-pack-3mg-nicotine-pouches",
+    "label": "FRE Mint Mega Pack 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-mint-mega-pack-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Mint-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-mint-mega-pack-9mg-nicotine-pouches",
+    "label": "FRE Mint Mega Pack 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-mint-mega-pack-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Mint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-mint-mega-pack-12mg-nicotine-pouches",
+    "label": "FRE Mint Mega Pack 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-mint-mega-pack-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Mint-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-mint-mega-pack-15mg-nicotine-pouches",
+    "label": "FRE Mint Mega Pack 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-lush-mega-pack-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Lush-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-lush-mega-pack-3mg-nicotine-pouches",
+    "label": "FRE Lush Mega Pack 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-lush-mega-pack-6-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Lush-6mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-lush-mega-pack-6mg-nicotine-pouches",
+    "label": "FRE Lush Mega Pack 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-lush-mega-pack-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Lush-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-lush-mega-pack-9mg-nicotine-pouches",
+    "label": "FRE Lush Mega Pack 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-lush-mega-pack-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Lush-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-lush-mega-pack-15mg-nicotine-pouches",
+    "label": "FRE Lush Mega Pack 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-wintergreen-mega-pack-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Wintergreen-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-wintergreen-mega-pack-3mg-nicotine-pouches",
+    "label": "FRE Wintergreen Mega Pack 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-wintergreen-mega-pack-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Wintergreen-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-wintergreen-mega-pack-9mg-nicotine-pouches",
+    "label": "FRE Wintergreen Mega Pack 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-wintergreen-mega-pack-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Wintergreen-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-wintergreen-mega-pack-12mg-nicotine-pouches",
+    "label": "FRE Wintergreen Mega Pack 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "fre-wintergreen-mega-pack-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/F/R/FRE-MP-Wintergreen-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/fre-wintergreen-mega-pack-15mg-nicotine-pouches",
+    "label": "FRE Wintergreen Mega Pack 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-blueberry-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Blueberry-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-blueberry-3mg",
+    "label": "CLEW Blueberry 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-blueberry-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Blueberry-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-blueberry-9mg",
+    "label": "CLEW Blueberry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-blueberry-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Blueberry-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-blueberry-12mg",
+    "label": "CLEW Blueberry 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-blueberry-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Blueberry-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-blueberry-15mg",
+    "label": "CLEW Blueberry 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-wintergreen-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Wintergreen-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-wintergreen-3mg",
+    "label": "CLEW Wintergreen 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-wintergreen-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Wintergreen-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-wintergreen-9mg",
+    "label": "CLEW Wintergreen 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-wintergreen-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Wintergreen-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-wintergreen-12mg",
+    "label": "CLEW Wintergreen 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-wintergreen-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Wintergreen-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-wintergreen-15mg",
+    "label": "CLEW Wintergreen 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-cool-mint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-CoolMint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-cool-mint-3mg",
+    "label": "CLEW Cool Mint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-cool-mint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-CoolMint-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-cool-mint-9mg",
+    "label": "CLEW Cool Mint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-cool-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-CoolMint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-cool-mint-12mg",
+    "label": "CLEW Cool Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-cool-mint-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-CoolMint-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-cool-mint-15mg",
+    "label": "CLEW Cool Mint 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-spearmint-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Spearmint-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-spearmint-3mg",
+    "label": "CLEW Spearmint 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-spearmint-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Spearmint-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-spearmint-9mg",
+    "label": "CLEW Spearmint 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-spearmint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Spearmint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-spearmint-12mg",
+    "label": "CLEW Spearmint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-spearmint-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Spearmint-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-spearmint-15mg",
+    "label": "CLEW Spearmint 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-citrus-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Citrus-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-citrus-3mg",
+    "label": "CLEW Citrus 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-citrus-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Citrus-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-citrus-9mg",
+    "label": "CLEW Citrus 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-citrus-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Citrus-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-citrus-12mg",
+    "label": "CLEW Citrus 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-citrus-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Citrus-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-citrus-15mg",
+    "label": "CLEW Citrus 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-original-3-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Original-3mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-original-3mg",
+    "label": "CLEW Original 3mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-original-9-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Original-9mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-original-9mg",
+    "label": "CLEW Original 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-original-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Original-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-original-12mg",
+    "label": "CLEW Original 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-original-15-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/C/L/CLEW-Original-15mg-01.png",
+    "pageUrl": "https://nicokick.com/us/clew-original-15mg",
+    "label": "CLEW Original 15mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-mint-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Mint-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-mint-4mg-nicotine-pouches",
+    "label": "Sesh+ Mint 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-mint-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Mint-8mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-mint-8mg-nicotine-pouches",
+    "label": "Sesh+ Mint 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-wintergreen-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Wintergreen-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-wintergreen-4mg-nicotine-pouches",
+    "label": "Sesh+ Wintergreen 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-wintergreen-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Wintergreen-8mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-wintergreen-8mg-nicotine-pouches",
+    "label": "Sesh+ Wintergreen 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-mango-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Mango-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-mango-4mg-nicotine-pouches",
+    "label": "Sesh+ Mango 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-mango-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Mango-8mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-mango-8mg-nicotine-pouches",
+    "label": "Sesh+ Mango 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-cappuccino-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Cappuccino-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-cappuccino-4mg-nicotine-pouches",
+    "label": "Sesh+ Cappuccino 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-cappuccino-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Cappuccino-8mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-cappuccino-8mg-nicotine-pouches",
+    "label": "Sesh+ Cappuccino 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-clear-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Clear-4mg-01_z5oi4l.png",
+    "pageUrl": "https://nicokick.com/us/sesh-clear-4mg-nicotine-pouches",
+    "label": "Sesh+ Clear 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-clear-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-Clear-8mg-01_rmvdpo.png",
+    "pageUrl": "https://nicokick.com/us/sesh-clear-8mg-nicotine-pouches",
+    "label": "Sesh+ Clear 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-raspberry-lemon-4-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-RaspberryLemon-4mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-raspberry-lemon-4mg",
+    "label": "Sesh+ Raspberry Lemon 4mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "sesh-raspberry-lemon-8-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/S/e/Sesh-RaspberryLemon-8mg-01.png",
+    "pageUrl": "https://nicokick.com/us/sesh-raspberry-lemon-8mg",
+    "label": "Sesh+ Raspberry Lemon 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "juice-head-watermelon-strawberry-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/J/u/JuiceHead-WatermelonStrawberryMint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/juice-head-pouches-watermelon-strawberry-mint-12mg",
+    "label": "Juice Head Watermelon Strawberry Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "juice-head-blueberry-lemon-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/J/u/JuiceHead-BlueberryLemonMint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/juice-head-pouches-blueberry-lemon-mint-12mg",
+    "label": "Juice Head Blueberry Lemon Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "juice-head-raspberry-lemonade-mint-6-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/J/u/JuiceHead-RaspberryLemonadeMint-6mg-01.png",
+    "pageUrl": "https://nicokick.com/us/juice-head-pouches-raspberry-lemonade-mint-6mg",
+    "label": "Juice Head Raspberry Lemonade Mint 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "juice-head-mango-strawberry-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/J/u/JuiceHead-MangoStrawberryMint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/juice-head-pouches-mango-strawberry-mint-12mg",
+    "label": "Juice Head Mango Strawberry Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "juice-head-peach-pineapple-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/J/u/JuiceHead-PeachPineappleMint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/juice-head-pouches-peach-pineapple-mint-12mg",
+    "label": "Juice Head Peach Pineapple Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-forest-berries-regular",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b94027ac39ddbc02beaaa1/1200/630/fill/n/plytix-69b94027ac39ddbc02beaaa1-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-forest-berries-slim-normal",
+    "label": "Nordic Spirit Forest Berries 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-spearmint-x-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b942272ec3990f4cb09052/1200/630/fill/n/plytix-69b942272ec3990f4cb09052-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-spearmint-slim-extra-strong",
+    "label": "Nordic Spirit Spearmint 11mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-mint-x-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b9427106ab5bba239e4c03/1200/630/fill/n/plytix-69b9427106ab5bba239e4c03-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-mint-slim-extra-strong",
+    "label": "Nordic Spirit Mint 11mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-frosty-mint-x-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-69b94119ac39ddbc02beaab6/1200/630/fill/n/plytix-69b94119ac39ddbc02beaab6-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-uk-frosty-mint-slim-extra-strong",
+    "label": "Nordic Spirit Frosty Mint 11mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nordic-spirit-icy-strawberry-strong",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6aa27608931b23e7fc63fa6a/1200/630/fill/n/plytix-6aa27608931b23e7fc63fa6a-png.png",
+    "pageUrl": "https://www.northerner.com/uk/nordic-spirit/nordic-spirit-icy-strawberry-9mg",
+    "label": "Nordic Spirit Icy Strawberry 9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-mystery-collection-1-8-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abb52cae943ce1c2a192cab/1200/630/fill/n/plytix-6abb52cae943ce1c2a192cab-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-mystery-collection-1",
+    "label": "VELO Raspberry Lime 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-mystery-collection-2-8-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abb5307720d1d7bda85203b/1200/630/fill/n/plytix-6abb5307720d1d7bda85203b-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-mystery-collection-2",
+    "label": "VELO Hibiscus Mint 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-mystery-collection-3-8-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6abb532fe943ce1c2a192cc3/1200/630/fill/n/plytix-6abb532fe943ce1c2a192cc3-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-mystery-collection-3",
+    "label": "VELO Apricot 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-max-wintergreen-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Max-Wintergreen-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-wintergreen-12mg",
+    "label": "VELO Max Wintergreen 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-max-cool-mint-12-mg",
+    "imageUrl": "https://nicokick.com/media/catalog/product/cache/51fdeac037f9018eeaf7c5cf811c11db/V/e/Velo-Max-CoolMint-12mg-01.png",
+    "pageUrl": "https://nicokick.com/us/velo-cool-mint-12mg",
+    "label": "VELO Max Cool Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-peppermint-storm-11-mg",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6672bed508a33ce4dbee1873/1200/630/fill/n/plytix-6672bed508a33ce4dbee1873-png.png",
+    "pageUrl": "https://www.northerner.com/uk/velo/velo-peppermint-storm-10-9mg",
+    "label": "VELO Peppermint Storm 10.9mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "skruf-superwhite-no-60-fresh-mint-4-mini",
+    "imageUrl": "https://v3-media-we.northerner.com/uknorthr/images/plytix-6a4506aad90816960d2b8064/1200/630/fill/n/plytix-6a4506aad90816960d2b8064-png.png",
+    "pageUrl": "https://www.northerner.com/uk/skruf-super-white/skruf-superwhite-no-60-fresh-mint-mini-8mg",
+    "label": "Skruf Superwhite No.60 Fresh Mint Mini 8mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "nicorette-freshmint-gum-2-mg-210-pieces",
+    "imageUrl": "https://www.chemist-4-u.com/media/catalog/product/f/r/freshmint210-2mg.png",
+    "pageUrl": "https://www.chemist-4-u.com/nicorette-freshmint-2mg-gum-210",
+    "label": "Nicorette Freshmint 2mg Gum - 210 Pieces",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-wintergreen-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Wintergreen_8mg_Nicotine_Pouches_Zimo.png?v=1774289022",
+    "pageUrl": "https://zimopouches.com/products/wintergreen-8mg-roll-of-5",
+    "label": "ZIMO Wintergreen 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-wintergreen-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/6mg_Wintergreen_Nicotine_Pouches_Zimo.png?v=1774289070",
+    "pageUrl": "https://zimopouches.com/products/wintergreen-6mg-roll-of-5",
+    "label": "ZIMO Wintergreen 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-wintergreen-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/3mg_Nicotine_Pouches_Wintergreen_Zimo.png?v=1774289094",
+    "pageUrl": "https://zimopouches.com/products/wintergreen-3mg-roll-of-5",
+    "label": "ZIMO Wintergreen 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-raspberry-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Raspberry_8mg_Nicotine_Pouches_Zimo.png?v=1774297688",
+    "pageUrl": "https://zimopouches.com/products/raspberry-8mg-roll-of-5",
+    "label": "ZIMO Raspberry 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-raspberry-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/6mg_Raspberry_Nicotine_Pouches_Zimo.png?v=1774297711",
+    "pageUrl": "https://zimopouches.com/products/raspberry-6mg-roll-of-5",
+    "label": "ZIMO Raspberry 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-raspberry-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/6mg_Nicotine_Pouches_Raspberry_Zimo.png?v=1774297734",
+    "pageUrl": "https://zimopouches.com/products/raspberry-3mg-roll-of-5",
+    "label": "ZIMO Raspberry 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-original-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Flavorless_8mg_Nicotine_Pouches_Zimo.png?v=1774461196",
+    "pageUrl": "https://zimopouches.com/products/original-8mg-roll-of-5",
+    "label": "ZIMO Original 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-original-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Flavorless_6mg_Nicotine_Pouches_Zimo.png?v=1774461217",
+    "pageUrl": "https://zimopouches.com/products/original-6mg-roll-of-5",
+    "label": "ZIMO Original 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-original-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Flavorless_3mg_Nicotine_Pouches_Zimo.png?v=1774461236",
+    "pageUrl": "https://zimopouches.com/products/original-3mg-roll-of-5",
+    "label": "ZIMO Original 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-mint-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Mint_8mg_Nicotine_Pouches_Zimo.png?v=1774461296",
+    "pageUrl": "https://zimopouches.com/products/mint-8mg-roll-of-5",
+    "label": "ZIMO Mint 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-mint-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Mint_6mg_Nicotine_Pouches_Zimo.png?v=1774461312",
+    "pageUrl": "https://zimopouches.com/products/mint-6mg-roll-of-5",
+    "label": "ZIMO Mint 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-mint-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Mint_3mg_Nicotine_Pouches_Zimo.png?v=1774461328",
+    "pageUrl": "https://zimopouches.com/products/mint-3mg-roll-of-5",
+    "label": "ZIMO Mint 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-mango-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/7b53069c-4e7c-48b9-ae81-ef4f135f8609.png?v=1773949443",
+    "pageUrl": "https://zimopouches.com/products/mango-8mg-roll-of-5",
+    "label": "ZIMO Mango 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-mango-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Mango_6mg_Nicotine_Pouches_Zimo.png?v=1774461404",
+    "pageUrl": "https://zimopouches.com/products/mango-6mg-roll-of-5",
+    "label": "ZIMO Mango 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-mango-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Mango_3mg_Nicotine_Pouches_Zimo.png?v=1774461422",
+    "pageUrl": "https://zimopouches.com/products/mango-3mg-roll-of-5",
+    "label": "ZIMO Mango 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-lemon-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Lemon_8mg_Nicotine_Pouches_Zimo.png?v=1774461454",
+    "pageUrl": "https://zimopouches.com/products/lemon-8mg-roll-of-5",
+    "label": "ZIMO Lemon 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-lemon-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Lemon_6mg_Nicotine_Pouches_Zimo.png?v=1774461473",
+    "pageUrl": "https://zimopouches.com/products/lemon-6mg-roll-of-5",
+    "label": "ZIMO Lemon 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-lemon-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Lemon_3mg_Nicotine_Pouches_Zimo.png?v=1774461537",
+    "pageUrl": "https://zimopouches.com/products/lemon-3mg-roll-of-5",
+    "label": "ZIMO Lemon 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-grape-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Grape_8mg_Nicotine_Pouches_Zimo.png?v=1774461561",
+    "pageUrl": "https://zimopouches.com/products/grape-8mg-roll-of-5",
+    "label": "ZIMO Grape 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-grape-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Grape_6mg_Nicotine_Pouches_Zimo.png?v=1774461580",
+    "pageUrl": "https://zimopouches.com/products/grape-6mg-roll-of-5",
+    "label": "ZIMO Grape 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-grape-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Grape_3mg_Nicotine_Pouches_Zimo.png?v=1774461601",
+    "pageUrl": "https://zimopouches.com/products/grape-3mg-roll-of-5",
+    "label": "ZIMO Grape 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-cinnamon-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Cinnamon_8mg_Nicotine_Pouches_Zimo.png?v=1774461646",
+    "pageUrl": "https://zimopouches.com/products/cinnamon-8mg-roll-of-5",
+    "label": "ZIMO Cinnamon 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-cinnamon-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Cinnamon_6mg_Nicotine_Pouches_Zimo.png?v=1774461665",
+    "pageUrl": "https://zimopouches.com/products/cinnamon-6mg-roll-of-5",
+    "label": "ZIMO Cinnamon 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-cinnamon-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Cinnamon_3mg_Nicotine_Pouches_Zimo.png?v=1774461686",
+    "pageUrl": "https://zimopouches.com/products/cinnamon-3mg-roll-of-5",
+    "label": "ZIMO Cinnamon 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-blueberry-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Blueberry_8mg_Nicotine_Pouches_Zimo.png?v=1774461729",
+    "pageUrl": "https://zimopouches.com/products/blueberry-8mg-roll-of-5",
+    "label": "ZIMO Blueberry 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-blueberry-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Blueberry_6mg_Nicotine_Pouches_Zimo.png?v=1774461748",
+    "pageUrl": "https://zimopouches.com/products/blueberry-6mg-roll-of-5",
+    "label": "ZIMO Blueberry 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-blueberry-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/Blueberry_3mg_Nicotine_Pouches_Zimo.png?v=1774461771",
+    "pageUrl": "https://zimopouches.com/products/blueberry-3mg-roll-of-5",
+    "label": "ZIMO Blueberry 3 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-goa-wintergreen-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/47c020ad-5e95-4ad3-92f0-ae515973fa92.png?v=1786025331",
+    "pageUrl": "https://zimopouches.com/products/goa-x-zimo-lemon",
+    "label": "GOA x ZIMO Wintergreen 6 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zimo-goa-wintergreen-8mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0863/0717/6754/files/033e5f58-3970-4be2-bb94-cb8e5c2dfb37.png?v=1786025333",
+    "pageUrl": "https://zimopouches.com/products/goa-x-zimo-lemon",
+    "label": "GOA x ZIMO Wintergreen 8 mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-berry-vibe-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/26_1.webp?v=1776927478",
+    "pageUrl": "https://zarpouch.com/products/zar-berry-vibe-6mg",
+    "label": "Berry Vibe 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-berry-vibe-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/ZAR_0508_42.webp?v=1783936397",
+    "pageUrl": "https://zarpouch.com/products/zar-berry-vibe-16mg",
+    "label": "Berry Vibe 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-citrus-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Citrus_3MG_Nicotine_AirPouch.webp?v=1785147923",
+    "pageUrl": "https://zarpouch.com/products/zar-citrus-3mg",
+    "label": "Citrus 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-citrus-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Citrus_6MG_Nicotine_AirPouch.webp?v=1785148008",
+    "pageUrl": "https://zarpouch.com/products/zar-citrus-6mg",
+    "label": "Citrus 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-citrus-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/26.webp?v=1776924659",
+    "pageUrl": "https://zarpouch.com/products/zar-citrus-16mg",
+    "label": "Citrus 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-citrus-35mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Citrus_35MG_Nicotine_AirPouch.webp?v=1785148181",
+    "pageUrl": "https://zarpouch.com/products/zar-citrus-35mg",
+    "label": "Citrus 35MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-cola-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Cola_3MG_Nicotine_AirPouch.webp?v=1785139540",
+    "pageUrl": "https://zarpouch.com/products/zar-cola-3mg",
+    "label": "Cola 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-cola-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/ZAR_0508_3_df51b3af-8d54-47ff-a58f-6693361b7046.png?v=1794279695",
+    "pageUrl": "https://zarpouch.com/products/zar-cola-6mg",
+    "label": "Cola 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-cola-9mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Cola_9MG_Nicotine_AirPouch.webp?v=1785141083",
+    "pageUrl": "https://zarpouch.com/products/zar-cola-9mg",
+    "label": "Cola 9MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-cola-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Cola_16MG_Nicotine_AirPouch.webp?v=1785140729",
+    "pageUrl": "https://zarpouch.com/products/zar-cola-16mg",
+    "label": "Cola 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-cola-35mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Cola_35MG_Nicotine_AirPouch.webp?v=1785140986",
+    "pageUrl": "https://zarpouch.com/products/zar-cola-35mg",
+    "label": "Cola 35MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-cola-6mg-40pcs",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/30_506e11f0-dc9d-4627-bbef-d9af9fbd26a9.png?v=1793598633",
+    "pageUrl": "https://zarpouch.com/products/superpass-products",
+    "label": "ZAR Cola 6 mg (40 pcs)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-fresh-mint-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/5_2.webp?v=1776922481",
+    "pageUrl": "https://zarpouch.com/products/zar-fresh-mint-3mg",
+    "label": "Fresh Mint 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-fresh-mint-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/12.webp?v=1776923082",
+    "pageUrl": "https://zarpouch.com/products/zar-fresh-mint-6mg",
+    "label": "Fresh Mint 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-fresh-mint-9mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/21.webp?v=1776921956",
+    "pageUrl": "https://zarpouch.com/products/zar-fresh-mint-9mg",
+    "label": "Fresh Mint 9MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-fresh-mint-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/25.webp?v=1776924659",
+    "pageUrl": "https://zarpouch.com/products/zar-fresh-mint-16mg",
+    "label": "Fresh Mint 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-fresh-mint-35mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/32.webp?v=1776925014",
+    "pageUrl": "https://zarpouch.com/products/zar-fresh-mint-35mg",
+    "label": "Fresh Mint 35MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-fresh-mint-6mg-40pcs",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/32.png?v=1793598633",
+    "pageUrl": "https://zarpouch.com/products/superpass-products",
+    "label": "ZAR Fresh Mint 6 mg (40 pcs)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-fresh-mint-16mg-40pcs",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/28.png?v=1793598633",
+    "pageUrl": "https://zarpouch.com/products/superpass-products",
+    "label": "ZAR Fresh Mint 16 mg (40 pcs)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-grape-splash-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/ZAR_0508_1_4d5c33ad-6da1-41a8-a059-42b7cb1b246e.png?v=1794278911",
+    "pageUrl": "https://zarpouch.com/products/zar-grape-splash-6mg",
+    "label": "Grape Splash 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-grape-splash-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/ZAR_0508_43.webp?v=1783936722",
+    "pageUrl": "https://zarpouch.com/products/zar-grape-splash-16mg",
+    "label": "Grape Splash 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-lemon-crush-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Lemon_Crush_3MG_Nicotine_AirPouch.webp?v=1785145884",
+    "pageUrl": "https://zarpouch.com/products/zar-lemon-crush-3mg",
+    "label": "Lemon Crush 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-lemon-crush-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Lemon_Crush_6MG_Nicotine_AirPouch.webp?v=1785146010",
+    "pageUrl": "https://zarpouch.com/products/zar-lemon-crush-6mg",
+    "label": "Lemon Crush 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-lemon-crush-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Lemon_Crush_16MG_Nicotine_AirPouch.webp?v=1785146102",
+    "pageUrl": "https://zarpouch.com/products/zar-lemon-crush-16mg",
+    "label": "Lemon Crush 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-lemon-crush-35mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Lemon_Crush_35MG_Nicotine_AirPouch.webp?v=1785146172",
+    "pageUrl": "https://zarpouch.com/products/zar-lemon-crush-35mg",
+    "label": "Lemon Crush 35MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-spearmint-fresh-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/10.webp?v=1776922481",
+    "pageUrl": "https://zarpouch.com/products/zar-spearmint-fresh-3mg",
+    "label": "Spearmint Fresh 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-spearmint-fresh-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/18.webp?v=1776923082",
+    "pageUrl": "https://zarpouch.com/products/zar-spearmint-fresh-6mg",
+    "label": "Spearmint Fresh 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-spearmint-fresh-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/31.webp?v=1776924659",
+    "pageUrl": "https://zarpouch.com/products/zar-spearmint-fresh-16mg",
+    "label": "Spearmint Fresh 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-strawberry-lush-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/9_2.webp?v=1776922480",
+    "pageUrl": "https://zarpouch.com/products/zar-strawberry-lush-3mg",
+    "label": "Strawberry Lush 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-strawberry-lush-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/17.webp?v=1776923082",
+    "pageUrl": "https://zarpouch.com/products/zar-strawberry-lush-6mg",
+    "label": "Strawberry Lush 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-strawberry-lush-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/30.webp?v=1776924659",
+    "pageUrl": "https://zarpouch.com/products/zar-strawberry-lush-16mg",
+    "label": "Strawberry Lush 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-strawberry-lush-35mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/37.webp?v=1776925014",
+    "pageUrl": "https://zarpouch.com/products/zar-strawberry-lush-35mg",
+    "label": "Strawberry Lush 35MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-strawberry-lush-16mg-40pcs",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/26.png?v=1793598634",
+    "pageUrl": "https://zarpouch.com/products/superpass-products",
+    "label": "ZAR Strawberry Lush 16 mg (40 pcs)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-taxes-bbq-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/20260630-zar_nicotine_airpouch.png?v=1788244210",
+    "pageUrl": "https://zarpouch.com/products/superpass-products",
+    "label": "ZAR Taxes BBQ 6 mg (20 pcs)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-watermelon-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Watermelon_3MG_Nicotine_AirPouch.png?v=1785142381",
+    "pageUrl": "https://zarpouch.com/products/zar-watermelon-3mg",
+    "label": "Watermelon 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-watermelon-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/14.webp?v=1776923082",
+    "pageUrl": "https://zarpouch.com/products/zar-watermelon-6mg",
+    "label": "Watermelon 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-watermelon-9mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Watermelon_9MG_Nicotine_AirPouch.webp?v=1785143108",
+    "pageUrl": "https://zarpouch.com/products/zar-watermelon-9mg",
+    "label": "Watermelon 9MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-watermelon-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Watermelon_16MG_Nicotine_AirPouch.webp?v=1785143247",
+    "pageUrl": "https://zarpouch.com/products/zar-watermelon-16mg",
+    "label": "Watermelon 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-watermelon-35mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/Watermelon_35MG_Nicotine_AirPouch.webp?v=1785143442",
+    "pageUrl": "https://zarpouch.com/products/zar-watermelon-35mg",
+    "label": "Watermelon 35MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-wintergreen-bright-3mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/4_1.webp?v=1776922480",
+    "pageUrl": "https://zarpouch.com/products/zar-wintergreen-bright-3mg",
+    "label": "Wintergreen Bright 3MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-wintergreen-bright-6mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/11.webp?v=1776923082",
+    "pageUrl": "https://zarpouch.com/products/zar-wintergreen-bright-6mg",
+    "label": "Wintergreen Bright 6MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zar-airpouch-wintergreen-bright-16mg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0777/1940/4776/files/24.webp?v=1776924659",
+    "pageUrl": "https://zarpouch.com/products/zar-wintergreen-bright-16mg",
+    "label": "Wintergreen Bright 16MG Nicotine AirPouch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "baron-classic",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/baron-classic-png.webp",
+    "pageUrl": "https://engupouches.com/snus/baron-classic/",
+    "label": "Baron Classic",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "baron-fruit-cocktail",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/baron-fruit-cocktail-png.webp",
+    "pageUrl": "https://engupouches.com/snus/baron-fruit-cocktail/",
+    "label": "Baron Fruit Cocktail",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "baron-wintergreen",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/baron-wintergreen-png.webp",
+    "pageUrl": "https://engupouches.com/snus/baron-wintergreen/",
+    "label": "Baron Wintergreen",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-blueberry-20mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/clew-blueberry-20mg-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/clew-blueberry-20mg/",
+    "label": "CLEW Blueberry 20mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-cool-mint-20mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/clew-cool-mint-20mg-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/clew-cool-mint-20mg/",
+    "label": "CLEW Cool Mint 20mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-menthol-20mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/clew-menthol-20mg-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/clew-menthol-20mg/",
+    "label": "CLEW Menthol 20mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-spearmint-20mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/clew-spearmint-20mg-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/clew-spearmint-20mg/",
+    "label": "CLEW Spearmint 20mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "clew-watermelon-20mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/clew-watermelon-20mg-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/clew-watermelon-20mg/",
+    "label": "CLEW Watermelon 20mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-banana-hit",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/cuba-black-banana-hit.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-banana-hit/",
+    "label": "CUBA Black Banana Hit",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-coca-leaf",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-coca-leaf-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-coca-leaf/",
+    "label": "CUBA Black Coca Leaf",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-cola",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-cola-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-cola/",
+    "label": "CUBA Black Cola",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-cold-dry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-cold-dry-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-cold-dry/",
+    "label": "CUBA Black Cold Dry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-double-fresh",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-double-fresh-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-double-fresh/",
+    "label": "CUBA Black Double Fresh",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-grape-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-grape/",
+    "label": "CUBA Black Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-ice-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-ice-spearmint-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-ice-spearmint/",
+    "label": "CUBA Black Ice Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-mango",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-mango-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-mango/",
+    "label": "CUBA Black Mango",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-peach",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-peach-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-peach/",
+    "label": "CUBA Black Peach",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-black-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-black-watermelon-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-black-watermelon/",
+    "label": "CUBA Black Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-ninja-ice-cool",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-ninja-ice-cool-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-ninja-ice-cool/",
+    "label": "CUBA Ninja Ice Cool",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-ninja-mint-fresh",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-ninja-mint-fresh-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-ninja-mint-fresh/",
+    "label": "CUBA Ninja Mint Fresh",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-ninja-orange",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-ninja-orange-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-ninja-orange/",
+    "label": "CUBA Ninja Orange",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-ninja-pinacolada",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-ninja-pinacolada-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-ninja-pinacolada/",
+    "label": "CUBA Ninja Pinacolada",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-white-banana-hit",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-white-banana-hit-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-white-banana-hit/",
+    "label": "CUBA White Banana Hit",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-white-cherry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-white-cherry-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-white-cherry/",
+    "label": "CUBA White Cherry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-white-cold-dry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-white-cold-dry-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-white-cold-dry/",
+    "label": "CUBA White Cold Dry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-white-double-fresh",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-white-double-fresh-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-white-double-fresh/",
+    "label": "CUBA White Double Fresh",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-white-ice-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-white-ice-spearmint-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-white-ice-spearmint/",
+    "label": "CUBA White Ice Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-white-mango",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-white-mango-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-white-mango/",
+    "label": "CUBA White Mango",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "cuba-white-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/cuba-white-watermelon-png.webp",
+    "pageUrl": "https://engupouches.com/snus/cuba-white-watermelon/",
+    "label": "CUBA White Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-14mg-blueberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-14mg-blueberry.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-14mg-blueberry/",
+    "label": "EGP Slim 14mg Blueberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-14mg-citrus-chill",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-14mg-citrus-chill-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-14mg-citrus-chill/",
+    "label": "EGP Slim 14mg Citrus Chill",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-14mg-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-14mg-grape-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-14mg-grape/",
+    "label": "EGP Slim 14mg Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-14mg-ice-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-14mg-ice-mint-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-14mg-ice-mint/",
+    "label": "EGP Slim 14mg Ice Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-14mg-mango",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-14mg-mango-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-14mg-mango/",
+    "label": "EGP Slim 14mg Mango",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-14mg-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-14mg-spearmint-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-14mg-spearmint/",
+    "label": "EGP Slim 14mg Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-14mg-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-14mg-watermelon-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-14mg-watermelon/",
+    "label": "EGP Slim 14mg Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-20mg-blueberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-20mg-blueberry-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-20mg-blueberry/",
+    "label": "EGP Slim 20mg Blueberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-20mg-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-20mg-grape-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-20mg-grape/",
+    "label": "EGP Slim 20mg Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-20mg-ice-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-20mg-ice-mint.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-20mg-ice-mint/",
+    "label": "EGP Slim 20mg Ice Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-20mg-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-20mg-watermelon-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-20mg-watermelon/",
+    "label": "EGP Slim 20mg Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-blueberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-blueberry.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-blueberry/",
+    "label": "EGP Slim 3mg Blueberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-chill",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-chill-4.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-chill/",
+    "label": "EGP Slim 3mg Chill",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-grape-4.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-grape/",
+    "label": "EGP Slim 3mg Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-ice-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-ice-mint-4.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-ice-mint/",
+    "label": "EGP Slim 3mg Ice Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-mango",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-mango-2.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-mango/",
+    "label": "EGP Slim 3mg Mango",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-original-caramel",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/egp-slim-3mg-original-caramel-2-png-1200x1200.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-original-caramel/",
+    "label": "EGP Slim 3mg Original (Caramel)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-smooth",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/egp-slim-3mg-smooth-1-png-1200x1200.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-smooth/",
+    "label": "EGP Slim 3mg Smooth",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-spearmint-4.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-spearmint/",
+    "label": "EGP Slim 3mg Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-watermelon-4.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-watermelon/",
+    "label": "EGP Slim 3mg Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-3mg-wintergreen",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-3mg-wintergreen-4.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-3mg-wintergreen/",
+    "label": "EGP Slim 3mg Wintergreen",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-50mg-blueberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-50mg-blueberry.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-50mg-blueberry/",
+    "label": "EGP Slim 50mg Blueberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-50mg-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-50mg-grape-2.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-50mg-grape/",
+    "label": "EGP Slim 50mg Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-50mg-ice-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-50mg-ice-mint.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-50mg-ice-mint/",
+    "label": "EGP Slim 50mg Ice Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-50mg-mango",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-50mg-mango-2.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-50mg-mango/",
+    "label": "EGP Slim 50mg Mango",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-50mg-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-50mg-spearmint.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-50mg-spearmint/",
+    "label": "EGP Slim 50mg Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-blueberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-blueberry.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-blueberry/",
+    "label": "EGP Slim 6mg Blueberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-chill",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-chill-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-chill/",
+    "label": "EGP Slim 6mg Chill",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-cola",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-cola-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-cola/",
+    "label": "EGP Slim 6mg Cola",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-grape-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-grape/",
+    "label": "EGP Slim 6mg Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-ice-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-ice-mint-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-ice-mint/",
+    "label": "EGP Slim 6mg Ice Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-mango",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-mango-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-mango/",
+    "label": "EGP Slim 6mg Mango",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-original-caramel",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/egp-slim-6mg-original-caramel-png-1200x1200.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-original-caramel/",
+    "label": "EGP Slim 6mg Original (Caramel)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-smooth",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/egp-slim-6mg-smooth-png-1200x1200.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-smooth/",
+    "label": "EGP Slim 6mg Smooth",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-spearmint-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-spearmint/",
+    "label": "EGP Slim 6mg Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-watermelon.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-watermelon/",
+    "label": "EGP Slim 6mg Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-6mg-wintergreen",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-6mg-wintergreen-2.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-6mg-wintergreen/",
+    "label": "EGP Slim 6mg Wintergreen",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-blueberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-blueberry-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-blueberry/",
+    "label": "EGP Slim 9mg Blueberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-citrus-chill",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-citrus-chill-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-citrus-chill/",
+    "label": "EGP Slim 9mg Citrus Chill",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-grape-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-grape/",
+    "label": "EGP Slim 9mg Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-ice-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-ice-mint-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-ice-mint/",
+    "label": "EGP Slim 9mg Ice Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-mango",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-mango-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-mango/",
+    "label": "EGP Slim 9mg Mango",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-spearmint.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-spearmint/",
+    "label": "EGP Slim 9mg Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-watermelon-1.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-watermelon/",
+    "label": "EGP Slim 9mg Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "egp-slim-9mg-wintergreen",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/egp-slim-9mg-wintergreen-3.webp",
+    "pageUrl": "https://engupouches.com/snus/egp-slim-9mg-wintergreen/",
+    "label": "EGP Slim 9mg Wintergreen",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "general-one-vit-white-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/general-one-vit-white-portion.png.webp",
+    "pageUrl": "https://engupouches.com/snus/general-one-vit-white-portion/",
+    "label": "General ONE Vit White Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "goteborgs-rape-xr-white-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/goteborgs-rape-xr-white-portion.png.webp",
+    "pageUrl": "https://engupouches.com/snus/goteborgs-rape-xr-white-portion/",
+    "label": "Göteborgs Rapé XR White Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-banana-strong-7-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-banana-strong-7-5mg.png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-banana-strong-7-5mg/",
+    "label": "HELWIT Banana Strong 7.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-blueberry-4-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-blueberry-45mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-blueberry-4-5mg/",
+    "label": "HELWIT Blueberry 4.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-blueberry-strong-7-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-blueberry-strong-75mg-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-blueberry-strong-7-5mg/",
+    "label": "HELWIT Blueberry Strong 7.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-cherry-4-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-cherry-45mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-cherry-4-5mg/",
+    "label": "HELWIT Cherry 4.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-cola-strong-7-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-cola-strong-75mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-cola-strong-7-5mg/",
+    "label": "HELWIT Cola Strong 7.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-menthol-strong-6mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-menthol-strong-6mg-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-menthol-strong-6mg/",
+    "label": "HELWIT Menthol Strong 6mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-mint-3-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-mint-35mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-mint-3-5mg/",
+    "label": "HELWIT Mint 3.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-mocha-4-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-mocha-45mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-mocha-4-5mg/",
+    "label": "HELWIT Mocha 4.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-mocha-strong-7-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-mocha-strong-75mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-mocha-strong-7-5mg/",
+    "label": "HELWIT Mocha Strong 7.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-orange-4-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-orange-45mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-orange-4-5mg/",
+    "label": "HELWIT Orange 4.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-strawberry-4-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-strawberry-45mg-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-strawberry-4-5mg/",
+    "label": "HELWIT Strawberry 4.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-vanilla-3-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-vanilla-35mg-jpg.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-vanilla-3-5mg/",
+    "label": "HELWIT Vanilla 3.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "helwit-watermelon-3-5mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/helwit-watermelon-35mg-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/helwit-watermelon-3-5mg/",
+    "label": "HELWIT Watermelon 3.5mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-black-120mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-black-120mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-black-120mg/",
+    "label": "ICEBERG Black 120mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-cola-12mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-cola-12mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-cola-12mg/",
+    "label": "ICEBERG Cola 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-cool-mint-12mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-cool-mint-12mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-cool-mint-12mg/",
+    "label": "ICEBERG Cool Mint 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-crazy-mix-120mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-crazy-mix-120mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-crazy-mix-120mg/",
+    "label": "ICEBERG Crazy Mix 120mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-double-mint-120mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-double-mint-120mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-double-mint-120mg/",
+    "label": "ICEBERG Double Mint 120mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-emerald-120mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-emerald-120mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-emerald-120mg/",
+    "label": "ICEBERG Emerald 120mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-grape-gum-100mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-grape-gum-100mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-grape-gum-100mg/",
+    "label": "ICEBERG Grape Gum 100mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-hardcore-black-fury",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-hardcore-black-fury-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-hardcore-black-fury/",
+    "label": "ICEBERG Hardcore Black Fury",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-hardcore-dark-matter",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-hardcore-dark-matter-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-hardcore-dark-matter/",
+    "label": "ICEBERG Hardcore Dark Matter",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-hardcore-frozen-pulse",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-hardcore-frozen-pulse-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-hardcore-frozen-pulse/",
+    "label": "ICEBERG Hardcore Frozen Pulse",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-hot-ace-blueberry-100mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-hot-ace-blueberry-100mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-hot-ace-blueberry-100mg/",
+    "label": "ICEBERG Hot ACE Blueberry 100mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-hot-ace-grape-100mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-hot-ace-grape-100mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-hot-ace-grape-100mg/",
+    "label": "ICEBERG Hot ACE Grape 100mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-hot-ace-mango-100mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-hot-ace-mango-100mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-hot-ace-mango-100mg/",
+    "label": "ICEBERG Hot ACE Mango 100mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-hot-ace-orange-100mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-hot-ace-orange-100mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-hot-ace-orange-100mg/",
+    "label": "ICEBERG Hot ACE Orange 100mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-kiwi-strawberry-12mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-kiwi-strawberry-12mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-kiwi-strawberry-12mg/",
+    "label": "ICEBERG Kiwi Strawberry 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-mango-banana-12mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-mango-banana-12mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-mango-banana-12mg/",
+    "label": "ICEBERG Mango Banana 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-mint-explosion-12mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-mint-explosion-12mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-mint-explosion-12mg/",
+    "label": "ICEBERG Mint Explosion 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-sour-berries-120mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-sour-berries-120mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-sour-berries-120mg/",
+    "label": "ICEBERG Sour Berries 120mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-strip-black",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-strip-black-png.webp",
+    "pageUrl": "https://engupouches.com/nicotine-strips/iceberg-strip-black/",
+    "label": "ICEBERG Strip Black",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-strip-energy",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-strip-engergy-png.webp",
+    "pageUrl": "https://engupouches.com/nicotine-strips/iceberg-strip-engergy/",
+    "label": "ICEBERG Strip Energy",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-strip-grape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-strip-grape-png.webp",
+    "pageUrl": "https://engupouches.com/nicotine-strips/iceberg-strip-grape/",
+    "label": "ICEBERG Strip Grape",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-strip-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-strip-mint-png.webp",
+    "pageUrl": "https://engupouches.com/nicotine-strips/iceberg-strip-mint/",
+    "label": "ICEBERG Strip Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-strip-peach",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-strip-peach-png.webp",
+    "pageUrl": "https://engupouches.com/nicotine-strips/iceberg-strip-peach/",
+    "label": "ICEBERG Strip Peach",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-watermelon-12mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-watermelon-12mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-watermelon-12mg/",
+    "label": "ICEBERG Watermelon 12mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "iceberg-watermelon-mint-gum-100mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/iceberg-watermelon-mint-gum-100mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/iceberg-watermelon-mint-gum-100mg/",
+    "label": "ICEBERG Watermelon Mint Gum 100mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-apple",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/killa-apple.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-apple/",
+    "label": "KILLA Apple",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-banana-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-banana-ice-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-banana-ice/",
+    "label": "KILLA Banana Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-blueberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-blueberry-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-blueberry/",
+    "label": "KILLA Blueberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-bubblegum",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/killa-bubblegum-1.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-bubblegum/",
+    "label": "KILLA Bubblegum",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-cola",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-cola.png.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-cola/",
+    "label": "KILLA Cola",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-cold-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-cold-mint-jpg.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-cold-mint/",
+    "label": "KILLA Cold Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-double-dutch-cold",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/killa-double-dutch-cold-1.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-double-dutch-cold/",
+    "label": "KILLA Double Dutch Cold",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-energy",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-energy-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-energy/",
+    "label": "KILLA Energy",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-exclusive-blue-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/killa-exclusive-blue-mint-jpg.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-exclusive-blue-mint/",
+    "label": "KILLA Exclusive Blue Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-exclusive-double-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-exclusive-double-mint-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-exclusive-double-mint/",
+    "label": "KILLA Exclusive Double Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-grape-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-grape-ice-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-grape-ice/",
+    "label": "KILLA Grape Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-mango-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/killa-mango-ice-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-mango-ice/",
+    "label": "KILLA Mango Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "killa-spearmint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/killa-spearmint-1.webp",
+    "pageUrl": "https://engupouches.com/snus/killa-spearmint/",
+    "label": "KILLA Spearmint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "loop-habanero-mint-strong",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/loop-habanero-mint-strong-png.webp",
+    "pageUrl": "https://engupouches.com/snus/loop-habanero-mint-strong/",
+    "label": "LOOP Habanero Mint Strong",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "noto-spice-series-ginger",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/noto-spice-series-ginger-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/noto-spice-series-ginger/",
+    "label": "NOTO Spice Series Ginger",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "noto-tea-series-bergamia",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/noto-tea-series-bergamia-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/noto-tea-series-bergamia/",
+    "label": "NOTO Tea Series Bergamia",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "noto-tea-series-jasmine",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/noto-tea-series-jasmine-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/noto-tea-series-jasmine/",
+    "label": "NOTO Tea Series Jasmine",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "noto-wood-series-pine",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/noto-wood-series-pine-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/noto-wood-series-pine/",
+    "label": "NOTO Wood Series Pine",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "odens-cold-extreme-white-dry-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/odens-cold-extreme-white-dry-portion-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/odens-cold-extreme-white-dry-portion/",
+    "label": "Oden’s Cold Extreme White Dry Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "odens-cold-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/odens-cold-portion-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/odens-cold-portion/",
+    "label": "Oden’s Cold Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "odens-no-3-white-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/odens-no-3-white-portion-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/odens-no-3-white-portion/",
+    "label": "Oden’s No 3 White Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "odens-original-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/odens-original-portion-5-png.webp",
+    "pageUrl": "https://engupouches.com/snus/odens-original-portion/",
+    "label": "Oden’s Original Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "one-bla-goteborgs-rape",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/one-bla-goteborgs-rape.png.webp",
+    "pageUrl": "https://engupouches.com/snus/one-bla-goteborgs-rape/",
+    "label": "ONE Blå Göteborgs Rapé",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-blue-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-blue-mint-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-blue-mint/",
+    "label": "PABLO Exclusive Blue Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-frosted-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-frosted-ice-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-frosted-ice/",
+    "label": "PABLO Exclusive Frosted Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-frosted-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-frosted-mint-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-frosted-mint/",
+    "label": "PABLO Exclusive Frosted Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-grape-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-grape-ice-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-grape-ice/",
+    "label": "PABLO Exclusive Grape Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-green-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-green-mint-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-green-mint/",
+    "label": "PABLO Exclusive Green Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-lemonade",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-lemonade-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-lemonade/",
+    "label": "PABLO Exclusive Lemonade",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-mango-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-mango-ice-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-mango-ice/",
+    "label": "PABLO Exclusive Mango Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-exclusive-strawberry-watermelon",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-exclusive-strawberry-watermelon-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-exclusive-strawberry-watermelon/",
+    "label": "PABLO Exclusive Strawberry Watermelon",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-gold-edition-blue-raspberry",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-gold-edition-blue-raspberry-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-gold-edition-blue-raspberry/",
+    "label": "PABLO Gold Edition Blue Raspberry",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-gold-edition-frosted-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-gold-edition-frosted-ice-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-gold-edition-frosted-ice/",
+    "label": "PABLO Gold Edition Frosted Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-gold-edition-frosted-mint",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-gold-edition-frosted-mint-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-gold-edition-frosted-mint/",
+    "label": "PABLO Gold Edition Frosted Mint",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-gold-edition-grape-ice",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-gold-edition-grape-ice-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-gold-edition-grape-ice/",
+    "label": "PABLO Gold Edition Grape Ice",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-gold-edition-tropical-punch",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-gold-edition-tropical-punch-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-gold-edition-tropical-punch/",
+    "label": "PABLO Gold Edition Tropical Punch",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-ice-cold-danger-strong-24mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-ice-cold-danger-strong-24mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-ice-cold-danger-strong-24mg/",
+    "label": "PABLO Ice Cold Danger Strong 24mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "pablo-ice-cold-danger-strong-35mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/pablo-ice-cold-danger-strong-35mg-png.webp",
+    "pageUrl": "https://engupouches.com/snus/pablo-ice-cold-danger-strong-35mg/",
+    "label": "PABLO Ice Cold Danger Strong 35mg",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "siberia-black-white-dry-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/siberia-black-white-dry-portion-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/siberia-black-white-dry-portion/",
+    "label": "SIBERIA Black White Dry Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "siberia-blue-portion-white",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/siberia-blue-portion-white-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/siberia-blue-portion-white/",
+    "label": "SIBERIA Blue Portion White",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "siberia-brown-slim-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/siberia-brown-slim-portion-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/siberia-brown-slim-portion/",
+    "label": "SIBERIA Brown Slim Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "siberia-red-white-dry-portion",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/siberia-red-white-dry-portion-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/siberia-red-white-dry-portion/",
+    "label": "SIBERIA Red White Dry Portion",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-blue-raspberry-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-blue-raspberry-6-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-blue-raspberry/",
+    "label": "VELO Blue Raspberry (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-blushy-berry-9mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-blushy-berry-9mg-japan-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-blushy-berry-9mg-japan-label/",
+    "label": "VELO Blushy Berry 9 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-breeze-mango-4mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-breeze-mango-4mg-japan-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-breeze-mango-4mg-japan-label/",
+    "label": "VELO Breeze Mango 4 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-crispy-peppermint-mini-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/04/velo-crispy-peppermint-mini-1.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-crispy-peppermint-mini/",
+    "label": "VELO Crispy Peppermint Mini (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-green-spearmint-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-green-spearmint-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-green-spearmint/",
+    "label": "VELO Green Spearmint (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-groove-grape-4mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-groove-grape-4mg-japan-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-groove-grape-4mg-japan-label/",
+    "label": "VELO Groove Grape 4 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-icy-berries-4mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-icy-berries-4mg-japan-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-icy-berries-4mg-japan-label/",
+    "label": "VELO Icy Berries 4 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-icy-berry-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-icy-berry-1-jpg.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-icy-berry/",
+    "label": "VELO Icy Berry (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-icy-cherry-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-icy-cherry-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-icy-cherry/",
+    "label": "VELO Icy Cherry (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-mighty-peppermint-6mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-mighty-peppermint-6mg-japan-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-mighty-peppermint-6mg-japan-label/",
+    "label": "VELO Mighty Peppermint 6 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-mighty-peppermint-9mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-mighty-peppermint-9mg-japan-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-mighty-peppermint-9mg-japan-label/",
+    "label": "VELO Mighty Peppermint 9 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-orange-spark-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-orange-spark-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-orange-spark/",
+    "label": "VELO Orange Spark (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-purple-grape-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-purple-grape-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-purple-grape/",
+    "label": "VELO Purple Grape (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-simply-spearmint-mini-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-simply-spearmint-mini-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-simply-spearmint-mini/",
+    "label": "VELO Simply Spearmint Mini (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-sniffy-spearmint-6mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-sniffy-spearmint-6mg-japan-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-sniffy-spearmint-6mg-japan-label/",
+    "label": "VELO Sniffy Spearmint 6 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-sniffy-spearmint-9mg-japan-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-sniffy-spearmint-9mg-japan-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-sniffy-spearmint-9mg-japan-label/",
+    "label": "VELO Sniffy Spearmint 9 mg (Japan Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-sweet-papaya-mclaren-edition-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-sweet-papaya-mclaren-edition-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-sweet-papaya-mclaren-edition/",
+    "label": "VELO Sweet Papaya McLaren Edition (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "velo-tropical-mango-14mg-eu",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/velo-tropical-mango-14mg-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/velo-tropical-mango-14mg/",
+    "label": "VELO Tropical Mango 14 mg (EU Edition)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "xr-general-slim-white",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/xr-general-slim-white.png.webp",
+    "pageUrl": "https://engupouches.com/snus/xr-general-slim-white/",
+    "label": "XR General Slim White",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-apple-mint-mini-dry-3mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-apple-mint-mini-dry-3mg.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-apple-mint-mini-dry-3mg-sweden-label/",
+    "label": "ZYN Apple Mint Mini Dry 3 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-apple-mint-slim-9mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-apple-mint-slim-9mg-sweden-label-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-apple-mint-slim-9mg-sweden-label/",
+    "label": "ZYN Apple Mint Slim 9 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-black-cherry-mini-dry-6mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-black-cherry-mini-dry-6mg.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-black-cherry-mini-dry-6mg-sweden-label/",
+    "label": "ZYN Black Cherry Mini Dry 6 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-citrus-mini-dry-3mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-citrus-mini-dry-3mg-sweden-label-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-citrus-mini-dry-3mg-sweden-label/",
+    "label": "ZYN Citrus Mini Dry 3 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-citrus-slim-9mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-citrus-slim-9mg.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-citrus-slim-9mg-sweden-label/",
+    "label": "ZYN Citrus Slim 9 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-coffee-mini-dry-3mg-thai-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-coffee-mini-dry-3mg-thai-label-2-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-coffee-mini-dry-3mg-thai-label/",
+    "label": "ZYN Coffee Mini Dry 3 mg (Thai Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-coffee-mini-dry-6mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-coffee-mini-dry-6mg-sweden-label-3-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-coffee-mini-dry-6mg-sweden-label/",
+    "label": "ZYN Coffee Mini Dry 6 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-cool-mint-medium-mini-dry-3mg-thai-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-cool-mint-medium-mini-dry-3mg-thai-label-5-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-cool-mint-medium-mini-dry-3mg-thai-label/",
+    "label": "ZYN Cool Mint Medium Mini Dry 3 mg (Thai Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-cool-mint-mini-dry-6mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-cool-mint-mini-dry-6mg-sweden-label-5-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-cool-mint-mini-dry-6mg-sweden-label/",
+    "label": "ZYN Cool Mint Mini Dry 6 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-cool-mint-slim-9mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-cool-mint-slim-9mg-sweden-label-2-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-cool-mint-slim-9mg-sweden-label/",
+    "label": "ZYN Cool Mint Slim 9 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-cool-mint-strong-mini-dry-6mg-thai-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-cool-mint-strong-mini-dry-6mg-thai-label-4-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-cool-mint-strong-mini-dry-6mg-thai-label/",
+    "label": "ZYN Cool Mint Strong Mini Dry 6 mg (Thai Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-icy-blackcurrant-slim-13-5mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-icy-blackcurrant-slim-135mg-sweden-label-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-icy-blackcurrant-slim-13-5mg-sweden-label/",
+    "label": "ZYN Icy Blackcurrant Slim 13.5 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-apple-mint-low",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-apple-mint-low-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-apple-mint-low/",
+    "label": "ZYN Japan Apple Mint Low",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-apple-mint-medium",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-apple-mint-medium-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-apple-mint-medium/",
+    "label": "ZYN Japan Apple Mint Medium",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-cool-mint-low",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-cool-mint-low-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-cool-mint-low/",
+    "label": "ZYN Japan Cool Mint Low",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-cool-mint-medium",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-cool-mint-medium-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-cool-mint-medium/",
+    "label": "ZYN Japan Cool Mint Medium",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-peach-low",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-peach-low-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-peach-low/",
+    "label": "ZYN Japan Peach Low",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-peach-medium",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-peach-medium-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-peach-medium/",
+    "label": "ZYN Japan Peach Medium",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-spearmint-low",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-spearmint-low-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-spearmint-low/",
+    "label": "ZYN Japan Spearmint Low",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-japan-spearmint-medium",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-japan-spearmint-medium-1.png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-japan-spearmint-medium/",
+    "label": "ZYN Japan Spearmint Medium",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-menthol-ice-slim-16-5mg-sweden-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-menthol-ice-slim-165mg-sweden-label-1-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-menthol-ice-slim-16-5mg-sweden-label/",
+    "label": "ZYN Menthol Ice Slim 16.5 mg (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-peach-mini-dry-3mg-thai-label",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-peach-mini-dry-3mg-thai-label-4-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-peach-mini-dry-3mg-thai-label/",
+    "label": "ZYN Peach Mini Dry 3 mg (Thai Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
+  },
+  {
+    "productId": "zyn-spearmint-mini-dry-3mg",
+    "imageUrl": "https://engupouches.com/wp-content/uploads/2026/05/zyn-spearmint-mini-dry-3mg-thai-label-png.webp",
+    "pageUrl": "https://engupouches.com/snus/zyn-spearmint-mini-dry-3mg/",
+    "label": "ZYN Spearmint Mini Dry 3 mg (Thai Label) (Sweden Label)",
+    "match": "exact-variant",
+    "accessedAt": "2026-11-30"
   }
 ]

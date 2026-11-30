@@ -19,6 +19,7 @@ export const brandCountries: BrandCountry[] = [
   { slug: "denmark", name: { en: "Denmark", zh: "丹麦" }, regions: ["europe"], coordinates: { lon: 9.5, lat: 56 } },
   { slug: "united-kingdom", name: { en: "United Kingdom", zh: "英国" }, regions: ["europe"], coordinates: { lon: -2.5, lat: 54 } },
   { slug: "switzerland", name: { en: "Switzerland", zh: "瑞士" }, regions: ["europe"], coordinates: { lon: 8.2, lat: 46.8 } },
+  { slug: "poland", name: { en: "Poland", zh: "波兰" }, regions: ["europe"], coordinates: { lon: 19.1, lat: 52.0 } },
   { slug: "united-states", name: { en: "United States", zh: "美国" }, regions: ["north-america"], coordinates: { lon: -98.5, lat: 39.8 } },
   { slug: "unconfirmed", name: { en: "Other brands", zh: "其他品牌" }, regions: [] },
 ];

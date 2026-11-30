@@ -5,6 +5,7 @@ import { enrichBrand, enrichProduct } from "./catalog-enrichment";
 import { traditionalBrands, traditionalManufacturers, traditionalProducts } from "./traditional-products";
 import { expandedBrands, expandedProducts } from "./catalog-expansion";
 import { supplementalBrands, supplementalProducts } from "./catalog-supplement";
+import { storefrontBrands, storefrontManufacturers, storefrontProducts } from "./storefront-additions";
 import { attachProductImage } from "./product-images";
 
 const accessedAt = "2026-09-23";
@@ -593,112 +594,15 @@ const onPlusProducts: Product[] = onPlusFlavors.map((item) => {
   };
 });
 
-const huabaoContextSource = officialSource(
-  "huabao-oral-tobacco-rd-context",
-  "Huabao 2026 technology projects article",
-  "https://www.hbglobal.com/news-graphics/591.html",
-  "Huabao says it is advancing oral-tobacco formulation, release-mechanism and controlled-release-carrier research. This article does not name NF1.0, NF2.0/AERO or MO and does not verify their specifications, commercial status, or manufacturer attribution. | 中文：华宝公开资料提到口含烟制剂、释放机理及控释载体研究，但未提及 NF1.0、NF2.0/AERO 或 MO，也未核实这些产品的规格、上市状态或制造商归属。",
-);
-
 const huabaoManufacturerName = "Shenzhen Huabao Collaborative Innovation Technology Research Institute Co., Ltd.";
 const huabaoGroup = "Huabao International Holdings Limited (group affiliation; direct parent not established)";
-const huabaoManufacturerAttribution: Source = {
-  ...userProvidedSource("huabao-legal-manufacturer-owner", "Project-owner confirmation of HUABAO legal manufacturer", undefined,
-    "The project owner identifies 深圳华宝协同创新技术研究院有限公司 as manufacturer of NF1.0, NF2.0/AERO and MO. The English name is a translation. Factory locations and market authorization are separate matters. | 中文：项目提供者确认 NF1.0、NF2.0/AERO 和 MO 的制造商为深圳华宝协同创新技术研究院有限公司；英文名称为译名。具体工厂地点及市场许可另行核查。"),
-  accessedAt: "2026-09-30",
-};
 const huabaoGroupSource: Source = {
   ...officialSource("huabao-legal-entity-group", "Huabao International: NGP business and affiliated companies", "https://www.hbglobal.com/tobacco-raw-materials-and-materials-industry/",
-    "The group website lists 深圳华宝协同创新技术研究院有限公司 among its NGP enterprises. This supports group affiliation, not the immediate legal shareholder or the factory of a specific product. | 中文：集团官网将深圳华宝协同创新技术研究院有限公司列为旗下 NGP 企业，支持集团归属；不据此确定直接法律股东或具体产品工厂。"),
+    "The group website lists 深圳华宝协同创新技术研究院有限公司 among its NGP enterprises. This supports group affiliation, not the immediate legal shareholder or a specific product. | 中文：集团官网将深圳华宝协同创新技术研究院有限公司列为旗下 NGP 企业，支持集团归属；不据此确定直接法律股东或具体产品。"),
   accessedAt: "2026-09-30", verifiedAt: "2026-09-30",
 };
 
-const huabaoProducts: Product[] = [
-  {
-    id: "huabao-incootine-nf1-oral-film",
-    slug: "huabao-nf1-oral-film",
-    legacySlugs: ["huabao-incootine-nf1-oral-film"],
-    productName: "NF1.0 Oral Nicotine Film (reported)",
-    brandId: "huabao",
-    series: "NF1.0",
-    categoryId: "nicotine-films",
-    subcategory: "Oral Film",
-    formatId: "film",
-    physicalFormDetails: { shape: "sheet", unitization: "pre-portioned" },
-    manufacturerId: "huabao-research-institute-reported",
-    markets: [],
-    status: "unknown",
-    shortDescription: "Project-owner-described as a single gel film sheet; product image and product-level specifications have not been independently verified.",
-    localizedShortDescription: {
-      en: "Project-owner-described as a single gel film sheet; product image and product-level specifications have not been independently verified.",
-      zh: "据项目提供者描述，为一张凝胶膜片；对应实物图及产品级规格尚未独立核实。",
-    },
-    sources: [
-      userProvidedSource("nf1-owner-description", "Project-owner-provided NF1.0 product description", undefined, "The project owner describes NF1.0 as a single oral gel film sheet. Nicotine strength, film composition, dimensions, release behavior and product availability remain unverified. Manufacturer identification is recorded in the separate legal-manufacturer source. | 中文：项目提供者描述 NF1.0 为一张口含凝胶膜片；尼古丁强度、膜片组成与尺寸、释放特性及产品供应情况仍待核实。制造商名称见独立的法律制造商确认来源。"),
-      huabaoContextSource,
-    ],
-    verificationStatus: "pending",
-    specifications: { kind: "film", filmMaterial: "Gel film (project-owner description; composition unverified) | 中文：凝胶膜（据项目提供者描述；具体组成待核实）" },
-  },
-  {
-    id: "huabao-incootine-nf2-aero-pouch",
-    slug: "huabao-nf2-aero-pouch",
-    legacySlugs: ["huabao-incootine-nf2-aero-pouch"],
-    productName: "AERO Pouch (NF2.0)",
-    brandId: "huabao",
-    series: "NF2.0 / AERO",
-    categoryId: "nicotine-pouches",
-    formatId: "pouch",
-    physicalFormDetails: { shape: "other", unitization: "pre-portioned" },
-    manufacturerId: "huabao-research-institute-reported",
-    markets: [],
-    status: "unknown",
-    shortDescription: "Described as a gel film sheet covered by nonwoven fabric; the supplied infographic depicts the layered construction but is not retail-packaging photography.",
-    localizedShortDescription: {
-      en: "Described as a gel film sheet covered by nonwoven fabric; the supplied infographic depicts the layered construction but is not retail-packaging photography.",
-      zh: "据描述，以无纺布覆盖凝胶薄片；所附说明图展示了层状结构，但不是零售包装实拍图。",
-    },
-    productImage: "/products/huabao-incootine-aero-pouch-infographic.png",
-    imageSource: userProvidedSource("aero-infographic-image", "Project-owner-supplied HUABAO Nicotine AERO Pouch infographic", "/products/huabao-incootine-aero-pouch-infographic.png", "Infographic, not a retail pack photo. It depicts nonwoven fabric / nicotine film / nonwoven fabric. Example strengths and flavours on the image are not treated as verified variants. | 中文：说明图，并非零售包装实拍；图示结构为无纺布／尼古丁膜／无纺布。图中强度与口味示例未作为已核实规格录入。"),
-    sources: [
-      userProvidedSource("aero-owner-description", "Project-owner-provided NF2.0 / AERO product description", undefined, "The project owner describes NF2.0, also called AERO, as a gel film sheet covered by nonwoven fabric. | 中文：项目提供者描述 NF2.0（又称 AERO）为以无纺布覆盖凝胶薄片的口含薄膜袋。"),
-      userProvidedSource("aero-infographic", "Project-owner-supplied HUABAO Nicotine AERO Pouch infographic", "/products/huabao-incootine-aero-pouch-infographic.png", "The infographic labels the product AERO Pouch and depicts the layered structure. Example flavour and strength lists are incomplete marketing claims and have not been independently verified. | 中文：说明图标注 AERO Pouch 并展示层状结构；图中的口味和强度示例为不完整宣传信息，尚未独立核实。"),
-      huabaoContextSource,
-    ],
-    verificationStatus: "pending",
-    specifications: { kind: "pouch", pouchMaterial: "Nonwoven fabric layers shown in supplied infographic; exact materials and construction unverified | 中文：所附说明图显示无纺布层；具体材料与结构待核实" },
-  },
-  {
-    id: "huabao-incootine-mo-gel-pouch",
-    slug: "huabao-mo-gel-pouch",
-    legacySlugs: ["huabao-incootine-mo-gel-pouch"],
-    productName: "MO Gel Pouch",
-    brandId: "huabao",
-    series: "MO",
-    categoryId: "nicotine-pouches",
-    formatId: "pouch",
-    physicalFormDetails: { shape: "other", unitization: "pre-portioned" },
-    manufacturerId: "huabao-research-institute-reported",
-    markets: [],
-    status: "unknown",
-    shortDescription: "Described as a nicotine pouch combining nicotine particles and gel fragments; the supplied infographic is illustrative and not retail-packaging photography.",
-    localizedShortDescription: {
-      en: "Described as a nicotine pouch combining nicotine particles and gel fragments; the supplied infographic is illustrative and not retail-packaging photography.",
-      zh: "据描述，为尼古丁颗粒与凝胶碎片混合的尼古丁袋；所附说明图为示意图，并非零售包装实拍图。",
-    },
-    productImage: "/products/huabao-incootine-gel-pouch-infographic.png",
-    imageSource: userProvidedSource("gel-pouch-infographic-image", "Project-owner-supplied HUABAO Nicotine Gel Pouch infographic", "/products/huabao-incootine-gel-pouch-infographic.png", "Infographic, not a retail pack photo. Product structure and examples are attributed to the supplied image; manufacturing location, regulatory claims, and listed variants have not been independently verified. | 中文：说明图，并非零售包装实拍；产品结构与示例信息来自所附图片，生产地点、监管声明及所列规格尚未独立核实。"),
-    sources: [
-      userProvidedSource("mo-owner-description", "Project-owner-provided MO product description", undefined, "The project owner describes MO as a nicotine gel pouch combining nicotine particles and gel fragments. | 中文：项目提供者描述 MO 为尼古丁颗粒与凝胶碎片混合的尼古丁凝胶袋。"),
-      userProvidedSource("gel-pouch-infographic", "Project-owner-supplied HUABAO Nicotine Gel Pouch infographic", "/products/huabao-incootine-gel-pouch-infographic.png", "The infographic describes gel-shard nicotine pouches and displays example strengths and flavours. It also contains production and regulatory claims; none are independently verified or recorded as facts here. | 中文：说明图描述含凝胶碎片的尼古丁袋，并列出强度和口味示例。图片还含生产地及监管声明，均未独立核实，因此未作为事实录入。"),
-      huabaoContextSource,
-    ],
-    verificationStatus: "pending",
-    specifications: { kind: "pouch" },
-  },
-];
-
-const productRecords: Product[] = [...zynProducts, ...zynUltraProducts, ...zynSwissProducts, ...nicoretteProducts, ...veloProducts, ...swedishSnusProducts, ...onPlusProducts, ...huabaoProducts, ...traditionalProducts, ...expandedProducts, ...supplementalProducts, ...asianProducts];
+const productRecords: Product[] = [...zynProducts, ...zynUltraProducts, ...zynSwissProducts, ...nicoretteProducts, ...veloProducts, ...swedishSnusProducts, ...onPlusProducts, ...traditionalProducts, ...expandedProducts, ...supplementalProducts, ...asianProducts, ...storefrontProducts];
 
 const marketRegulatorySources: Record<string, Source> = {
   "united-states": currentRegulatorSource(
@@ -729,6 +633,7 @@ const marketRegulatorySources: Record<string, Source> = {
 
 const marketNamesBySlug: Record<string, LocalizedText> = {
   japan: { en: "Japan", zh: "日本" },
+  thailand: { en: "Thailand", zh: "泰国" },
   russia: { en: "Russia", zh: "俄罗斯" },
   "south-korea": { en: "South Korea", zh: "韩国" },
   "united-states": { en: "United States", zh: "美国" },
@@ -760,23 +665,6 @@ function officialProductEvidence(product: Product): Source | undefined {
 }
 
 const productRecordsWithManufacturerData: Product[] = productRecords.map((product) => {
-  if (product.brandId === "huabao") {
-    const isMO = product.series === "MO";
-    return {
-      ...product,
-      parentCompany: huabaoGroup,
-      countryOfOrigin: isMO ? "Indonesia (reported)" : undefined,
-      countryOfOriginBasis: isMO ? {
-        en: "The supplied MO Gel Pouch infographic states that manufacturing takes place at Huabao's NGP facility in Indonesia. Recorded as a manufacturer claim in owner-supplied material; the exact factory and batch have not been independently confirmed. It does not establish FDA product authorization or a sales market.",
-        zh: "所附 MO Gel Pouch 说明图称产品在华宝印尼 NGP 工厂生产。此处按项目提供者提交材料中的厂家声明记录；具体工厂及批次尚未独立确认，也不构成 FDA 产品上市许可或销售市场依据。",
-      } : {
-        en: "The identified manufacturer is a Shenzhen company; no reviewed source identifies the production country or factory of this specific product. The MO infographic's Indonesia claim is not applied to NF1.0 or NF2.0/AERO.",
-        zh: "已确认的制造商名称为深圳公司，但所查资料未载明本款产品的生产国家或工厂。MO 说明图中的印尼产地声明不套用到 NF1.0 或 NF2.0/AERO。",
-      },
-      sources: [...product.sources, huabaoManufacturerAttribution, huabaoGroupSource],
-      lastVerified: "2026-09-30",
-    };
-  }
   if (product.brandId === "zyn" && product.markets.includes("switzerland")) {
     return {
       ...product,
@@ -862,18 +750,14 @@ const brandRecords: Brand[] = [
     brandCountry: "China",
     countryOfOrigin: "China",
     manufacturerIds: ["huabao-research-institute-reported"],
+    officialWebsite: "https://www.hbglobal.com/tobacco-raw-materials-and-materials-industry/",
     localizedDescription: {
-      en: "Chinese oral nicotine R&D brand by Shenzhen Huabao Collaborative Innovation Technology Research Institute, spanning oral gel films (NF1.0) and hybrid gel/aero pouches (NF2.0, MO).",
-      zh: "中国深圳华宝协同创新技术研究院研发的口含尼古丁系列，覆盖凝胶口含膜（NF1.0）及膜囊／凝胶微粒复合袋装体系（NF2.0 AERO、MO）。",
+      en: "Chinese oral nicotine and tobacco R&D brand profile associated with Shenzhen Huabao Collaborative Innovation Technology Research Institute under Huabao International.",
+      zh: "华宝国际旗下关联中国深圳华宝协同创新技术研究院的口含烟及尼古丁研发品牌档案。",
     },
-    categoryIds: ["nicotine-films", "nicotine-pouches"],
-    formatIds: ["film", "pouch"],
     sources: [
       userProvidedSource("huabao-brand-country", "Project-owner identification of HUABAO as the brand and China as its brand country", undefined, "The project owner directly identifies the brand as HUABAO and its country as China. This does not establish any product's manufacturing location or sales market. | 中文：项目提供者确认品牌名为 HUABAO、品牌所属国为中国；这不能证明任何产品的生产地点或销售市场。"),
-      userProvidedSource("huabao-mark-owner-attribution", "Project-owner-supplied HUABAO-mark product infographics and Huabao Research Institute attribution", undefined, "The supplied AERO and Gel Pouch infographics display the HUABAO brand. The project's later manufacturer correction is recorded separately; production sites require product-specific evidence. | 中文：所附 AERO 与 Gel Pouch 说明图显示 HUABAO 品牌；项目提供者后续对制造商全称的更正另行记录，生产地点须有对应产品依据。"),
-      huabaoManufacturerAttribution,
       huabaoGroupSource,
-      huabaoContextSource,
     ],
     verificationStatus: "pending",
   },
@@ -999,7 +883,7 @@ const brandRecords: Brand[] = [
   },
 ];
 
-export const brands: Brand[] = [...brandRecords, ...traditionalBrands, ...expandedBrands, ...supplementalBrands, ...asianBrands].map(enrichBrand).map(applyResearchedAffiliation).map(brand => {
+export const brands: Brand[] = [...brandRecords, ...traditionalBrands, ...expandedBrands, ...supplementalBrands, ...asianBrands, ...storefrontBrands].map(enrichBrand).map(applyResearchedAffiliation).map(brand => {
   const records = products.filter(product => product.brandId === brand.id);
   const knownSources = new Set(brand.sources.map(source => source.sourceUrl ?? source.id));
   const additionalSources: Source[] = [];
@@ -1021,6 +905,7 @@ export const brands: Brand[] = [...brandRecords, ...traditionalBrands, ...expand
 export const manufacturers: Manufacturer[] = [
   ...asianManufacturers,
   ...traditionalManufacturers,
+  ...storefrontManufacturers,
   {
     id: "helix-innovations",
     slug: "helix-innovations",
@@ -1039,9 +924,7 @@ export const manufacturers: Manufacturer[] = [
     country: "China",
     officialWebsite: "https://www.hbglobal.com/tobacco-raw-materials-and-materials-industry/",
     sources: [
-      huabaoManufacturerAttribution,
       huabaoGroupSource,
-      huabaoContextSource,
     ],
   },
   {
@@ -1080,6 +963,7 @@ export const manufacturers: Manufacturer[] = [
 
 export const markets: Market[] = [
   { id: "japan", slug: "japan", name: { en: "Japan", zh: "日本" }, region: "Asia", countryCode: "JP" },
+  { id: "thailand", slug: "thailand", name: { en: "Thailand", zh: "泰国" }, region: "Asia", countryCode: "TH" },
   { id: "russia", slug: "russia", name: { en: "Russia", zh: "俄罗斯" }, region: "Asia / Europe", countryCode: "RU" },
   { id: "south-korea", slug: "south-korea", name: { en: "South Korea", zh: "韩国" }, region: "Asia", countryCode: "KR" },
   { id: "pakistan", slug: "pakistan", name: { en: "Pakistan", zh: "巴基斯坦" }, region: "Asia", countryCode: "PK" },

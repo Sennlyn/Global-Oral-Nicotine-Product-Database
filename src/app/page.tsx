@@ -32,13 +32,15 @@ const SHELF_BRAND_IDS = [
   "zyn",
   "velo",
   "on-plus",
+  "zimo",
+  "zar",
+  "iceberg",
   "loop",
   "klint",
   "apres",
   "on",
   "lucy",
   "rogue",
-  "huabao",
   "nicorette",
 ] as const;
 
@@ -99,6 +101,10 @@ export default function Home() {
     [],
   );
 
+  const zynEntry = useMemo(() => getBrandDirectoryEntry("zyn"), []);
+  const veloEntry = useMemo(() => getBrandDirectoryEntry("velo"), []);
+  const zarEntry = useMemo(() => getBrandDirectoryEntry("zar"), []);
+  const onPlusEntry = useMemo(() => getBrandDirectoryEntry("on-plus"), []);
   const zynHeroProduct = useMemo(
     () => products.find((p) => p.slug === "zyn-us-ultra-peppermint-frost-11mg"),
     [],
@@ -107,8 +113,8 @@ export default function Home() {
     () => products.find((p) => p.slug === "velo-plus-mint-6-mg"),
     [],
   );
-  const huabaoHeroProduct = useMemo(
-    () => products.find((p) => p.slug === "huabao-nf2-aero-pouch"),
+  const zarHeroProduct = useMemo(
+    () => products.find((p) => p.slug === "zar-airpouch-fresh-mint-6mg"),
     [],
   );
   const onPlusHeroProduct = useMemo(
@@ -291,8 +297,8 @@ export default function Home() {
                   <h2>ZYN</h2>
                   <p className="tabular">
                     {locale === "zh"
-                      ? "1.5–11 mg · 53 款规格 · 瑞典"
-                      : "1.5–11 mg · 53 variants · Sweden"}
+                      ? `${zynEntry?.strengthRange ? `${zynEntry.strengthRange.min}–${zynEntry.strengthRange.max} mg · ` : ""}${zynEntry?.products.length ?? 0} 款规格 · 瑞典`
+                      : `${zynEntry?.strengthRange ? `${zynEntry.strengthRange.min}–${zynEntry.strengthRange.max} mg · ` : ""}${zynEntry?.products.length ?? 0} variants · Sweden`}
                   </p>
                   <span className="apple-promo-link">
                     {locale === "zh" ? "浏览 ZYN" : "Explore ZYN"}
@@ -311,8 +317,8 @@ export default function Home() {
                   <h2>VELO</h2>
                   <p className="tabular">
                     {locale === "zh"
-                      ? "3–17 mg · 113 款规格 · 瑞典"
-                      : "3–17 mg · 113 variants · Sweden"}
+                      ? `${veloEntry?.strengthRange ? `${veloEntry.strengthRange.min}–${veloEntry.strengthRange.max} mg · ` : ""}${veloEntry?.products.length ?? 0} 款规格 · 瑞典起源`
+                      : `${veloEntry?.strengthRange ? `${veloEntry.strengthRange.min}–${veloEntry.strengthRange.max} mg · ` : ""}${veloEntry?.products.length ?? 0} variants · Swedish origin`}
                   </p>
                   <span className="apple-promo-link">
                     {locale === "zh" ? "浏览 VELO" : "Explore VELO"}
@@ -325,22 +331,22 @@ export default function Home() {
               </Link>
             )}
 
-            {huabaoHeroProduct && (
-              <Link href="/brands/huabao" className="apple-promo-tile is-emerald-wash">
+            {zarHeroProduct && (
+              <Link href="/brands/zar" className="apple-promo-tile is-emerald-wash">
                 <div className="apple-promo-copy">
-                  <h2>HUABAO</h2>
+                  <h2>ZAR AirPouch</h2>
                   <p className="tabular">
                     {locale === "zh"
-                      ? "中国 · NF1.0 口含膜 · AERO · MO"
-                      : "China · Oral Film · AERO · MO Gel"}
+                      ? `${zarEntry?.strengthRange ? `${zarEntry.strengthRange.min}–${zarEntry.strengthRange.max} mg · ` : ""}${zarEntry?.products.length ?? 0} 款规格 · 口含膜`
+                      : `${zarEntry?.strengthRange ? `${zarEntry.strengthRange.min}–${zarEntry.strengthRange.max} mg · ` : ""}${zarEntry?.products.length ?? 0} variants · Oral Film`}
                   </p>
                   <span className="apple-promo-link">
-                    {locale === "zh" ? "浏览 HUABAO" : "Explore HUABAO"}
+                    {locale === "zh" ? "浏览 ZAR AirPouch" : "Explore ZAR AirPouch"}
                     <ArrowRight size={15} aria-hidden="true" />
                   </span>
                 </div>
                 <div className="apple-promo-stage">
-                  <ProductPicture product={huabaoHeroProduct} />
+                  <ProductPicture product={zarHeroProduct} />
                 </div>
               </Link>
             )}
@@ -351,8 +357,8 @@ export default function Home() {
                   <h2>on! PLUS</h2>
                   <p className="tabular">
                     {locale === "zh"
-                      ? "6–12 mg · 9 款规格 · 美国"
-                      : "6–12 mg · 9 variants · United States"}
+                      ? `${onPlusEntry?.strengthRange ? `${onPlusEntry.strengthRange.min}–${onPlusEntry.strengthRange.max} mg · ` : ""}${onPlusEntry?.products.length ?? 0} 款规格 · 美国`
+                      : `${onPlusEntry?.strengthRange ? `${onPlusEntry.strengthRange.min}–${onPlusEntry.strengthRange.max} mg · ` : ""}${onPlusEntry?.products.length ?? 0} variants · United States`}
                   </p>
                   <span className="apple-promo-link">
                     {locale === "zh" ? "浏览 on! PLUS" : "Explore on! PLUS"}

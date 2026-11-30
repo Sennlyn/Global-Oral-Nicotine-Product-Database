@@ -59,7 +59,6 @@ function pickRepresentativeProduct(brandId: string, records: Product[]): Product
     zyn: "zyn-us-coolmint-3mg",
     velo: "velo-plus-mint-6-mg",
     "on-plus": "on-plus-mint-6mg",
-    huabao: "huabao-incootine-aero-pouch",
     nicorette: "nicorette-uk-fresh-mint-gum-2mg-105",
     general: "general-sweden-white-portion",
   };
