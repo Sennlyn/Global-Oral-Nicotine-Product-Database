@@ -593,6 +593,8 @@ const zh: Record<string, string> = {
   "DuraPress ultra-thin oral film / AirPouch": "DuraPress 超薄压制口含膜（AirPouch）",
   "Non-dissolvable ultra-thin nicotine strip": "不可溶超薄口含尼古丁贴条",
   "Swedish Snus": "瑞典传统口含烟（Snus）",
+  "Product images are sourced from the web for research display only and will be removed upon copyright request.":
+    "图片来自网络，仅用于研究展示，侵权必删。",
   "Version 3.3.1": "版本 3.3.1",
   "Version 3.2.0": "版本 3.2.0",
   "Version 3.1.1": "版本 3.1.1",
