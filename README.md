@@ -1,6 +1,6 @@
 # Global Oral Nicotine Product Database / 全球口含尼古丁产品数据库
 
-V3.2.0 is a source-linked research website organizing 96 oral nicotine and oral smokeless tobacco brands (1,034 product variants across 603 families) with active oral nicotine brands featured first. Each product-country pair records its market status separately; uncertain details are marked pending verification. This is not an e-commerce site.
+V3.3.1 is a source-linked research website organizing 96 oral nicotine and oral smokeless tobacco brands (1,034 product variants across 603 families) with active oral nicotine brands featured first. Each product-country pair records its market status separately; uncertain details are marked pending verification. This is not an e-commerce site.
 
 ## Stack
 
@@ -83,11 +83,11 @@ Physical specifications are a discriminated union selected by `specifications.ki
 4. Keep official product images linked to an `imageSource`; do not create fictional packaging or imagery.
 5. Keep non-oral inhaled cigarettes, vapes, heated tobacco sticks and waterpipe products outside this database.
 
-## V3.2.0 interface & brand-first architecture
+## V3.3.1 interface & brand-first architecture
 
-Keeping the Apple Hardware Gallery visual language (`#FFFFFF` / `#F5F5F7` light gallery ground + `#0A0B0A` obsidian showcase stage strictly for verified transparent-RGBA cutouts + `#135D43` deep research emerald accent), V3.2.0 integrates verified storefront additions and exact-variant photograph backfills while maintaining true Apple product-showcase rhythm:
+Keeping the Apple Hardware Gallery visual language (`#FFFFFF` / `#F5F5F7` light gallery ground + `#0A0B0A` obsidian showcase stage strictly for verified transparent-RGBA cutouts + `#135D43` deep research emerald accent), V3.3.1 refines the homepage visual hierarchy alongside verified storefront additions and exact-variant photograph backfills:
 
-- **Homepage (`/`):** Minimal display hero + horizontal 13-brand hardware shelf + 4 editorial flagship split stages (`ZYN`, `VELO`, `ZAR AirPouch`, `on! PLUS`) + 4-column minimalist active oral nicotine brand matrix (photo, name, 1-line spec telemetry only) + obsidian dosage contrast stage + quiet 3-column typographic directory for smokeless tobacco, categories, and historical archives.
+- **Homepage (`/`):** Period-free display hero (`口含尼古丁 全球图鉴` / `Oral Nicotine`) + horizontal 13-brand hardware shelf + 4 global leader editorial split stages (`ZYN`, `VELO`, `on!`, `Rogue`) + 4-column minimalist active oral nicotine brand matrix (photo, name, 1-line spec telemetry only) + expanded 14-item sticky obsidian dosage & form showcase (pouches, gum, lozenges, sublingual tablets, and Swedish snus) + quiet 3-column typographic directory for smokeless tobacco, categories, and historical archives.
 - **Four-Tier Brand Architecture (`src/lib/brands.ts` & `/brands`):** All 96 brands ordered cleanly across Consumer & R&D Oral Nicotine (`32`), Medicated Oral NRT (`2`), Current Oral Smokeless Tobacco (`11`), and Discontinued & Historical Archive (`51`), with format/keyword filters and a compact Mumbai 2019 surveillance index.
 - **Storefront Sync & Photo Coverage Expansion (2026-11-30):** Integrated 274 new product variants and 14 brands from ZIMO, ZAR AirPouch (classified under `Nicotine Films` as DuraPress ultra-thin 0.1 g films), ICEBERG (pouches + `ICEBERG Strip` oral films), CUBA, BARON, PABLO, KILLA, Helwit, NOTO, EGP, Oden's, Siberia, ONE, and Göteborgs Rapé, alongside Japan/Thailand/Sweden regional editions (`ZYN`, `VELO`), `CLEW` 20 mg, `LOOP Habanero Mint Strong`, and `XR General Slim White` / `General ONE Vit`, while removing the three previously owner-supplied `HUABAO` product entries (retaining the `HUABAO` brand profile and corporate lineage). Verified exact-variant packaging photos across the existing and expanded catalog now cover 894 of 1,034 specifications (86.5%), with 9 confirmed brand affiliation countries (including newly documented Poland) and 60 unconfirmed brand records documented in `scripts/research/catalog-expansion-2026-11-30.md`.
 - **Brand Detail (`/brands/[slug]`), Catalog (`/products`) & Categories (`/categories`):** Un-truncated family galleries, `Recommended · Oral Nicotine First` default sorting, brand-direct `⌘K` spotlight matching, concise factual brand profiles without defensive template boilerplate, and source-aligned discontinuation/tobacco metadata.
