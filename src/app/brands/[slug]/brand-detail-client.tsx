@@ -248,8 +248,12 @@ export function BrandDetailClient({ brand }: { brand: Brand }) {
             </>
           ) : (
             <EmptyState
-              title="No matching products."
-              description="Try adjusting your search or filters."
+              title={records.length === 0 ? "No cataloged product records." : "No matching products."}
+              description={
+                records.length === 0
+                  ? "Brand and corporate disclosures are preserved; individual product specifications have been removed or remain unrecorded."
+                  : "Try adjusting your search or filters."
+              }
             />
           )}
         </section>

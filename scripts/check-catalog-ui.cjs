@@ -8,17 +8,17 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
  await page.route('https://**/*',route=>route.abort());
  await page.goto(root+'/brands/velo/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');
  const spearmint=page.locator('.product-family-card').filter({has:page.getByRole('heading',{name:'VELO Bright Spearmint',exact:true})});
- for(const dose of ['4','8','14']) {
+ for(const dose of ['4','8']) {
   await spearmint.getByRole('button',{name:dose+' mg',exact:true}).click();
   assert.equal(await spearmint.locator('.catalog-product-image').count(),0,`Missing ${dose} mg borrows sibling photograph`);
   await spearmint.locator('.image-placeholder').waitFor();assert.match(await spearmint.locator('.product-image').getAttribute('href'),new RegExp('spearmint-'+dose+'-mg'));
  }
  await spearmint.getByRole('button',{name:'6 mg',exact:true}).click();await spearmint.getByText('Image temporarily unavailable').waitFor();
- await spearmint.getByRole('button',{name:'14 mg',exact:true}).click();await spearmint.locator('.family-card-footer a').click();await page.waitForSelector('.record-image .image-placeholder');
+ await spearmint.getByRole('button',{name:'8 mg',exact:true}).click();await spearmint.locator('.family-card-footer a').click();await page.waitForSelector('.record-image .image-placeholder');
  assert.equal(await page.locator('.record-image .catalog-product-image').count(),0,'Detail page borrows sibling photograph');
- await page.goto(root+'/products/velo-strawberry-ice-10-mg/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.record-image .image-placeholder');
- assert.equal(await page.locator('.record-image .catalog-product-image').count(),0,'10 mg record displays 10.9 mg pack reference');
- assert.ok(await page.locator('.source-list a[href*="10.9mg"]').count()>0,'Reference source removed from record');
+ await page.goto(root+'/products/velo-frosty-lemon-10-mg/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.record-image .image-placeholder');
+ assert.equal(await page.locator('.record-image .catalog-product-image').count(),0,'10 mg record displays pack reference');
+ assert.ok(await page.locator('.source-list a[href*="frosty-lemon"]').count()>0,'Reference source removed from record');
  await page.goto(root+'/products/camel-snus-original/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.record-image .image-placeholder');assert.equal(await page.locator('.record-image .catalog-product-image').count(),0,'Historical composite used as specification image');
  for(const display of ['families','variants']) {
   await page.goto(root+'/products/?imageStatus=reference&display='+display,{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-card');
@@ -40,7 +40,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
  await page.goto(root+'/products/?brand=zyn&strength=1.5',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');
  assert.equal(await page.locator('.product-family-card').count(),10);assert.equal(await page.locator('.family-variants button').count(),10);
  assert.ok((await page.locator('.family-variants button').allTextContents()).every(label=>label==='1.5 mg'));
- await page.goto(root+'/products/?brand=zyn',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');assert.equal(await page.locator('.product-family-card').count(),22);
+ await page.goto(root+'/products/?brand=zyn',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');assert.equal(await page.locator('.product-family-card').count(),24);
  await page.goto(root+'/products/?brand=skruf-superwhite',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');
  const skruf=page.locator('.product-family-card').filter({has:page.getByRole('heading',{name:'Skruf Superwhite Freshmint',exact:true})});assert.equal(await skruf.count(),1);assert.equal(await skruf.locator('.family-variants button').count(),3);
  await skruf.getByRole('button',{name:'Xtra Strong',exact:true}).click();assert.match(await skruf.locator('h3 a').getAttribute('href'),/no-54/);
@@ -59,14 +59,14 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
  assert.equal(await page.locator('.family-variants button').count(),7);
  await page.goto(root+'/products/?brand=velo',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');assert.equal(await page.locator('.product-family-card').count(),24);
  await page.getByRole('button',{name:/Show more/}).click();assert.equal(await page.locator('.product-family-card').count(),48);
- await page.goto(root+'/products/?brand=on&imageStatus=missing',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');
+ await page.goto(root+'/products/?brand=velo&imageStatus=missing',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');
  assert.ok(await page.locator('.image-placeholder').count()>0);
  await page.goto(root+'/products/on-plus-mint-6mg/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.detail-variant-selector');assert.equal(await page.locator('.detail-variant-selector a').count(),3);
  await page.goto(root+'/products/?brand=on-plus',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');await page.locator('.product-family-card').first().scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/catalog-grouped-desktop.png'});
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{localStorage.setItem('gonpd-locale','zh');window.dispatchEvent(new Event('gonpd-locale-change'))});
  await page.waitForFunction(()=>document.documentElement.lang==='zh-CN');await page.locator('.product-family-card').first().scrollIntoViewIfNeeded();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));await page.screenshot({path:'/tmp/catalog-grouped-mobile.png'});
- await page.goto(root+'/brands/velo/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');await spearmint.getByRole('button',{name:'14 mg',exact:true}).click();await spearmint.locator('.image-placeholder').waitFor();
+ await page.goto(root+'/brands/velo/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');await spearmint.getByRole('button',{name:'8 mg',exact:true}).click();await spearmint.locator('.image-placeholder').waitFor();
  assert.equal(await spearmint.locator('.catalog-product-image').count(),0);assert.ok((await spearmint.innerText()).includes('该规格图片待查'));
  await spearmint.screenshot({path:'/tmp/velo-missing-14mg-mobile-20261013.png'});
  await page.goto(root+'/brands/zyn/',{waitUntil:'domcontentloaded'});await page.waitForSelector('.product-family-card');

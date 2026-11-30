@@ -148,6 +148,7 @@ export interface PouchSpecification extends BaseSpecification {
 }
 export interface FilmSpecification extends BaseSpecification {
   kind: "film";
+  piecesPerPack?: number;
   filmWeightMg?: number;
   filmLengthMm?: number;
   filmWidthMm?: number;

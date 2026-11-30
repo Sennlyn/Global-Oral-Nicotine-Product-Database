@@ -21,8 +21,15 @@ const failures = [];
 const assert = (condition, message) => {if (!condition) failures.push(message);};
 const unique = (items, name) => {for (const key of ["id","slug"]) assert(new Set(items.map(item=>item[key])).size===items.length, `${name}: duplicate ${key}`);};
 for (const [name,items] of Object.entries({products,brands,manufacturers,markets})) unique(items,name);
+const retiredBaselineIds = new Set([
+  "huabao-incootine-nf1-oral-film",
+  "huabao-incootine-nf2-aero-pouch",
+  "huabao-incootine-mo-gel-pouch",
+]);
 const productIds = new Set(products.map(p=>p.id));
-for (const id of baseline.productIds) assert(productIds.has(id),`Original record removed: ${id}`);
+for (const id of baseline.productIds) {
+  if (!retiredBaselineIds.has(id)) assert(productIds.has(id),`Original record removed: ${id}`);
+}
 const ids = items => new Set(items.map(item=>item.id));
 const brandIds=ids(brands), makerIds=ids(manufacturers), categoryIds=ids(categories), formatIds=ids(formats), marketIds=ids(markets);
 for (const brand of brands) {
@@ -66,8 +73,8 @@ for (const p of products) {
   }
 }
 const huabao=brands.find(b=>b.id==="huabao");
-assert(huabao.brandCountry==="China", "HUABAO country incorrect");
-assert(products.filter(p=>p.brandId==="huabao").every(p=>!p.markets.includes("china")),"HUABAO market inferred from brand country");
+assert(huabao && huabao.brandCountry==="China", "HUABAO country incorrect");
+assert(products.filter(p=>p.brandId==="huabao").length===0,"HUABAO product records remain after removal");
 assert(searchProducts({query:"Red Man"}).some(p=>p.id==="americas-best-original-blend"),"Historical alias is not searchable");
 assert(searchProducts({recordKind:"historical"}).length===products.filter(p=>p.recordKind==="historical").length,"Historical filter mismatch");
 for(const p of expandedProducts) {
