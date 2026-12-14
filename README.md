@@ -1,6 +1,6 @@
 # Global Oral Nicotine Product Database / 全球口含尼古丁产品数据库
 
-V3.3.1 is a source-linked research website organizing 96 oral nicotine and oral smokeless tobacco brands (1,034 product variants across 603 families) with active oral nicotine brands featured first. Each product-country pair records its market status separately; uncertain details are marked pending verification. This is not an e-commerce site.
+V3.3.2 is a source-linked research website organizing 96 oral nicotine and oral smokeless tobacco brands (1,034 product variants across 603 families) with active oral nicotine brands featured first. Each product-country pair records its market status separately; uncertain details are marked pending verification. This is not an e-commerce site.
 
 ## Stack
 
@@ -29,12 +29,6 @@ pnpm start
 ## Language selection
 
 Use the **EN / 中文** selector beside Search in the header to switch the interface between English and Simplified Chinese. The selection is saved in browser storage and persists across page navigation and reloads. Switching languages keeps the current page and any product search or filter parameters. The page language and metadata also follow the selection. Proper names and established technical abbreviations can remain in their original form.
-
-In this Windows Codex workspace, `pnpm` may not be on `PATH`. Use the bundled executable directly from PowerShell if needed:
-
-```powershell
-& 'C:\Users\zhaos\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback\pnpm.cmd' dev
-```
 
 ## Structure
 
@@ -83,18 +77,19 @@ Physical specifications are a discriminated union selected by `specifications.ki
 4. Keep official product images linked to an `imageSource`; do not create fictional packaging or imagery.
 5. Keep non-oral inhaled cigarettes, vapes, heated tobacco sticks and waterpipe products outside this database.
 
-## V3.3.1 interface & brand-first architecture
+## V3.3.2 interface & brand-first architecture
 
-Keeping the Apple Hardware Gallery visual language (`#FFFFFF` / `#F5F5F7` light gallery ground + `#0A0B0A` obsidian showcase stage strictly for verified transparent-RGBA cutouts + `#135D43` deep research emerald accent), V3.3.1 refines the homepage visual hierarchy alongside verified storefront additions and exact-variant photograph backfills:
+Keeping the Apple Hardware Gallery visual language (`#FFFFFF` / `#F5F5F7` light gallery ground + `#0A0B0A` obsidian showcase stage strictly for verified transparent-RGBA cutouts + `#135D43` deep research emerald accent), V3.3.2 combines the refined homepage showcase with localized WebP packaging assets and Q4 2026 regulatory updates:
 
 - **Homepage (`/`):** Period-free display hero (`口含尼古丁 全球图鉴` / `Oral Nicotine`) + horizontal 13-brand hardware shelf + 4 global leader editorial split stages (`ZYN`, `VELO`, `on!`, `Rogue`) + 4-column minimalist active oral nicotine brand matrix (photo, name, 1-line spec telemetry only) + expanded 14-item sticky obsidian dosage & form showcase (pouches, gum, lozenges, sublingual tablets, and Swedish snus) + quiet 3-column typographic directory for smokeless tobacco, categories, and historical archives.
 - **Four-Tier Brand Architecture (`src/lib/brands.ts` & `/brands`):** All 96 brands ordered cleanly across Consumer & R&D Oral Nicotine (`32`), Medicated Oral NRT (`2`), Current Oral Smokeless Tobacco (`11`), and Discontinued & Historical Archive (`51`), with format/keyword filters and a compact Mumbai 2019 surveillance index.
+- **Regulatory & News Sync (2026-12-14):** Added 4 verified Q4 2026 primary regulatory updates and 3 historical milestones in `src/data/home-updates.ts` (EU Council Tobacco Taxation Directive pouch inclusion, FDA June 2027 Form 3741 enforcement discretion policy, FDA PMTA authorization for 24 Velo Mini Pouch 4 mg products, and the UK Tobacco and Vapes Act under-18 sales and free-sample ban), documented in `scripts/research/news-sync-2026-12-14.md`.
 - **Storefront Sync, Photo Localization & Notice (2026-11-30):** Integrated 274 new product variants and 14 brands from ZIMO, ZAR AirPouch (`Nicotine Films`), ICEBERG (pouches + `ICEBERG Strip`), CUBA, BARON, PABLO, KILLA, Helwit, NOTO, EGP, Oden's, Siberia, ONE, and Göteborgs Rapé, while removing the three previously owner-supplied `HUABAO` product entries (retaining the `HUABAO` brand profile). Verified external product images were audited for watermarks/corner badges, compressed into 789 deduplicated local WebP assets under `public/products/ext/` (preserving original `imageUrl` and `pageUrl` provenance), and paired with a bilingual footer research-display / takedown notice: 889 exact-variant photographs and 145 missing-photo placeholders across 1,034 specifications (9 confirmed brand countries, 60 unconfirmed).
 - **Brand Detail (`/brands/[slug]`), Catalog (`/products`) & Categories (`/categories`):** Un-truncated family galleries, `Recommended · Oral Nicotine First` default sorting, brand-direct `⌘K` spotlight matching, concise factual brand profiles without defensive template boilerplate, and source-aligned discontinuation/tobacco metadata.
 
 ## Suggested next phase
 
-Continue expanding source-backed product records across formats and markets, verifying `pending` records, confirming the 58 unattributed brand countries, and matching product images for the remaining 347 variants. Database migration can follow once the content workflow is stable. New records must be supported by traceable sources and an exact product-image match.
+Continue expanding source-backed product records across formats and markets, verifying `pending` records, confirming the 60 unattributed brand countries, and matching product images for the remaining 145 variants. Database migration can follow once the content workflow is stable. New records must be supported by traceable sources and an exact product-image match.
 
 ## Broad catalog research — 2026-10-09
 
