@@ -27,7 +27,7 @@ export default function NewsPageClient() {
         <span>
           {homeNews.length} {tr(locale, "updates")} · {tr(locale, "Sources checked")}{" "}
           <time dateTime={HOME_UPDATES_CHECKED}>
-            {locale === "zh" ? "2026 年 10 月 12 日" : "12 October 2026"}
+            {locale === "zh" ? "2026 年 12 月 14 日" : "14 December 2026"}
           </time>
         </span>
       </div>

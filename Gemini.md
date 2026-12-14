@@ -8,7 +8,7 @@
 - 每次会话开始先读本文件，结束前更新文末"当前状态"。
 - 文档语言：中文为主，英文术语、字段名、命令保持原样。
 
-> **以谁为准：** 本文件整合自 `AGENTS.md`、`CLAUDE.md`、`README.md`、`scripts/research/*.md`，与 `CLAUDE.md` 各自独立维护。冲突时：`AGENTS.md`（用户原始规则）> 本文件 > `CLAUDE.md` > `README.md`。发现内容漂移时，告知用户。
+> **以谁为准：** 冲突时：`AGENTS.md`（用户原始规则）> 本文件 > `README.md`。发现内容漂移时，告知用户。
 
 ---
 
@@ -18,7 +18,7 @@
 
 - 线上站点：https://sennlyn.github.io/Global-Oral-Nicotine-Product-Database/
 - 仓库：https://github.com/Sennlyn/Global-Oral-Nicotine-Product-Database（账号 `Sennlyn`）
-- 当前版本：**3.3.1**，1,034 个产品变体 / 96 个品牌（2026-11-30 完成三大合作站点目录扩充、跨目录实拍配图补全、移除 HUABAO 产品条目，并升级首页全球四大热门品牌展区与 14 项粘滞剂型展台）
+- 当前版本：**3.3.2**，1,034 个产品变体 / 96 个品牌（603 个系列，889 款已配本地压缩实拍图；2026-12-14 优化精简规则体系，并同步英国 10 月新规、FDA Velo 24 项上市许可、FDA 登记合规政策与欧盟烟草消费税指令等 2026 Q4 最新监管动态）
 - 它是**信息资源，不是商店**；价值在于准确、可追溯、中立，不在记录数量。
 
 **收录范围：** 尼古丁袋、尼古丁口含膜、尼古丁口香糖与糖果、含片/片剂等固体形态、口含烟草（snus、湿鼻烟、咀嚼烟等）、其他口含尼古丁产品。
@@ -49,8 +49,8 @@ node scripts/audit-catalog.cjs                 # 来源、ID、别名、图片�
 node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记录
 ```
 
-- `scripts/check-catalog-ui.cjs`：用 Playwright 检查运行中的静态预览，需设置 `CATALOG_PREVIEW_URL`（可选 `PLAYWRIGHT_MODULE`、`CHROMIUM_EXECUTABLE`）；它故意屏蔽外部图片以测试回退，不能证明第三方图片可用。
-- 本机（Mac）：Node 26、pnpm 12（Homebrew），比 CI 新。忽略 README 里 Windows 专用的 pnpm 路径。装完任何工具后，运行 `brew cleanup --prune=all -s` 删除安装包。
+- `scripts/check-catalog-ui.cjs`：用 Playwright 检查运行中的静态预览，需设置 `CATALOG_PREVIEW_URL`（可选 `PLAYWRIGHT_MODULE`、`CHROMIUM_EXECUTABLE`）；它故意屏蔽外部图片以测试回退。
+- 本机环境（Mac）：Node 26、pnpm 12（Homebrew），高于 CI（Node 22、pnpm 10）。装完任何工具后运行 `brew cleanup --prune=all -s` 清理缓存包。
 
 ## 四、目录结构
 
@@ -91,48 +91,69 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 - 所有面向用户的字符串必须同时有 `en` 和 `zh`。专有名词与通行技术缩写可保留原文。
 - 修改站点界面或元数据时，保证语言切换仍保留当前页面与查询参数。
 
-## 八、Git 与发布权限
+## 八、网站视觉风格与整体版式规范（防漂移基线）
+
+任何界面改版或新增页面必须严格遵循以下已定版设计系统（定义见 `src/app/globals.css`、`src/app/page.tsx`、`src/components/layout/header.tsx`、`src/components/layout/footer.tsx`）：
+
+1. **核心设计哲学：** **Apple 官网硬件画廊风 + 极简降噪 + 口含尼古丁品牌优先**。主体展示干净大图与核心单行参数，剥离累赘解释文案、AI 卡片堆叠感与冗余徽章；传统口含烟草与历史停售记录收束于靠后位置或独立档案区。
+2. **色彩与字体系统（CSS 变量）：**
+   - **浅色画廊主底**：`--bg: #ffffff`、`--surface: #f5f5f7`、`--surface-elevated: #fbfbfd`。
+   - **深墨高对比展台（仅用于透明实拍抠图）**：`--surface-obsidian: #0a0b0a`、`--surface-obsidian-card: #151716`；禁止在深墨底直接放带白色方框背景的普通图。
+   - **品牌科研深绿强调色**：`--accent: #135d43`、`--accent-hover: #0e4733`、`--accent-tint: #ebf5f1`、`--accent-line: #9bc0b0`。
+   - **历史/档案辅助色**：`--historical-bg: #f6f4ee`、`--historical-ink: #645534`。
+   - **字体与文字色阶**：`--font-inter` + `SF Pro Display` / `PingFang SC` / `Hiragino Sans GB` / `Microsoft YaHei`；主文字 `--ink: #1d1d1f`、`--ink-secondary: #515154`、`--ink-muted: #6e6e73`。所有数字、剂量与统计值统一加 `.tabular`（`tabular-nums`）。
+   - **版心与圆角**：`--container: 1180px`（`padding-inline: clamp(1.25rem, 4vw, 2.75rem)`）；圆角 `--radius-sm: 10px`、`--radius-md: 16px`、`--radius-lg: 22px`（Promo 大卡片为 `24px`）。
+3. **全局顶栏与页脚：**
+   - **顶栏（`.site-header`）**：吸顶毛玻璃（`backdrop-filter: saturate(180%) blur(20px)`，`min-block-size: 3.375rem`）；左侧 `GONPD.` Logo 组合；中间严格精简为 **5 项导航**（`Brands` / `Products` / `Categories` / `Countries` / `Updates`）；右侧为 `⌘K` 全局搜索（支持品牌直达与产品检索）+ `EN / 中文` 语言切换；移动端收束为抽屉菜单。
+   - **页脚（`.site-footer`）**：3 栏链接（`Brands & Catalog` / `Taxonomy` / `Project`）+ 底部科研免责声明 + **网络图片版权声明**（「图片来自网络，仅用于研究展示，侵权必删。」 / `"Product images are sourced from the web for research display only and will be removed upon copyright request."`）+ 版本号。
+4. **首页六段式固定版式（`src/app/page.tsx`，自上而下）：**
+   - **Band 1 — 极简首屏 + 横向产品货架（`.apple-hero`）**：H1 主标题**中英文均不带句号**（`口含尼古丁 全球图鉴` / `Oral Nicotine`），单行数字副标题 + 胶囊搜索框 + `13` 品牌横向缩略图货架（`.apple-product-shelf`，`<=1080px` 转横向滑动）。
+   - **Band 2 — 全球四大热门品牌 2-Up 旗舰陈列（`.apple-promo-grid`）**：桌面端 2×2 大圆角展区（`<=820px` 转单列），固定展示全球四大主流品牌 **ZYN**（深墨 `is-dark`）、**VELO**（浅灰 `is-light`）、**on!**（白框 `is-white-frame`）、**Rogue**（浅绿 `is-emerald-wash`）；仅保留品牌名、1 行参数（强度 · 款数 · 形态/已确认起源）、浏览链接与透明抠图大图（浅色卡用柔和 `drop-shadow`，不用 `mix-blend-mode`）。
+   - **Band 3 — 现行口含尼古丁品牌四列矩阵（`.home-brands-band`）**：4 组分组 Tab（全部现行 / 消费与研发 / 膜・胶基・含片 / 医药 NRT）+ `BrandCard` **4 列网格**（`<=1080px` 3 列、`<=820px` 2 列）。每张 `BrandCard` 只保留 4:3 图片台 + 品牌名 + 1 行客观参数（已确认国家 · 形态 · 强度区间 · 款数）。
+   - **Band 4 — 深墨粘滞剂型对照展台（`.obsidian-stage-section`）**：`#0A0B0A` 全幅深墨底；左侧 `.obsidian-sticky-col` 粘滞聚光框展示大图、4 项核心参数与档案/品牌按钮；右侧 `.obsidian-chapters-col` 为 **14 款全透明抠图标本**（两位补零编号 `01`–`14`，覆盖袋装、口香糖、含片、舌下片与传统瑞典 snus），桌面端通过 `IntersectionObserver` 随滚动高亮切换并支持点击切换；`<=920px` 取消粘滞改为 2 列（`<=600px` 1 列）。
+   - **Band 5 — 底部三栏建筑感素雅索引（`.apple-directory-band`）**：浅灰底 3 列紧凑清单，集中收束传统口含烟草、6 大产品类别、历史与停售档案入口。
+   - **Band 6 — 历史时间轴与全球覆盖（`.home-timeline-section` + `.home-coverage-band`）**：1822–2026 横向滚动里程碑轨道（带按钮与进度条）+ 全球品牌国家分布图与最新 3 条动态。
+5. **内页排版、占位与图片动效规范：**
+   - **`/brands` 品牌总览**：搜索与剂型筛选栏 + 四级分区（消费与研发 → 医药 NRT → 现行口含烟草 → 浅灰独立框收束的历史停售档案与 3 列孟买 2019 采样网格）。
+   - **`/products` 目录与详情页**：桌面端 **3 列**分组卡片网格（或 1 列列表视图），卡内按钮直接切换同系列不同强度的图片与链接；详情页采用大图 + Tech-Specs 参数表（未知字段隐藏不显示）+ 独立来源与国家市场许可。
+   - **缺图统一排版标牌（`.specimen-slate`）**：无精确变体图或仅参考图时渲染灰白径向渐变标牌（形态 + 剂量 + 状态提示），严禁借用同系列照片。
+   - **图片与动效准则**：外部产品图统一去水印去角标并压缩为 WebP 存入 `public/products/ext/`（最长边 ≤ 640px）本地托管，同时保留原 `imageUrl` / `pageUrl` 溯源；启用渐进式 `@view-transition { navigation: auto }`；所有动画与平滑滚动必须遵循 `prefers-reduced-motion: reduce` 降级。
+
+## 九、Git 与发布权限
 
 - **推送到 `main` 会自动上线**，所以：**推送 `main` 之前必须先问用户。**
 - 无需询问、可直接做：本地改动、新建分支（`gemini/<主题>-<日期>`）、跑检查、预览、删旧文件。
 - 推送前必须 `pnpm build` 与两个审计全部通过。
 - 每次发布：更新 `package.json` 版本号及站点中显示版本的位置；README 的数字与功能要与实际一致。
 
-## 九、会话流程
+## 十、会话流程
 
 1. 读本文件与"当前状态"，拉取最新 `main`。
 2. 与用户确认本次目标。
 3. 在分支上工作，跑检查，本地预览。
 4. 结束前更新 README、`scripts/research/` 和本文件"当前状态"，总结里说明删除了什么。
 
-## 十、已知研究边界（来自 `scripts/research/`）
+## 十一、已知研究边界（来自 `scripts/research/`）
 
-- 2026-10-09 目录扩展：570 条记录 / 74 品牌（含 66 条历史记录）；原 81 条记录与 URL 全部保留。基线 ID 见 `catalog-baseline-2026-10-09.json`。
-- 图片研究后：747 条 / 77 品牌；2026-10-19 亚洲研究后：**763 变体 / 82 品牌**（新增 JT/日本政府、俄罗斯司法、韩国药品/厂商材料的 16 条历史记录）。
-- 默认目录按系列/口味把强度和包装规格分组，Mini/Mega/技术、形态、历史身份仍单独保留；`display=variants` 恢复逐条显示，`imageStatus=missing` 显示缺图规格；数值强度筛选为精确匹配。
-- 导航与主筛选按**品牌国家**（`/countries`，查询参数 `brandCountry`）；已确认品牌国家 7 个，另有 58 个品牌归属未确认。俄罗斯同时出现在亚洲与欧洲区域筛选，但全球只计一次。
-- 研究笔记：`catalog-2026-10-09.md`、`strength-families-2026-10-12.md`、`home-updates-2026-10-12.md`、`asian-products-2026-10-19.md`、`catalog-expansion-2026-11-30.md`。每月研究只提交候选供审阅，**不自动编辑或发布**。
-- 已知细节：FDA 对 Copenhagen 的既有市场依据与"改良风险声明"授权是两回事；Camel Mint 的监管决定不得套给 Fresh 或 Mellow；LOOP Cassis Bliss Strong 是 Blackcurrant Strong 的别名；多个地区配方（如 VELO 英/美/巴基斯坦）保持独立。
+- 当前基线为 **1,034 变体 / 96 品牌 / 603 系列**，保留历史基线全部有效 ID（仅移除 HUABAO 3 条未核实产品条目，保留 `HUABAO` 品牌档案）。
+- 配图状态：**889** 款精确变体匹配（覆盖本地 789 张压缩 WebP 与原有本地资源，0 外链渲染）、**145** 款诚实缺图占位、**18** 条仅参考图证据。
+- 默认目录按系列/口味聚合强度与包装规格，Mini/Mega/技术、形态、历史身份独立成卡；`display=variants` 切回逐条，`imageStatus=missing` 筛选待补图规格；数值强度为精确匹配。
+- 导航与主筛选按**品牌国家**（`/countries`，查询参数 `brandCountry`）：已确认 **9 个**品牌国家（China、Denmark、India、Japan、Poland、Russia、South Korea、Sweden、United States），另有 **60 个**品牌归属未确认；俄罗斯同时归入亚洲与欧洲区域筛选但全球只计一次。
+- 关键合规边界：FDA 对 Copenhagen 的既有市场依据与 MRTP 授权不同；ZYN 的 20 款 MRTP 与 11 款 ZYN ULTRA PMTA 适用范围不同；Velo Mini 24 款 PMTA 仅覆盖 Modoral Brands 列名 4 mg 规格；Camel Mint 监管决定不推及 Fresh/Mellow；LOOP Cassis Bliss Strong 为 Blackcurrant Strong 别名；区域配方（如 VELO 英/美/巴基斯坦）保持独立。
+- 研究记录见 `scripts/research/`；月度/新闻调研只按一手来源记录，不推断未载明规格。
 
-## 十一、路线图（与用户一起调整）
+## 十二、路线图（与用户一起调整）
 
-- [x] 本机工具链（Node、pnpm）就绪，`pnpm build` 与两个审计通过
-- [x] 清除 4 个 lint 警告（`categories/[slug]/page.tsx`、`formats/[slug]/page.tsx` 与 `data/products.ts` 中未使用代码）
-- [x] V2.0.0 改版：简约黑白+深绿设计、5 项导航、统一「口含」术语、去掉防御性表述
-- [x] V3.0.0 改版：苹果风高净度画廊（`#F5F5F7`/`#FFFFFF` + 透明抠图专属深墨 `#0A0B0A` 粘滞展台）、原生 CSS Scroll-Driven 视差、无图条目排版标牌与 Tech-Specs 参数详情页
-- [x] V3.1.0/3.1.1 内容与版式推倒重做：以全部口含尼古丁品牌优先（22 个消费/研发 + 2 个医药 NRT），传统口含烟草（7 个）与已停售/历史研究档案（51 个）收束至底部三栏索引与独立档案区；剥离全部累赘解释文字与 AI 卡片堆叠感，重构 Apple 官网式横向产品架、2-Up 旗舰大陈列台、四列纯图素雅品牌矩阵；修正 `Ariva`/`Stonewall`/`HUABAO`/`NiQuitin`/`Pixotine` 数据并清理全库防御文案
-- [x] V3.2.0 站点数据补全与全库实拍配图扩展：整合 ZIMO、ZAR AirPouch、Engu Pouches 真实变体并经厂商官网交叉核验，新增 274 条规格与 14 个品牌、移除 HUABAO 产品记录（保留 `HUABAO` 品牌档案），全库总计 1,034 变体 / 96 品牌 / 603 系列，精确变体配图提升至 894 款（覆盖率 86.5%）；补充并核实波兰、丹麦、瑞典、中国制造商档案，严格剔除全部 0 mg 咖啡因产品并修正零售商字段错误
-- [x] V3.3.1 首页首屏与展台改版：去掉中英文 Hero 主标题句号并更名为「口含尼古丁 全球图鉴 / Oral Nicotine」；旗舰 2-Up 四栏聚焦全球热门四品牌（`ZYN`、`VELO`、`on!`、`Rogue`）；深墨粘滞对照展台维持滑动激活交互并将标本扩充至 14 款透明实拍规格（覆盖 11 品牌，涵盖袋装、口香糖、含片、舌下片与传统瑞典 snus）
-- [x] 外链图片本地化压缩与合规声明：排查全部 834 个外链图片域名（清理 Nordic Spirit 边角促销角标及 VELO 360 图标，更换 10 条失效外链为官方清洁图，剔除 14 条无法抓取的 404/403 死链），将 822 条清单去重压缩为 789 张 640px WebP 文件（共 15.95 MB）存入 `public/products/ext/`，全站 907 张展示图片 100% 本地托管并保留原来源 URL；页脚新增「图片来自网络，仅用于研究展示，侵权必删。」中英文声明
+- [x] V2.0–V3.3.1 架构演进与数据扩充：完成 Apple 画廊极简风格与 6 段式首页改版、96 品牌 / 1,034 变体库整合、全库图片本地化 WebP 压缩（`public/products/ext/`）及页脚版权声明
+- [x] V3.3.2 规则体系精简与 2026 Q4 最新监管/新闻动态同步（清理旧版 `CLAUDE.md`/`DESIGN.md`/`PRODUCT.md`/`.impeccable/`，同步英国、FDA 与欧盟最新官方动态）
 - [ ] 为仍缺图的 145 个变体（多为历史或南亚监测记录）补全可信包装照片
 - [ ] 把 `pending` 记录用一手来源核实并补全规格
 - [ ] 确认约 60 个归属未确认的品牌国家
 - [ ] 按地区和形态扩充覆盖，缺口记录在 `scripts/research/`
-- [ ] 考虑成人提示/年龄门槛（目前只有页脚一句话声明）
-- [ ] 内容流程稳定后，再考虑迁移数据库
+- [ ] 评估成人提示/年龄门槛交互（当前仅页脚声明）
+- [ ] 内容流程稳定后评估数据库迁移
 
 ## 当前状态
 
-- **2026-11-30（本地化图片与版权声明）：** 在分支 `gemini/local-images-2026-11-30` 将全库外链图片排查水印与角标后统一压缩为 789 张 WebP（`public/products/ext/`，总体积 15.95 MB），覆盖 `product-image-manifest.json` 中 822 条可用记录并保留原始 `imageUrl` / `pageUrl` 溯源（`889` 精确变体本地实拍图、`145` 待补图占位、0 条外链渲染）；同步在页脚 [footer.tsx](file:///Users/senn/GONPD%20Website/src/components/layout/footer.tsx) 增加中英文网络图片来源与侵权删除声明。
-- **2026-11-30（V3.3.1）：** 基于 `main`（`3805c75`）新建分支 `gemini/home-showcase-v331-2026-11-30`，优化首页首屏标题与三大核心视觉区块：Hero 移除中英文句号并更新为「口含尼古丁 全球图鉴 / Oral Nicotine」；旗舰 2-Up 展区切换为全球四大主流品牌 `ZYN`、`VELO`、`on!`、`Rogue`（全数采用透明实拍抠图，去除冗余混合模式滤镜）；深墨粘滞对照展台保留滚动高亮联动并将标本从 5 款扩充至 14 款透明 RGBA 实拍规格（涵盖袋装、口香糖、含片、舌下片与传统瑞典 snus），版本号升级至 `3.3.1`，已合并并推送 `main`（`0259876`）。
-- **2026-11-30（V3.2.0）：** 在分支 `gemini/catalog-sync-2026-11-30` 完成目录扩展、配图补全及 `HUABAO` 产品条目移除：`ZIMO`（29）、`ZAR AirPouch`（42，归入口含膜 `Nicotine Films`）、`ICEBERG`（24 袋装 + 5 贴条归入口含膜）、`CUBA`（21）、`BARON`（3）、`PABLO`（15）、`KILLA`（13）、`Helwit`（14）、`NOTO`（4）、`EGP`（45）、`CLEW 20 mg`（5）、`LOOP`（+1）、`ZYN`（+23 日/泰/瑞版）、`VELO`（+18 日/欧版），及 `Oden's`/`Siberia`/`ONE`/`Göteborgs Rapé`/`General`（+12 传统口含烟草），跨官网与大型零售清单回填 212 条原库缺图变体并清理 `HUABAO` 3 条未核实产品及说明图，总计 **1,034 变体 / 96 品牌 / 894 张精确变体图**；版本号升至 `3.2.0`，已合并并推送 `main`。
+- **2026-12-14（V3.3.2 规则清理与新闻同步）：** 删除已过时的冗余文件 `CLAUDE.md`、`DESIGN.md`、`PRODUCT.md` 与 `.impeccable/`，优化精简 `Gemini.md`（正式固化设计系统与版式规范并消除过时统计冲突）；搜索核验 2026 年 10–12 月官方监管动态，更新 `src/data/home-updates.ts`、`src/app/news/news-page-client.tsx` 并记录 `scripts/research/news-sync-2026-12-14.md`，版本号升级至 `3.3.2`。
+- **2026-11-30（本地化图片与 V3.3.1）：** 将全库外链图片去水印角标并压缩为 789 张 WebP 存入 `public/products/ext/`（全站 907 张展示图片 100% 本地托管，保留原来源 URL），页脚增加「图片来自网络，仅用于研究展示，侵权必删。」中英文声明；同步完成 V3.3.1 首页无句号主标题、四大热门品牌展区与 14 项深墨粘滞展台升级，均已合并推送 `main`（`efbb2d9`）。

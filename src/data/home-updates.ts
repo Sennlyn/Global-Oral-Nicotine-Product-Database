@@ -12,7 +12,7 @@ const text = (en: string, zh: string): Text => ({ en, zh });
 const milestone = (id: string, date: string, kind: MilestoneKind, title: Text, description: Text, source: string, publisher = "Swedish Match"): HomeMilestone => ({
   id, date, dateLabel: text(date, date), kind, title, description, source, publisher,
 });
-export const HOME_UPDATES_CHECKED = "2026-10-12";
+export const HOME_UPDATES_CHECKED = "2026-12-14";
 export const milestoneKinds: Record<MilestoneKind, Text> = {
   brand: text("Brand history", "品牌沿革"),
   format: text("Format & packaging", "形态与包装"),
@@ -29,6 +29,10 @@ const zynPmta = "https://www.fda.gov/news-events/press-announcements/fda-authori
 const zynMrtp = "https://www.fda.gov/tobacco-products/ctp-newsroom/fda-authorizes-20-zyn-nicotine-pouches-be-marketed-specific-modified-risk-claim";
 const onFlavors = "https://www.fda.gov/tobacco-products/ctp-newsroom/pilot-program-update-fda-authorizes-4-new-nicotine-pouches";
 const zynUltra = "https://www.fda.gov/tobacco-products/ctp-newsroom/fda-authorizes-11-new-nicotine-pouches";
+const veloPmta = "https://www.fda.gov/tobacco-products/ctp-newsroom/fda-authorizes-marketing-24-velo-nicotine-pouches";
+const fdaRegistrationCompliance = "https://www.fda.gov/tobacco-products/ctp-newsroom/fda-issues-compliance-policy-december-establishment-registration-and-tobacco-product-listing";
+const ukUnder18Ban = "https://www.gov.uk/government/news/under-18-sales-ban-extended-to-nicotine-products-and-all-vapes";
+const euExciseAgreement = "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/taxation-council-agrees-new-rules-for-tobacco-and-nicotine-products/";
 
 // Exact days are used only when the source gives them; year-only dates remain year-only.
 // Manufacturer histories establish their own brands and packaging, not universal invention claims.
@@ -99,9 +103,46 @@ export const homeMilestones: HomeMilestone[] = [
   milestone("zyn-ultra", "2026-08-21", "regulation", text("Eleven ZYN ULTRA specifications are authorized", "十一款 ZYN ULTRA 规格获上市许可"),
     text("FDA authorized eleven ZYN ULTRA products from Swedish Match USA: ten 9 mg specifications and Smooth 11 mg, expanding the set of individually reviewed nicotine pouches.", "FDA 授权 Swedish Match USA 的十一款 ZYN ULTRA 产品上市，包括十款 9 毫克规格及 Smooth 11 毫克，扩展了经过逐项审查的尼古丁袋范围。"),
     zynUltra, "FDA"),
+  milestone("uk-under-18-ban", "2026-10-29", "regulation", text("UK enforces under-18 sales ban on nicotine pouches", "英国实施尼古丁袋未成年人禁售及赠品禁令"),
+    text("Measures under the UK Tobacco and Vapes Act took effect, making sales of nicotine pouches, strips, and pearls to under-18s illegal alongside free samples and promotional giveaways.", "英国《烟草与电子烟法案》配套措施生效，禁止向 18 岁以下人员销售尼古丁袋、贴片和珠粒等非药用尼古丁产品，并禁止免费派样与促销赠品。"),
+    ukUnder18Ban, "GOV.UK / DHSC"),
+  milestone("velo-pmta", "2026-10-30", "regulation", text("24 Velo Mini Pouch specifications receive PMTA orders", "24 款 Velo Mini 规格获 FDA 上市许可"),
+    text("FDA authorized 24 Velo Mini Pouch and Velo Mini Pouch 2 products (all 4 mg) from Modoral Brands Inc., bringing total FDA-authorized nicotine pouch SKUs to 67.", "FDA 通过 PMTA 授权 Modoral Brands Inc. 旗下 24 款 Velo Mini Pouch 及 Velo Mini Pouch 2 产品（均为 4 毫克），使美国获批尼古丁袋增至 67 款。"),
+    veloPmta, "FDA"),
+  milestone("eu-excise-2026", "2026-12-11", "regulation", text("EU Council includes pouches in excise framework", "欧盟理事会将尼古丁袋纳入统一消费税与监测框架"),
+    text("EU finance ministers agreed to revise the Tobacco Taxation Directive, bringing nicotine pouches into the common EU excise and monitoring system while preserving national tax rate flexibility.", "欧盟财长理事会就修订《烟草税指令》达成一致，首次将尼古丁袋纳入欧盟统一消费税与流向监测框架，具体税率暂由各成员国自行确定。"),
+    euExciseAgreement, "Council of the EU"),
 ];
 
 export const homeNews: HomeNews[] = [
+  {
+    id: "eu-excise-2026", date: "2026-12-11", dateLabel: text("11 December 2026", "2026 年 12 月 11 日"),
+    type: text("EU REGULATORY AGREEMENT", "欧盟监管与税收动态"),
+    title: text("EU Council brings nicotine pouches into excise monitoring", "欧盟理事会将尼古丁袋纳入消费税监测框架"),
+    description: text("EU finance ministers agreed on revised tobacco taxation rules covering nicotine pouches within the common excise control system, with member states retaining tax rate discretion and transposition targeted by June 2028.", "欧盟财长达成修订协议，将尼古丁袋纳入欧盟统一消费税与流向监测体系，各成员国保留本国税率设定权限，预计 2028 年 6 月前完成国内法转化。"),
+    source: euExciseAgreement, publisher: "Council of the EU",
+  },
+  {
+    id: "fda-registration-compliance", date: "2026-12-04", dateLabel: text("4 December 2026", "2026 年 12 月 4 日"),
+    type: text("FDA COMPLIANCE POLICY", "FDA 合规与执行政策"),
+    title: text("FDA sets June 2027 enforcement window for Form 3741 filings", "FDA 公布新版登记与列报表格执法宽限期至 2027 年 6 月"),
+    description: text("Following the September Form 3741 overhaul, FDA announced it does not intend to enforce annual establishment registration and product listing deadlines until June 30, 2027, while encouraging filing by December 31, 2026.", "继 9 月启用新版 3741 表格后，FDA 公告在 2027 年 6 月 30 日前暂不强制执行年度机构登记与产品列报截止要求，同时仍建议企业尽量于 2026 年底前完成申报。"),
+    source: fdaRegistrationCompliance, publisher: "FDA",
+  },
+  {
+    id: "velo-pmta-24", date: "2026-10-30", dateLabel: text("30 October 2026", "2026 年 10 月 30 日"),
+    type: text("FDA PRODUCT AUTHORISATION", "FDA 产品上市许可"),
+    title: text("FDA authorizes 24 Velo 4 mg nicotine pouch products", "FDA 授权 24 款 Velo 4 毫克尼古丁袋上市"),
+    description: text("PMTA orders cover four flavors across three child-resistant packages under Modoral Brands' Velo Mini Pouch and Velo Mini Pouch 2 lines (all 4 mg), bringing total FDA-authorized nicotine pouches to 67.", "PMTA 许可覆盖 Modoral Brands 旗下 Velo Mini Pouch 与 Velo Mini Pouch 2 系列共 24 款 4 毫克产品（四种口味、三种儿童安全包装），仅限列名规格，不含减害宣传声明。"),
+    source: veloPmta, publisher: "FDA",
+  },
+  {
+    id: "uk-under-18-ban", date: "2026-10-29", dateLabel: text("29 October 2026", "2026 年 10 月 29 日"),
+    type: text("UK STATUTORY MEASURE", "英国法规生效"),
+    title: text("UK enforces under-18 sales and free sample ban on pouches", "英国正式施行尼古丁袋未成年人禁售及赠品禁令"),
+    description: text("New Tobacco and Vapes Act rules took effect across the UK, prohibiting sales of nicotine pouches, strips, and pearls to under-18s as well as free samples, promotional giveaways, and vending-machine sales.", "英国《烟草与电子烟法案》新规正式生效，严禁向 18 岁以下人员销售尼古丁袋、贴片及珠粒，并同步禁止免费派样、促销赠品及自动售货机销售。"),
+    source: ukUnder18Ban, publisher: "GOV.UK / DHSC",
+  },
   {
     id: "gao-review", date: "2026-10-01", dateLabel: text("1 October 2026", "2026 年 10 月 1 日"),
     type: text("GAO REGULATORY REPORT", "GAO 监管审查报告"),
