@@ -7,12 +7,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { resolveCategoryId } from "@/data/categories";
 import { formats, resolveFormatId } from "@/data/formats";
 import { brands, products } from "@/data/products";
-import { homeMilestones, homeNews, milestoneKinds } from "@/data/home-updates";
+import { homeMilestones, homeNews } from "@/data/home-updates";
 import { confirmedCountryProfiles } from "@/lib/countries";
 import { nicotineStrengthLabel } from "@/lib/catalog";
 import {
   brandDirectoryEntries,
-  consumerOralNicotineBrands,
   currentOralNicotineBrands,
   currentTobaccoBrands,
   getBrandDirectoryEntry,
@@ -61,7 +60,40 @@ const STAGE_SPECIMEN_SLUGS = [
   "grov-sweden-original-portion",
 ] as const;
 
-type HomeBrandTab = "all-oral" | "consumer" | "films-other" | "nrt";
+const FEATURED_BRAND_IDS = [
+  "zyn",
+  "velo",
+  "on",
+  "rogue",
+  "perlz",
+  "nic-nac",
+  "zar",
+  "dzrt",
+] as const;
+
+const CLASSIC_BRAND_IDS = [
+  "zyn",
+  "velo",
+  "on",
+  "rogue",
+  "on-plus",
+  "loop",
+  "klint",
+  "skruf-superwhite",
+] as const;
+
+const EMERGING_BRAND_IDS = [
+  "perlz",
+  "nic-nac",
+  "zar",
+  "dzrt",
+  "klar",
+  "noat",
+  "ubbs",
+  "zimo",
+] as const;
+
+type HomeBrandTab = "featured" | "classic" | "emerging" | "nrt";
 
 function buildSpecimenMetrics(product: Product, locale: Locale): { label: string; value: string }[] {
   const format = formats.find((item) => item.id === resolveFormatId(product.formatId));
@@ -98,7 +130,7 @@ export default function Home() {
   const { locale } = useLanguage();
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [brandTab, setBrandTab] = useState<HomeBrandTab>("all-oral");
+  const [brandTab, setBrandTab] = useState<HomeBrandTab>("featured");
   const timelineRef = useRef<HTMLDivElement>(null);
   const stageRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -132,17 +164,19 @@ export default function Home() {
   );
 
   const visibleHomeBrands = useMemo(() => {
+    const pick = (ids: readonly string[]) =>
+      ids
+        .map((id) => getBrandDirectoryEntry(id))
+        .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
     switch (brandTab) {
-      case "consumer":
-        return consumerOralNicotineBrands;
-      case "films-other":
-        return currentOralNicotineBrands.filter((entry) =>
-          entry.formats.some((fmt) => fmt.id !== "pouch"),
-        );
+      case "classic":
+        return pick(CLASSIC_BRAND_IDS);
+      case "emerging":
+        return pick(EMERGING_BRAND_IDS);
       case "nrt":
         return nrtOralBrands;
       default:
-        return currentOralNicotineBrands;
+        return pick(FEATURED_BRAND_IDS);
     }
   }, [brandTab]);
 
@@ -197,44 +231,12 @@ export default function Home() {
     router.push(`/products${trimmed ? `?query=${encodeURIComponent(trimmed)}` : ""}`);
   }
 
-  const brandTabs: { id: HomeBrandTab; en: string; zh: string; count: number }[] = [
-    {
-      id: "all-oral",
-      en: "All Active",
-      zh: "全部现行",
-      count: currentOralNicotineBrands.length,
-    },
-    {
-      id: "consumer",
-      en: "Consumer & R&D",
-      zh: "消费与研发",
-      count: consumerOralNicotineBrands.length,
-    },
-    {
-      id: "films-other",
-      en: "Films, Gum & Solids",
-      zh: "膜・胶基・含片",
-      count: currentOralNicotineBrands.filter((entry) =>
-        entry.formats.some((fmt) => fmt.id !== "pouch"),
-      ).length,
-    },
-    {
-      id: "nrt",
-      en: "OTC NRT",
-      zh: "医药 NRT",
-      count: nrtOralBrands.length,
-    },
+  const brandTabs: { id: HomeBrandTab; en: string; zh: string }[] = [
+    { id: "featured", en: "Featured", zh: "精选" },
+    { id: "classic", en: "Classics", zh: "经典" },
+    { id: "emerging", en: "Emerging & Novel", zh: "新兴与新形态" },
+    { id: "nrt", en: "OTC NRT", zh: "医药 NRT" },
   ];
-
-  const historicalNicotineCount = historicalArchiveBrands.filter(
-    (entry) => entry.subGroup === "historical-nicotine",
-  ).length;
-  const historicalTobaccoCount = historicalArchiveBrands.filter(
-    (entry) => entry.subGroup === "historical-tobacco",
-  ).length;
-  const surveillanceCount = historicalArchiveBrands.filter(
-    (entry) => entry.subGroup === "surveillance-archive",
-  ).length;
 
   return (
     <div className="home-page">
@@ -383,11 +385,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Band 3: Complete Active Oral Nicotine Brand Matrix (24 Active Brands) */}
+      {/* Band 3: Curated Classic & Emerging Oral Nicotine Brands */}
       <section className="home-section home-brands-band">
         <div className="container">
           <div className="home-section-head">
-            <h2>{locale === "zh" ? "全部现行口含尼古丁品牌" : "Active Oral Nicotine"}</h2>
+            <h2>{locale === "zh" ? "精选品牌" : "Featured Brands"}</h2>
             <Link href="/brands" className="section-more-link">
               {locale === "zh"
                 ? `全部 ${brandDirectoryEntries.length} 品牌`
@@ -397,7 +399,7 @@ export default function Home() {
           </div>
 
           <div
-            className="home-brand-filter-tabs"
+            className="apple-segmented-tabs"
             role="tablist"
             aria-label={tr(locale, "Brand groups")}
           >
@@ -407,10 +409,10 @@ export default function Home() {
                 type="button"
                 role="tab"
                 aria-selected={brandTab === tab.id}
-                className={`hero-jump-chip${brandTab === tab.id ? " is-selected" : ""}`}
+                className={brandTab === tab.id ? "is-selected" : undefined}
                 onClick={() => setBrandTab(tab.id)}
               >
-                {tab[locale]} <span className="tabular">{tab.count}</span>
+                {tab[locale]}
               </button>
             ))}
           </div>
@@ -429,11 +431,6 @@ export default function Home() {
           <div className="container">
             <div className="obsidian-stage-head" data-scroll-reveal>
               <h2>{locale === "zh" ? "剂型结构对照" : "Dosage & Form"}</h2>
-              <span className="obsidian-stage-count tabular">
-                {locale === "zh"
-                  ? `${stageSpecimens.length} 款透明实拍标本 · 跨形态对照`
-                  : `${stageSpecimens.length} cutout specimens · cross-form`}
-              </span>
             </div>
 
             <div className="obsidian-stage-grid">
@@ -510,28 +507,31 @@ export default function Home() {
         </section>
       )}
 
-      {/* Band 5: Quiet Architectural 3-Column Directory (Tobacco, Categories, Historical Archives) */}
+      {/* Band 5: Quiet Architectural 3-Column Directory (Formats & Categories First, Tobacco/Archive & Catalog After) */}
       <section className="home-section apple-directory-band">
         <div className="container">
           <div className="apple-directory-columns" data-scroll-reveal>
             <div className="apple-directory-col">
               <div className="apple-directory-head">
-                <h3>
-                  {locale === "zh" ? "传统口含烟草" : "Oral Smokeless Tobacco"}
-                </h3>
-                <Link href="/brands#oral-tobacco">
-                  {currentTobaccoBrands.length} <ArrowRight size={14} aria-hidden="true" />
+                <h3>{tr(locale, "Physical forms")}</h3>
+                <Link href="/formats">
+                  {formats.length} <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
               <ul className="apple-directory-list">
-                {currentTobaccoBrands.map((entry) => (
-                  <li key={entry.brand.id}>
-                    <Link href={`/brands/${entry.brand.slug}`}>
-                      <span>{entry.brand.name}</span>
-                      <span className="tabular">{entry.products.length}</span>
-                    </Link>
-                  </li>
-                ))}
+                {formats.slice(0, 8).map((format) => {
+                  const count = products.filter(
+                    (item) => resolveFormatId(item.formatId) === format.id,
+                  ).length;
+                  return (
+                    <li key={format.id}>
+                      <Link href={`/formats/${format.slug}`}>
+                        <span>{format.name[locale]}</span>
+                        <span className="tabular">{count}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -562,49 +562,40 @@ export default function Home() {
             <div className="apple-directory-col">
               <div className="apple-directory-head">
                 <h3>
-                  {locale === "zh" ? "历史与停售档案" : "Discontinued & Historical"}
+                  {locale === "zh" ? "传统、档案与产品库" : "Tobacco, Archive & Catalog"}
                 </h3>
                 <Link href="/brands#historical-archive">
-                  {historicalArchiveBrands.length} <ArrowRight size={14} aria-hidden="true" />
+                  {currentTobaccoBrands.length + historicalArchiveBrands.length}{" "}
+                  <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
               <ul className="apple-directory-list">
                 <li>
-                  <Link href="/brands#historical-archive">
+                  <Link href="/brands#oral-tobacco">
                     <span>
-                      {locale === "zh"
-                        ? "已撤市与历史口含尼古丁"
-                        : "Historical Oral Nicotine"}
+                      {locale === "zh" ? "传统口含烟草品牌" : "Oral Smokeless Tobacco"}
                     </span>
-                    <span className="tabular">{historicalNicotineCount}</span>
+                    <span className="tabular">{currentTobaccoBrands.length}</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/brands#historical-archive">
                     <span>
-                      {locale === "zh"
-                        ? "已停产及美日历史烟草"
-                        : "Discontinued US & JP Tobacco"}
+                      {locale === "zh" ? "历史与停售品牌档案" : "Historical & Archived Brands"}
                     </span>
-                    <span className="tabular">{historicalTobaccoCount}</span>
+                    <span className="tabular">{historicalArchiveBrands.length}</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/brands#historical-archive">
-                    <span>
-                      {locale === "zh"
-                        ? "2019 孟买科研采样档案"
-                        : "Mumbai 2019 Research Registry"}
-                    </span>
-                    <span className="tabular">{surveillanceCount}</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/products?recordKind=historical">
-                    <span>
-                      {locale === "zh" ? "筛选全部历史记录" : "Browse historical records"}
-                    </span>
+                  <Link href="/countries#regulations">
+                    <span>{tr(locale, "NGP Regulations")}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products">
+                    <span>{locale === "zh" ? "浏览全部产品规格" : "Full Product Catalog"}</span>
+                    <span className="tabular">{products.length}</span>
                   </Link>
                 </li>
               </ul>
@@ -613,25 +604,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Band 6: 1822–2026 History & Global Coverage */}
+      {/* Band 6: 2026–1822 History (Newest Left) & Global Coverage */}
       <section className="home-section home-timeline-section">
         <div className="container">
           <div className="home-section-head" data-scroll-reveal>
             <h2>
               {tr(locale, "History & milestones")}{" "}
-              <small className="home-head-meta tabular">1822–2026</small>
+              <small className="home-head-meta tabular">2026–1822</small>
             </h2>
             <div className="timeline-controls">
               <button
                 type="button"
-                aria-label={tr(locale, "Earlier events")}
+                aria-label={tr(locale, "Newer events")}
                 onClick={() => scrollHistory(-1)}
               >
                 <ArrowLeft size={16} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                aria-label={tr(locale, "Later events")}
+                aria-label={tr(locale, "Earlier events")}
                 onClick={() => scrollHistory(1)}
               >
                 <ArrowRight size={16} aria-hidden="true" />
@@ -652,9 +643,6 @@ export default function Home() {
                   <li className="timeline-item" key={item.id}>
                     <time dateTime={item.date}>{localize(locale, item.dateLabel)}</time>
                     <span className="timeline-node" aria-hidden="true" />
-                    <span className="timeline-kind">
-                      {localize(locale, milestoneKinds[item.kind])}
-                    </span>
                     <h3>{localize(locale, item.title)}</h3>
                     <p>{localize(locale, item.description)}</p>
                     <a href={item.source} target="_blank" rel="noreferrer">

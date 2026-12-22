@@ -15,7 +15,6 @@ export function NewsGrid({ items, locale }: { items: HomeNews[]; locale: Locale 
         >
           <div className="news-meta">
             <time dateTime={item.date}>{localize(locale, item.dateLabel)}</time>
-            <span>{localize(locale, item.type)}</span>
           </div>
           <h3>{localize(locale, item.title)}</h3>
           <p>{localize(locale, item.description)}</p>

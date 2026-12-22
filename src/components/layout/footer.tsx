@@ -22,20 +22,20 @@ export function Footer() {
 
           <div className="footer-links">
             <div>
-              <strong>{tr(locale, "Brands & Catalog")}</strong>
+              <strong>{tr(locale, "Brands & Formats")}</strong>
               <Link href="/brands">{tr(locale, "Brands")}</Link>
-              <Link href="/products">{tr(locale, "Products")}</Link>
-              <Link href="/compare">{tr(locale, "Compare")}</Link>
-            </div>
-            <div>
-              <strong>{tr(locale, "Taxonomy")}</strong>
               <Link href="/categories">{tr(locale, "Categories")}</Link>
               <Link href="/formats">{tr(locale, "Formats")}</Link>
+            </div>
+            <div>
+              <strong>{tr(locale, "Markets & Catalog")}</strong>
               <Link href="/countries">{tr(locale, "Countries")}</Link>
+              <Link href="/news">{tr(locale, "Updates")}</Link>
+              <Link href="/products">{tr(locale, "Products")}</Link>
             </div>
             <div>
               <strong>{tr(locale, "Project")}</strong>
-              <Link href="/news">{tr(locale, "Updates")}</Link>
+              <Link href="/compare">{tr(locale, "Compare")}</Link>
               <Link href="/about">{tr(locale, "About")}</Link>
               <Link href="/products/template">{tr(locale, "Record schema")}</Link>
             </div>
@@ -62,7 +62,7 @@ export function Footer() {
                 ? "全球口含尼古丁产品数据库"
                 : "Global Oral Nicotine Product Database"}
             </span>
-            <span className="tabular">{tr(locale, "Version 3.4.0")}</span>
+            <span className="tabular">{tr(locale, "Version 3.5.0")}</span>
           </div>
         </div>
       </div>
