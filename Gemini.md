@@ -18,7 +18,7 @@
 
 - 线上站点：https://sennlyn.github.io/Global-Oral-Nicotine-Product-Database/
 - 仓库：https://github.com/Sennlyn/Global-Oral-Nicotine-Product-Database（账号 `Sennlyn`）
-- 当前版本：**3.3.2**，1,034 个产品变体 / 96 个品牌（603 个系列，889 款已配本地压缩实拍图；2026-12-14 优化精简规则体系，并同步英国 10 月新规、FDA Velo 24 项上市许可、FDA 登记合规政策与欧盟烟草消费税指令等 2026 Q4 最新监管动态）
+- 当前版本：**3.4.0**，1,121 个产品变体 / 111 个品牌（677 个系列，1,018 款已配本地压缩精确变体实拍图；2026-12-22 完成非袋装 NGP 新形态与全球平台扩充、产品筛选排序与 `/formats` 参数指南升级）
 - 它是**信息资源，不是商店**；价值在于准确、可追溯、中立，不在记录数量。
 
 **收录范围：** 尼古丁袋、尼古丁口含膜、尼古丁口香糖与糖果、含片/片剂等固体形态、口含烟草（snus、湿鼻烟、咀嚼烟等）、其他口含尼古丁产品。
@@ -135,10 +135,10 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 ## 十一、已知研究边界（来自 `scripts/research/`）
 
-- 当前基线为 **1,034 变体 / 96 品牌 / 603 系列**，保留历史基线全部有效 ID（仅移除 HUABAO 3 条未核实产品条目，保留 `HUABAO` 品牌档案）。
-- 配图状态：**889** 款精确变体匹配（覆盖本地 789 张压缩 WebP 与原有本地资源，0 外链渲染）、**145** 款诚实缺图占位、**18** 条仅参考图证据。
-- 默认目录按系列/口味聚合强度与包装规格，Mini/Mega/技术、形态、历史身份独立成卡；`display=variants` 切回逐条，`imageStatus=missing` 筛选待补图规格；数值强度为精确匹配。
-- 导航与主筛选按**品牌国家**（`/countries`，查询参数 `brandCountry`）：已确认 **9 个**品牌国家（China、Denmark、India、Japan、Poland、Russia、South Korea、Sweden、United States），另有 **60 个**品牌归属未确认；俄罗斯同时归入亚洲与欧洲区域筛选但全球只计一次。
+- 当前基线为 **1,121 变体 / 111 品牌 / 677 系列**，保留历史基线全部有效 ID（仅移除 HUABAO 3 条未核实产品条目，保留 `HUABAO` 品牌档案）。
+- 配图状态：**1,018** 款精确变体匹配（全库 `public/products/ext/` 共 921 张本地压缩 WebP 配合原有本地资源，0 外链渲染）、**103** 款诚实缺图占位（含 `21` 条参考图证据；其中 82 款为历史档案）。
+- 默认目录按系列/口味聚合强度与包装规格，支持 `Flavor family`、数字 `Strength tier`、`Pouch size`、`Moisture` 筛选与按 `mg/unit` 升降序排序（缺少单份毫克的散装或仅标 `mg/g` 条目排序时后置，不估算换算）；Mini/Mega/技术、形态、历史身份独立成卡；`display=variants` 切回逐条，`imageStatus=missing` 筛选待补图规格；数值强度为精确匹配。
+- 导航与主筛选按**品牌国家**（`/countries`，查询参数 `brandCountry`）：已确认 **11 个**品牌国家（China、Denmark、India、Japan、Poland、Russia、Saudi Arabia、South Korea、Sweden、United Kingdom、United States），另有 **59 个**品牌归属未确认；俄罗斯同时归入亚洲与欧洲区域筛选但全球只计一次。
 - 关键合规边界：FDA 对 Copenhagen 的既有市场依据与 MRTP 授权不同；ZYN 的 20 款 MRTP 与 11 款 ZYN ULTRA PMTA 适用范围不同；Velo Mini 24 款 PMTA 仅覆盖 Modoral Brands 列名 4 mg 规格；Camel Mint 监管决定不推及 Fresh/Mellow；LOOP Cassis Bliss Strong 为 Blackcurrant Strong 别名；区域配方（如 VELO 英/美/巴基斯坦）保持独立。
 - 研究记录见 `scripts/research/`；月度/新闻调研只按一手来源记录，不推断未载明规格。
 
@@ -146,14 +146,16 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 - [x] V2.0–V3.3.1 架构演进与数据扩充：完成 Apple 画廊极简风格与 6 段式首页改版、96 品牌 / 1,034 变体库整合、全库图片本地化 WebP 压缩（`public/products/ext/`）及页脚版权声明
 - [x] V3.3.2 规则体系精简与 2026 Q4 最新监管/新闻动态同步（清理旧版 `CLAUDE.md`/`DESIGN.md`/`PRODUCT.md`/`.impeccable/`，同步英国、FDA 与欧盟最新官方动态）
-- [ ] 为仍缺图的 145 个变体（多为历史或南亚监测记录）补全可信包装照片
+- [x] V3.4.0 口含 NGP 多形态扩库与筛选/参数体系升级（新增 `87` SKU / `15` 品牌、`132` 张本地 WebP 图片、目录风味/强度/袋型/湿度筛选排序、`brandScale` 字段及 `/formats` 中立参数与感官参考指南）
+- [ ] 为仍缺图的 103 个变体（多为历史或南亚监测记录，现行仅 21 款待补）补全可信包装照片
 - [ ] 把 `pending` 记录用一手来源核实并补全规格
-- [ ] 确认约 60 个归属未确认的品牌国家
+- [ ] 确认其余 59 个归属未确认的品牌国家
 - [ ] 按地区和形态扩充覆盖，缺口记录在 `scripts/research/`
 - [ ] 评估成人提示/年龄门槛交互（当前仅页脚声明）
 - [ ] 内容流程稳定后评估数据库迁移
 
 ## 当前状态
 
+- **2026-12-22（V3.4.0 NGP 扩库与目录筛选升级）：** 严格按口含 NGP 边界（排除吸入类与 0 mg，跳过 Cloudflare 429 的 `zpixtoothpicks.com`）新增 **87** 条实查变体与 **15** 个品牌（Perlz 7 mm 口溶珠、Nic Nac 合成游离态含片、ZYN Melts 口融片、Rogue 4 mg 口香糖，以及 DZRT、KLAR SERATEK® 生物陶瓷、NOAT 燕麦基质、Übbs、FUMi、KUMA、RUSH、SLAY.、NEAFS、ZEUS、Stockholm White、Royal White、Buff 1Up）；回填 **47** 款缺图产品（Lucy 11/11、VELO UK/US/PK 等）并本地化压制 **132** 张 640px WebP 存入 `public/products/ext/`（全库共 `921` 张）；一手条款核定 Saudi Arabia 等 **11** 个品牌国家（新增沙特、`United Kingdom` 首入现行品牌，另有 9 个原有未定品牌获确认）；保持 Apple 画廊视觉零漂移前提下，升级 `/products` 风味大类/数字强度分段/袋型/湿度筛选与毫克数值排序、卡片单行精简参数、`brandScale` 标尺及 `/formats` 中立参数与感官参考指南；详情见 `scripts/research/ngp-expansion-2026-12-22.md`，版本号升至 `3.4.0`。
 - **2026-12-14（V3.3.2 规则清理与新闻同步）：** 删除已过时的冗余文件 `CLAUDE.md`、`DESIGN.md`、`PRODUCT.md` 与 `.impeccable/`，优化精简 `Gemini.md`（正式固化设计系统与版式规范并消除过时统计冲突）；搜索核验 2026 年 10–12 月官方监管动态，更新 `src/data/home-updates.ts`、`src/app/news/news-page-client.tsx` 并记录 `scripts/research/news-sync-2026-12-14.md`，版本号升级至 `3.3.2`。
 - **2026-11-30（本地化图片与 V3.3.1）：** 将全库外链图片去水印角标并压缩为 789 张 WebP 存入 `public/products/ext/`（全站 907 张展示图片 100% 本地托管，保留原来源 URL），页脚增加「图片来自网络，仅用于研究展示，侵权必删。」中英文声明；同步完成 V3.3.1 首页无句号主标题、四大热门品牌展区与 14 项深墨粘滞展台升级，均已合并推送 `main`（`efbb2d9`）。

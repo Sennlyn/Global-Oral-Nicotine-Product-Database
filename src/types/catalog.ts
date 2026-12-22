@@ -128,6 +128,8 @@ export interface NicotineSpecification {
   nicotineForm?: string;
   nicotineSource?: NicotineSource;
   strengthLabel?: string;
+  /** Optional brand-specific visual intensity scale (e.g. "2 / 3 dots"); not cross-brand convertible. */
+  brandScale?: string;
 }
 
 export interface BaseSpecification {

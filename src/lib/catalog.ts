@@ -31,7 +31,11 @@ export type ProductQuery = {
   brandCountry?: string;
   market?: string;
   flavor?: string;
+  flavorCategory?: string;
   strength?: string;
+  strengthTier?: string;
+  pouchSize?: string;
+  moisture?: string;
   nicotineSource?: string;
   containsTobacco?: string;
   tobaccoFree?: string;
@@ -43,6 +47,106 @@ export type ProductQuery = {
   display?: "families" | "variants";
   imageStatus?: "exact" | "reference" | "missing";
 };
+
+export function unitNicotineMg(product: Product): number | undefined {
+  const value = product.nicotine?.nicotinePerUnit ?? product.nicotine?.nicotineStrengthMg;
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+export function normalizedFlavorGroup(product: Product): string | undefined {
+  const raw = product.flavor?.category?.toLowerCase();
+  if (!raw || raw === "not documented in reviewed sources") return undefined;
+  if (raw === "mint") return "mint";
+  if (raw === "fruit" || raw === "fruit-mint") return "fruit";
+  if (raw === "citrus") return "citrus";
+  if (raw === "coffee") return "coffee";
+  if (raw === "tea") return "tea";
+  if (raw === "spice") return "spice";
+  if (raw === "specialty") return "specialty";
+  if (raw === "unflavored") return "unflavored";
+  if (raw === "original" || raw.startsWith("tobacco")) return "tobacco";
+  return undefined;
+}
+
+export function normalizedPouchSize(product: Product): "mini" | "slim" | "super-slim" | "regular" | undefined {
+  const spec = product.specifications;
+  if (spec.kind !== "pouch" && spec.kind !== "tobacco") return undefined;
+  const raw = (spec.kind === "pouch" ? spec.pouchSize : spec.format)?.toLowerCase() ?? "";
+  if (!raw) return undefined;
+  if (raw.includes("super slim")) return "super-slim";
+  if (raw.includes("mini") || raw.includes("28 × 14")) return "mini";
+  if (raw.includes("slim")) return "slim";
+  if (raw.includes("large") || raw.includes("normal") || raw.includes("portion")) return "regular";
+  return undefined;
+}
+
+export function normalizedMoisture(product: Product): "dry" | "moist" | undefined {
+  const spec = product.specifications;
+  if (spec.kind !== "pouch" && spec.kind !== "tobacco") return undefined;
+  const raw = spec.moisture?.toLowerCase() ?? "";
+  if (raw.includes("dry")) return "dry";
+  if (raw.includes("moist") || raw.includes("%")) return "moist";
+  const form = (spec.kind === "pouch" ? spec.pouchSize : spec.format)?.toLowerCase() ?? "";
+  if (form.includes("dry")) return "dry";
+  return undefined;
+}
+
+export function matchesStrengthTier(product: Product, tier: string): boolean {
+  const mg = unitNicotineMg(product);
+  if (tier === "unquantified") return mg === undefined;
+  if (mg === undefined) return false;
+  if (tier === "light") return mg <= 4;
+  if (tier === "normal") return mg > 4 && mg <= 8;
+  if (tier === "strong") return mg > 8 && mg <= 15;
+  if (tier === "extra") return mg > 15;
+  return true;
+}
+
+export function compactCardSpecs(product: Product, locale: Locale): string | undefined {
+  const parts: string[] = [];
+  const spec = product.specifications;
+  const size = normalizedPouchSize(product);
+  if (size) {
+    const label =
+      size === "super-slim"
+        ? "Super Slim"
+        : size === "mini"
+          ? "Mini"
+          : size === "slim"
+            ? "Slim"
+            : locale === "zh"
+              ? "常规"
+              : "Regular";
+    parts.push(label);
+  }
+  const moisture = normalizedMoisture(product);
+  if (moisture) {
+    parts.push(moisture === "dry" ? (locale === "zh" ? "干型" : "Dry") : locale === "zh" ? "湿型" : "Moist");
+  }
+  const count =
+    "portionsPerCan" in spec && spec.portionsPerCan !== undefined
+      ? spec.portionsPerCan
+      : "piecesPerPack" in spec && spec.piecesPerPack !== undefined
+        ? spec.piecesPerPack
+        : "unitsPerPack" in spec && spec.unitsPerPack !== undefined
+          ? spec.unitsPerPack
+          : undefined;
+  if (count !== undefined) {
+    const unitWord =
+      spec.kind === "pouch" || spec.kind === "tobacco"
+        ? locale === "zh"
+          ? "袋"
+          : "pouches"
+        : locale === "zh"
+          ? "片"
+          : "pcs";
+    parts.push(`${count} ${unitWord}`);
+  }
+  if (product.nicotine?.nicotinePerGram !== undefined) {
+    parts.push(`${product.nicotine.nicotinePerGram} mg/g`);
+  }
+  return parts.length ? parts.join(" · ") : undefined;
+}
 
 // Keep legacy tobaccoFree data and links compatible with one visible attribute.
 export function containsTobacco(product: Product): boolean | undefined {
@@ -75,7 +179,11 @@ export function searchProducts(filters: ProductQuery, records: Product[] = produ
       (!filters.brandCountry || (!!brandRecord && countryForBrand(brandRecord).slug === filters.brandCountry)) &&
       (!filters.market || product.markets.includes(filters.market)) &&
       (!filters.flavor || product.flavor?.name === filters.flavor) &&
-      (!filters.strength || (numericStrength ? (product.nicotine?.nicotinePerUnit ?? product.nicotine?.nicotineStrengthMg) === Number(numericStrength[1]) : !!product.nicotine?.nicotineStrength?.toLowerCase().includes(filters.strength.toLowerCase()))) &&
+      (!filters.flavorCategory || normalizedFlavorGroup(product) === filters.flavorCategory) &&
+      (!filters.strength || (numericStrength ? unitNicotineMg(product) === Number(numericStrength[1]) : !!product.nicotine?.nicotineStrength?.toLowerCase().includes(filters.strength.toLowerCase()))) &&
+      (!filters.strengthTier || matchesStrengthTier(product, filters.strengthTier)) &&
+      (!filters.pouchSize || normalizedPouchSize(product) === filters.pouchSize) &&
+      (!filters.moisture || normalizedMoisture(product) === filters.moisture) &&
       (!filters.nicotineSource || product.nicotine?.nicotineSource === filters.nicotineSource) &&
       (!filters.containsTobacco || String(containsTobacco(product)) === filters.containsTobacco) &&
       (!filters.tobaccoFree || (containsTobacco(product) !== undefined && String(!containsTobacco(product)) === filters.tobaccoFree)) &&
@@ -87,6 +195,16 @@ export function searchProducts(filters: ProductQuery, records: Product[] = produ
   return matches.sort((a, b) => {
     if (filters.sort === "name-desc") return b.productName.localeCompare(a.productName);
     if (filters.sort === "name-asc") return a.productName.localeCompare(b.productName);
+    if (filters.sort === "strength-asc" || filters.sort === "strength-desc") {
+      const aMg = unitNicotineMg(a);
+      const bMg = unitNicotineMg(b);
+      if (aMg === undefined && bMg !== undefined) return 1;
+      if (aMg !== undefined && bMg === undefined) return -1;
+      if (aMg !== undefined && bMg !== undefined && aMg !== bMg) {
+        return filters.sort === "strength-asc" ? aMg - bMg : bMg - aMg;
+      }
+      return a.productName.localeCompare(b.productName);
+    }
     const ra = featuredRank(a);
     const rb = featuredRank(b);
     for (let i = 0; i < ra.length; i += 1) {

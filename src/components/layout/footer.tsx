@@ -62,7 +62,7 @@ export function Footer() {
                 ? "全球口含尼古丁产品数据库"
                 : "Global Oral Nicotine Product Database"}
             </span>
-            <span>{tr(locale, "Version 3.3.2")}</span>
+            <span className="tabular">{tr(locale, "Version 3.4.0")}</span>
           </div>
         </div>
       </div>

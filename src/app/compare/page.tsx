@@ -31,6 +31,7 @@ const fields = [
   "Nicotine per gram",
   "Total nicotine per pack",
   "Nicotine form",
+  "Brand strength scale",
   "Contains tobacco",
   "Nicotine source",
   "Flavor",
@@ -94,6 +95,7 @@ function productValue(product: Product, field: string, locale: "en" | "zh"): str
         ? undefined
         : `${product.nicotine.totalNicotine} mg`,
     "Nicotine form": cleanText(product.nicotine?.nicotineForm, locale),
+    "Brand strength scale": product.nicotine?.brandScale ? tr(locale, product.nicotine.brandScale) : undefined,
     "Contains tobacco":
       containsTobacco(product) === undefined
         ? undefined

@@ -9,6 +9,7 @@ import { hasVariantImage } from "@/lib/product-image-policy";
 import { ProductPicture } from "./product-picture";
 import { categories } from "@/data/categories";
 import { brands } from "@/data/products";
+import { compactCardSpecs } from "@/lib/catalog";
 import { useLanguage } from "@/components/layout/language-provider";
 
 export function ProductFamilyCard({
@@ -25,6 +26,7 @@ export function ProductFamilyCard({
   const selected = family.variants.find((p) => p.id === selectedId) ?? family.variants[0];
   const brand = brands.find((b) => b.id === family.brandId);
   const category = categories.find((c) => c.id === selected.categoryId);
+  const specsSummary = compactCardSpecs(selected, locale);
 
   return (
     <article
@@ -49,7 +51,10 @@ export function ProductFamilyCard({
         <h3>
           <Link href={`/products/${selected.slug}`}>{family.name}</Link>
         </h3>
-        <p className="family-category">{category?.name[locale]}</p>
+        <p className="family-category">
+          {category?.name[locale]}
+          {specsSummary ? ` · ${specsSummary}` : ""}
+        </p>
 
         <div
           className="family-variants"

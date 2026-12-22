@@ -7239,5 +7239,1193 @@
     "match": "exact-variant",
     "accessedAt": "2026-11-30",
     "localImage": "/products/ext/zyn-spearmint-mini-dry-3mg.webp"
+  },
+  {
+    "productId": "lucy-wintergreen-8-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/l/u/lucy_wintergreen_8mg_1.png",
+    "pageUrl": "https://prilla.com/us/lucy-nicotine-pouches/lucy-wintergreen-8mg",
+    "label": "LUCY Wintergreen 8mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-wintergreen-8-mg.webp"
+  },
+  {
+    "productId": "lucy-wintergreen-12-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/l/u/lucy_wintergreen_12mg_1.png",
+    "pageUrl": "https://prilla.com/us/lucy-nicotine-pouches/lucy-wintergreen-12mg",
+    "label": "LUCY Wintergreen 12mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-wintergreen-12-mg.webp"
+  },
+  {
+    "productId": "lucy-cinnamon-4-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/l/u/lucy_cinnamon_4mg_2.png",
+    "pageUrl": "https://prilla.com/us/lucy-nicotine-pouches/lucy-cinnamon-4mg",
+    "label": "LUCY Cinnamon 4mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-cinnamon-4-mg.webp"
+  },
+  {
+    "productId": "lucy-mango-12-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/l/u/lucy_mango_12mg_1.png",
+    "pageUrl": "https://prilla.com/us/lucy-nicotine-pouches/lucy-mango-12mg",
+    "label": "LUCY Mango 12mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-mango-12-mg.webp"
+  },
+  {
+    "productId": "lucy-breakers-mint-12-mg",
+    "imageUrl": "https://lucy.co/cdn/shop/files/Breakers_Hero_Lockup_-_Mint_12mg.webp?v=1782147756&width=900",
+    "pageUrl": "https://lucy.co/products/breakers?variant=46041865650362&selling_plan=711622842",
+    "label": "Lucy Breakers Mint 12mg - Official Lucy",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-breakers-mint-12-mg.webp"
+  },
+  {
+    "productId": "lucy-gum-berry-citrus-2-mg",
+    "imageUrl": "https://lucy.co/cdn/shop/files/2MG_BC.webp?v=1776642815&width=900",
+    "pageUrl": "https://lucy.co/products/gum?variant=44959696224442&selling_plan=711655610",
+    "label": "Lucy Gum Berry Citrus 2mg - Official Lucy",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-gum-berry-citrus-2-mg.webp"
+  },
+  {
+    "productId": "lucy-gum-berry-citrus-6-mg",
+    "imageUrl": "https://lucy.co/cdn/shop/files/6MG_Berry_Citrus.webp?v=1776642979&width=900",
+    "pageUrl": "https://lucy.co/products/gum?variant=44959696322746&selling_plan=711655610",
+    "label": "Lucy Gum Berry Citrus 6mg - Official Lucy",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-gum-berry-citrus-6-mg.webp"
+  },
+  {
+    "productId": "lucy-gum-mango-2-mg",
+    "imageUrl": "https://lucy.co/cdn/shop/files/2MG_MANGO.webp?v=1776642825&width=900",
+    "pageUrl": "https://lucy.co/products/gum?variant=44959696191674&selling_plan=711655610",
+    "label": "Lucy Gum Mango 2mg - Official Lucy",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-gum-mango-2-mg.webp"
+  },
+  {
+    "productId": "lucy-gum-mango-6-mg",
+    "imageUrl": "https://lucy.co/cdn/shop/files/6MG_Mango.webp?v=1776642992&width=900",
+    "pageUrl": "https://lucy.co/products/gum?variant=44959696289978&selling_plan=711655610",
+    "label": "Lucy Gum Mango 6mg - Official Lucy",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-gum-mango-6-mg.webp"
+  },
+  {
+    "productId": "lucy-gum-mint-2-mg",
+    "imageUrl": "https://lucy.co/cdn/shop/files/2MG_MINT.webp?v=1776642838&width=900",
+    "pageUrl": "https://lucy.co/products/gum?variant=44959696158906&selling_plan=711655610",
+    "label": "Lucy Gum Mint 2mg - Official Lucy",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-gum-mint-2-mg.webp"
+  },
+  {
+    "productId": "lucy-gum-mint-4-mg",
+    "imageUrl": "https://lucy.co/cdn/shop/files/4MG_Mint.webp?v=1776643262&width=900",
+    "pageUrl": "https://lucy.co/products/gum?variant=44959696060602&selling_plan=711655610",
+    "label": "Lucy Gum Mint 4mg - Official Lucy",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/lucy-gum-mint-4-mg.webp"
+  },
+  {
+    "productId": "velo-usa-spearmint-4-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/v/e/velo_spearmint_4mg.png",
+    "pageUrl": "https://prilla.com/us/velo-nicotine-pouches/velo-spearmint-4",
+    "label": "VELO USA Spearmint 4mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-usa-spearmint-4-mg.webp"
+  },
+  {
+    "productId": "velo-usa-spearmint-7-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/v/e/velo_spearmint_7mg.png",
+    "pageUrl": "https://prilla.com/us/velo-max-nicotine-pouches/velo-max-spearmint-7",
+    "label": "VELO Max Spearmint 7mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-usa-spearmint-7-mg.webp"
+  },
+  {
+    "productId": "velo-usa-cinnamon-4-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/v/e/velo_cinnamon_4mg.png",
+    "pageUrl": "https://prilla.com/us/velo-nicotine-pouches/velo-cinnamon-4",
+    "label": "VELO USA Cinnamon 4mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-usa-cinnamon-4-mg.webp"
+  },
+  {
+    "productId": "velo-plus-smooth-tobacco-3-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/v/e/velo_plus_smooth_3mg_t_360.png",
+    "pageUrl": "https://prilla.com/us/velo-nicotine-pouches/velo-plus-smooth-3mg",
+    "label": "VELO Plus Smooth 3mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-plus-smooth-tobacco-3-mg.webp"
+  },
+  {
+    "productId": "velo-plus-smooth-tobacco-6-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/v/e/velo_plus_smooth_6mg_t_360.png",
+    "pageUrl": "https://prilla.com/us/velo-nicotine-pouches/velo-plus-smooth-6mg",
+    "label": "VELO Plus Smooth 6mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-plus-smooth-tobacco-6-mg.webp"
+  },
+  {
+    "productId": "velo-plus-smooth-tobacco-9-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/v/e/velo_plus_smooth_9mg_can_360_1_.png",
+    "pageUrl": "https://prilla.com/us/velo-nicotine-pouches/velo-plus-smooth-9mg",
+    "label": "VELO Plus Smooth 9mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-plus-smooth-tobacco-9-mg.webp"
+  },
+  {
+    "productId": "fre-mint-3-mg",
+    "imageUrl": "https://prilla.com/media/catalog/product/cache/32f046bcb99cb34f15ef146f1b06c202/f/r/fre_mint_3mg_t_360.png",
+    "pageUrl": "https://prilla.com/us/fre-nicotine-pouches/fre-mint-3mg",
+    "label": "FRE Mint 3mg - Prilla US",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/fre-mint-3-mg.webp"
+  },
+  {
+    "productId": "velo-bright-spearmint-4-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67b3054e1b6d957c9cf7a901/585/585/fill/c/plytix-67b3054e1b6d957c9cf7a901-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-bright-spearmint-mini-4mg",
+    "label": "VELO Bright Spearmint Mini 4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-bright-spearmint-4-mg.webp"
+  },
+  {
+    "productId": "velo-bright-spearmint-8-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6abf71418280cb1c8847b588/585/585/fill/c/plytix-6abf71418280cb1c8847b588-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-bright-spearmint-10mg",
+    "label": "VELO Bright Spearmint 8mg (3-dot Slim) - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-bright-spearmint-8-mg.webp"
+  },
+  {
+    "productId": "velo-strawberry-ice-6-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-662b9702575677c0b07ef156/585/585/fill/c/plytix-662b9702575677c0b07ef156-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-strawberry-ice-mini-6mg",
+    "label": "VELO Strawberry Ice Mini 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-strawberry-ice-6-mg.webp"
+  },
+  {
+    "productId": "velo-purple-grape-4-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6852b09aff26c0a41808bbea/585/585/fill/c/plytix-6852b09aff26c0a41808bbea-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-purple-grape-mini-4mg",
+    "label": "VELO Purple Grape Mini 4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-purple-grape-4-mg.webp"
+  },
+  {
+    "productId": "velo-purple-grape-8-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67c85be59bcec1e3dfe772d6/585/585/fill/c/plytix-67c85be59bcec1e3dfe772d6-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-purple-grape-10mg",
+    "label": "VELO Purple Grape 8mg (3-dot Slim) - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-purple-grape-8-mg.webp"
+  },
+  {
+    "productId": "velo-peach-ice-6-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-679895c834539ee3878d61a2/585/585/fill/c/plytix-679895c834539ee3878d61a2-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-peach-ice-mini-6mg",
+    "label": "VELO Peach Ice Mini 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-peach-ice-6-mg.webp"
+  },
+  {
+    "productId": "velo-tropical-ice-6-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67c85c4958b69f7a193d0c1f/585/585/fill/c/plytix-67c85c4958b69f7a193d0c1f-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-tropic-ice-mini-6mg",
+    "label": "VELO Tropical Ice Mini 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-tropical-ice-6-mg.webp"
+  },
+  {
+    "productId": "velo-ruby-berry-6-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67d3f850802c6ff94b32b748/585/585/fill/c/plytix-67d3f850802c6ff94b32b748-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-ruby-berry-slim-normal",
+    "label": "VELO Ruby Berry 6mg Slim - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-ruby-berry-6-mg.webp"
+  },
+  {
+    "productId": "velo-tangy-lime-4-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a0dbc25bd2474c49a57336b/585/585/fill/c/plytix-6a0dbc25bd2474c49a57336b-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-tangy-lime-mini-4mg",
+    "label": "VELO Tangy Lime Mini 4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-tangy-lime-4-mg.webp"
+  },
+  {
+    "productId": "velo-cherry-ice-6-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-662b95d547b10f11c7ca3aa4/585/585/fill/c/plytix-662b95d547b10f11c7ca3aa4-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-cherry-ice-mini-6mg",
+    "label": "VELO Cherry Ice Mini 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-cherry-ice-6-mg.webp"
+  },
+  {
+    "productId": "velo-minty-lemon-10-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67b3093d2b0f3314083a5142/585/585/fill/c/plytix-67b3093d2b0f3314083a5142-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/velo/velo-minty-lemon-10mg",
+    "label": "VELO Minty Lemon 10mg Slim - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-minty-lemon-10-mg.webp"
+  },
+  {
+    "productId": "velo-polar-mint-10-mg",
+    "imageUrl": "https://pk.velo.com/cdn/shop/files/Polar-mint_6b68a98e-0135-4dae-9679-e6a2eda31c3a.jpg?v=1788253993",
+    "pageUrl": "https://pk.velo.com/products/polar-mint-original-music-edition",
+    "label": "VELO Polar Mint 10mg - VELO Pakistan",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-polar-mint-10-mg.webp"
+  },
+  {
+    "productId": "velo-polar-mint-14-mg",
+    "imageUrl": "https://pk.velo.com/cdn/shop/files/PM_14MG.png?v=1775464539",
+    "pageUrl": "https://pk.velo.com/products/polar-mint-max",
+    "label": "VELO Polar Mint Intense 14mg - VELO Pakistan",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-polar-mint-14-mg.webp"
+  },
+  {
+    "productId": "velo-polar-mint-17-mg",
+    "imageUrl": "https://pk.velo.com/cdn/shop/files/PM17MG.png?v=1761629820",
+    "pageUrl": "https://pk.velo.com/products/polar-mint-17mg",
+    "label": "VELO Polar Mint 17mg (6 Dots) - VELO Pakistan",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-polar-mint-17-mg.webp"
+  },
+  {
+    "productId": "velo-purple-grape-10-mg",
+    "imageUrl": "https://pk.velo.com/cdn/shop/files/Purple-Grape.jpg?v=1788254869",
+    "pageUrl": "https://pk.velo.com/products/purple-grape-original-music-edition",
+    "label": "VELO Purple Grape 10mg - VELO Pakistan",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-purple-grape-10-mg.webp"
+  },
+  {
+    "productId": "velo-freezing-peppermint-10-mg",
+    "imageUrl": "https://pk.velo.com/cdn/shop/files/FP-ecom-product.png?v=1773743336",
+    "pageUrl": "https://pk.velo.com/products/freezing-peppermint-original",
+    "label": "VELO Freezing Peppermint 10mg - VELO Pakistan",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/velo-freezing-peppermint-10-mg.webp"
+  },
+  {
+    "productId": "alp-tropical-fruit-12-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2823d84466342107a50986/585/585/fill/c/plytix-6a2823d84466342107a50986-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/alp/alp-tropical-fruit-12mg",
+    "label": "ALP Tropical Fruit 12mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/alp-tropical-fruit-12-mg.webp"
+  },
+  {
+    "productId": "alp-spearmint-12-mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2822e2505c0cbf5feffd75/585/585/fill/c/plytix-6a2822e2505c0cbf5feffd75-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/alp/alp-spearmint-12mg",
+    "label": "ALP Spearmint 12mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/alp-spearmint-12-mg.webp"
+  },
+  {
+    "productId": "alp-sweet-nectar-12-mg",
+    "imageUrl": "https://alppouch.com/cdn/shop/files/Angled-AllMGs-SweetNectar.webp?v=1774326387&width=900",
+    "pageUrl": "https://alppouch.com/products/sweet-nectar-nicotine-pouches?variant=45978684424388",
+    "label": "ALP Sweet Nectar range tins (3/6/9/12 mg) - Official ALP",
+    "match": "pack-reference",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/alp-sweet-nectar-12-mg.webp"
+  },
+  {
+    "productId": "alp-classic-12-mg",
+    "imageUrl": "https://alppouch.com/cdn/shop/files/Angled-AllMGs-Classic.webp?v=1774326171&width=900",
+    "pageUrl": "https://alppouch.com/products/classic-nicotine-pouches",
+    "label": "ALP Classic range tins (3/6/9/12 mg) - Official ALP",
+    "match": "pack-reference",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/alp-classic-12-mg.webp"
+  },
+  {
+    "productId": "nicorette-cools-lozenge-2-mg-80-lozenges",
+    "imageUrl": "https://images.ctfassets.net/gx4uyacaj0xz/3BPcWm3gN8s2H9u2J1CaAx/4d7286fdab1e368e8669c26fbef04054/NIC_EU_UK_3574661775357_90719400_494902_CO_LOZENGE_MINT_2MG_80ct_000_TIF.WEBP?q=80&w=594",
+    "pageUrl": "https://www.nicorette.co.uk/products/nicorette-lozenge-icy-white-2mg-80",
+    "label": "Nicorette Cools Icy Mint Lozenge 2mg 80ct - Nicorette UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nicorette-cools-lozenge-2-mg-80-lozenges.webp"
+  },
+  {
+    "productId": "nicorette-cools-lozenge-2-mg-160-lozenges",
+    "imageUrl": "https://images.ctfassets.net/gx4uyacaj0xz/69lAfph2vkM4kfrr6eobK6/1eb81a4fb5492142688f7bff56ca2ab9/NIC_EU_UK_3574661775357_90719400_494902_CO_LOZENGE_MINT_2MG_80ct_000_TIF.jpg?q=80&w=594",
+    "pageUrl": "https://www.nicorette.co.uk/products/nicorette-lozenge-icy-white-2mg-160",
+    "label": "Nicorette Cools 2mg 80ct carton served on 160ct PDP - Nicorette UK",
+    "match": "pack-reference",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nicorette-cools-lozenge-2-mg-160-lozenges.webp"
+  },
+  {
+    "productId": "nicorette-fruit-lozenge-2-mg-160-lozenges",
+    "imageUrl": "https://images.ctfassets.net/gx4uyacaj0xz/3HhZYO49ewiVb1atx0KZmz/7bdaf5574db11abd505dc79ce7c5cfd3/NIC_EU_UK_3574661775548_90719600_495607_LOZENGE_FRUIT_2MG_160ct_000_TIF.WEBP?q=80&w=594",
+    "pageUrl": "https://www.nicorette.co.uk/products/nicorette-lozenge-fruit-2mg-160",
+    "label": "Nicorette Fruit Lozenge 2mg 160ct - Nicorette UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nicorette-fruit-lozenge-2-mg-160-lozenges.webp"
+  },
+  {
+    "productId": "nicorette-fruitfusion-gum-2-mg-210-pieces",
+    "imageUrl": "https://images.ctfassets.net/gx4uyacaj0xz/2nR9hnHJj7jiNtXyhemwQf/23bb8dec7a0e8a5cf3443b13b53d6889/NIC_EMEA_UK_3574661571669_906848_GUM_FRTFUSION_2MG_210CT_000_TIF.WEBP?q=80&w=594",
+    "pageUrl": "https://www.nicorette.co.uk/products/nicorette-gum-fruit-2mg-210",
+    "label": "Nicorette Fruitfusion Gum 2mg 210 pieces - Nicorette UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nicorette-fruitfusion-gum-2-mg-210-pieces.webp"
+  },
+  {
+    "productId": "loop-licorice-raspberry-strong",
+    "imageUrl": "https://s.snusdirect.eu/media/catalog/product/cache/7/image/200x200/040ec09b1e35df139433887a97daa66f/l/r/lr_s3_front_4000x4000_360x360.png",
+    "pageUrl": "https://www.snusdirect.eu/loop-nicotine-pouches/loop-salty-ludicris-strong-slim-nicotine-pouches",
+    "label": "LOOP Licorice Raspberry Strong Slim - SnusDirect EU",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/loop-licorice-raspberry-strong.webp"
+  },
+  {
+    "productId": "klint-pomegranate",
+    "imageUrl": "https://s.snusdirect.eu/media/catalog/product/cache/7/image/200x200/040ec09b1e35df139433887a97daa66f/k/l/klint_pomegranate.png",
+    "pageUrl": "https://www.snusdirect.eu/klint-nicotine-pouches/klint-pomegranate",
+    "label": "KLINT Pomegranate Slim - SnusDirect EU",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/klint-pomegranate.webp"
+  },
+  {
+    "productId": "iceberg-arasaka-12mg",
+    "imageUrl": "https://s.snusdirect.eu/media/catalog/product/cache/7/image/200x200/040ec09b1e35df139433887a97daa66f/m/e/medium_arasaka_360x360.png",
+    "pageUrl": "https://www.snusdirect.eu/iceberg-nicotine-pouches/iceberg-arasaka-medium",
+    "label": "ICEBERG Arasaka Medium 12mg - SnusDirect EU",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/iceberg-arasaka-12mg.webp"
+  },
+  {
+    "productId": "iceberg-black-12mg",
+    "imageUrl": "https://s.snusdirect.eu/media/catalog/product/cache/7/image/200x200/040ec09b1e35df139433887a97daa66f/i/c/iceberg_black_medium_t_360_2.png",
+    "pageUrl": "https://www.snusdirect.eu/iceberg-nicotine-pouches/iceberg-black-medium",
+    "label": "ICEBERG Black Medium 12mg - SnusDirect EU",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/iceberg-black-12mg.webp"
+  },
+  {
+    "productId": "iceberg-cherry-12mg",
+    "imageUrl": "https://s.snusdirect.eu/media/catalog/product/cache/7/image/200x200/040ec09b1e35df139433887a97daa66f/m/e/medium_cherry_360x360.png",
+    "pageUrl": "https://www.snusdirect.eu/iceberg-nicotine-pouches/iceberg-cherry-medium",
+    "label": "ICEBERG Cherry Medium 12mg - SnusDirect EU",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/iceberg-cherry-12mg.webp"
+  },
+  {
+    "productId": "perlz-berry-moderate-dispenser",
+    "imageUrl": "https://perlz.co.uk/cdn/shop/files/perlz-1-mg-berry-dispenser-bubble.jpg?v=1758552746&width=600",
+    "pageUrl": "https://perlz.co.uk/products/perlz-berry-oral-nicotine-moderate-dispenser",
+    "label": "Perlz Berry Moderate 30 Dispenser - Official Perlz",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/perlz-berry-moderate-dispenser.webp"
+  },
+  {
+    "productId": "perlz-berry-strong-dispenser",
+    "imageUrl": "https://perlz.co.uk/cdn/shop/files/perlz-2-mg-berry-dispenser-bubble_72933204-ded3-400a-bbb8-b3e8dda2670d.jpg?v=1758552444&width=600",
+    "pageUrl": "https://perlz.co.uk/products/perlz-berry-oral-nicotine-strong-dispenser",
+    "label": "Perlz Berry Strong 30 Dispenser - Official Perlz",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/perlz-berry-strong-dispenser.webp"
+  },
+  {
+    "productId": "perlz-berry-strong-sachet",
+    "imageUrl": "https://perlz.co.uk/cdn/shop/files/perlz-2-mg-berry-sachet-bubble.jpg?v=1758549765&width=600",
+    "pageUrl": "https://perlz.co.uk/products/perlz-berry-oral-nicotine-strong",
+    "label": "Perlz Berry Strong 10 Sachet - Official Perlz",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/perlz-berry-strong-sachet.webp"
+  },
+  {
+    "productId": "perlz-mint-moderate-dispenser",
+    "imageUrl": "https://perlz.co.uk/cdn/shop/files/perlz-1-mg-mint-dispenser-bubble.jpg?v=1758553020&width=600",
+    "pageUrl": "https://perlz.co.uk/products/perlz-mint-oral-nicotine-moderate-dispenser",
+    "label": "Perlz Mint Moderate 30 Dispenser - Official Perlz",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/perlz-mint-moderate-dispenser.webp"
+  },
+  {
+    "productId": "perlz-mint-strong-dispenser",
+    "imageUrl": "https://perlz.co.uk/cdn/shop/files/perlz-strong-mint-dispenser-bubble.jpg?v=1767619409&width=600",
+    "pageUrl": "https://perlz.co.uk/products/mint-strong-dispenser-30-perlz",
+    "label": "Perlz Mint Strong 30 Dispenser - Official Perlz",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/perlz-mint-strong-dispenser.webp"
+  },
+  {
+    "productId": "perlz-mint-moderate-sachet",
+    "imageUrl": "https://perlz.co.uk/cdn/shop/files/perlz-1-mg-mint-sachet-bubble.jpg?v=1758549957&width=600",
+    "pageUrl": "https://perlz.co.uk/products/perlz-mint-oral-nicotine-moderate",
+    "label": "Perlz Mint Moderate 10 Sachet - Official Perlz",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/perlz-mint-moderate-sachet.webp"
+  },
+  {
+    "productId": "perlz-mint-strong-sachet",
+    "imageUrl": "https://perlz.co.uk/cdn/shop/files/perlz-2-mg-mint-sachet-bubble.jpg?v=1758549763&width=600",
+    "pageUrl": "https://perlz.co.uk/products/perlz-mint-oral-nicotine-strong",
+    "label": "Perlz Mint Strong 10 Sachet - Official Perlz",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/perlz-mint-strong-sachet.webp"
+  },
+  {
+    "productId": "nic-nac-peppermint-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/peppermint_3mg_nic_nac_front_lay.png?v=1771276111&width=500",
+    "pageUrl": "https://www.nicnac.com/products/peppermint?strength=3mg",
+    "label": "Nic Nac Naturals Peppermint 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-peppermint-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-peppermint-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/peppermint_6mg_nic_nac_front_lay.png?v=1772731171&width=500",
+    "pageUrl": "https://www.nicnac.com/products/peppermint?strength=6mg",
+    "label": "Nic Nac Naturals Peppermint 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-peppermint-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-spearmint-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/spearmint_3mg_nic_nac_front_lay_42360f1a-a940-4c1a-be58-b9a8ae05190f.png?v=1772252144&width=500",
+    "pageUrl": "https://www.nicnac.com/products/spearmint?strength=3mg",
+    "label": "Nic Nac Naturals Spearmint 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-spearmint-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-spearmint-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/spearmint_6mg_nic_nac_front_lay_95d89189-be3a-4c88-87cb-d37c49b10826.png?v=1772731114&width=500",
+    "pageUrl": "https://www.nicnac.com/products/spearmint?strength=6mg",
+    "label": "Nic Nac Naturals Spearmint 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-spearmint-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-classic-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/classic_3mg_nic_nac_front_lay.png?v=1771278221&width=500",
+    "pageUrl": "https://www.nicnac.com/products/classic?strength=3mg",
+    "label": "Nic Nac Naturals Classic 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-classic-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-classic-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/classic_6mg_nic_nac_front_lay.png?v=1772730950&width=500",
+    "pageUrl": "https://www.nicnac.com/products/classic?strength=6mg",
+    "label": "Nic Nac Naturals Classic 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-classic-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-blood-orange-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/blood_orange_3mg_nic_nac_front_lay.png?v=1772252213&width=500",
+    "pageUrl": "https://www.nicnac.com/products/blood-orange?strength=3mg",
+    "label": "Nic Nac Naturals Blood Orange 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-blood-orange-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-blood-orange-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/blood_orange_6mg_nic_nac_front_lay.png?v=1772731132&width=500",
+    "pageUrl": "https://www.nicnac.com/products/blood-orange?strength=6mg",
+    "label": "Nic Nac Naturals Blood Orange 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-blood-orange-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-wintergreen-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/wintergreen_3mg_nic_nac_front_lay.png?v=1772252099&width=500",
+    "pageUrl": "https://www.nicnac.com/products/wintergreen?strength=3mg",
+    "label": "Nic Nac Naturals Wintergreen 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-wintergreen-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-wintergreen-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/wintergreen_6mg_nic_nac_front_lay.png?v=1772731057&width=500",
+    "pageUrl": "https://www.nicnac.com/products/wintergreen?strength=6mg",
+    "label": "Nic Nac Naturals Wintergreen 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-wintergreen-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-cool-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/cool_3mg_nic_nac_front_lay_ad1d8a87-9221-442f-bbc4-a70c1224d742.png?v=1772252056&width=500",
+    "pageUrl": "https://www.nicnac.com/products/cool?strength=3mg",
+    "label": "Nic Nac Naturals Cool 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-cool-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-cool-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/cool_6mg_nic_nac_front_lay_d08a8592-ebea-44df-bc6c-7c0cb011103b.png?v=1772730932&width=500",
+    "pageUrl": "https://www.nicnac.com/products/cool?strength=6mg",
+    "label": "Nic Nac Naturals Cool 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-cool-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-lemon-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/lemon_3mg_nic_nac_front_lay.png?v=1772252010&width=500",
+    "pageUrl": "https://www.nicnac.com/products/lemon?strength=3mg",
+    "label": "Nic Nac Naturals Lemon 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-lemon-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-lemon-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/lemon_6mg_nic_nac_front_lay.png?v=1772730889&width=500",
+    "pageUrl": "https://www.nicnac.com/products/lemon?strength=6mg",
+    "label": "Nic Nac Naturals Lemon 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-lemon-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-tangerine-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/tangerine_3mg_nic_nac_front_lay.png?v=1772251952&width=500",
+    "pageUrl": "https://www.nicnac.com/products/tangerine?strength=3mg",
+    "label": "Nic Nac Naturals Tangerine 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-tangerine-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-tangerine-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/tangerine_6mg_nic_nac_front_lay.png?v=1772730873&width=500",
+    "pageUrl": "https://www.nicnac.com/products/tangerine?strength=6mg",
+    "label": "Nic Nac Naturals Tangerine 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-tangerine-6mg.webp"
+  },
+  {
+    "productId": "nic-nac-grapefruit-3mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/grapefruit_3mg_nic_nac_front_lay.png?v=1772252244&width=500",
+    "pageUrl": "https://www.nicnac.com/products/grapefruit?strength=3mg",
+    "label": "Nic Nac Naturals Grapefruit 3mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-grapefruit-3mg.webp"
+  },
+  {
+    "productId": "nic-nac-grapefruit-6mg",
+    "imageUrl": "https://www.nicnac.com/cdn/shop/files/grapefruit_6mg_nic_nac_front_lay.png?v=1772731189&width=500",
+    "pageUrl": "https://www.nicnac.com/products/grapefruit?strength=6mg",
+    "label": "Nic Nac Naturals Grapefruit 6mg - Official",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/nic-nac-grapefruit-6mg.webp"
+  },
+  {
+    "productId": "zyn-melts-cool-mint-1mg",
+    "imageUrl": "https://media.iqos.com/is/image/DCXWAM/MELTS-UK_ZYN-COOL-MINT-1MG_300x300?qlt=85&ts=1788948210033&dpr=off",
+    "pageUrl": "https://www.zyn.com/gb/en/shop/zyn-melts-cool-mint-1mg-can.html",
+    "label": "ZYN Melts Cool Mint 1mg - Official ZYN UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/zyn-melts-cool-mint-1mg.webp"
+  },
+  {
+    "productId": "zyn-melts-peppermint-1mg",
+    "imageUrl": "https://media.iqos.com/is/image/DCXWAM/MELTS-UK_ZYN-PEPPERMINT-1MG_300x300?qlt=85&ts=1788948209925&dpr=off",
+    "pageUrl": "https://www.zyn.com/gb/en/shop/zyn-melts-peppermint-1mg-can.html",
+    "label": "ZYN Melts Peppermint 1mg - Official ZYN UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/zyn-melts-peppermint-1mg.webp"
+  },
+  {
+    "productId": "zyn-melts-peppermint-2mg",
+    "imageUrl": "https://media.iqos.com/is/image/DCXWAM/MELTS-UK_ZYN-PEPPERMINT-2MG_600x600?qlt=85&ts=1788948210197&dpr=off",
+    "pageUrl": "https://www.zyn.com/gb/en/shop/zyn-melts-peppermint-2mg-can.html",
+    "label": "ZYN Melts Peppermint 2mg - Official ZYN UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/zyn-melts-peppermint-2mg.webp"
+  },
+  {
+    "productId": "rogue-gum-wintergreen-4mg",
+    "imageUrl": "https://swisher.bynder.com/transform/09e584b2-8bf7-46c2-b82f-37e25b252e95/Rogue_Nicotine_Gum_Wintergreen_4mg_Desktop?w=1200&q=90&f=webp",
+    "pageUrl": "https://www.roguenicotine.com/products/gum/nicotine-gum-5-pack-wintergreen",
+    "label": "Rogue Nicotine Gum Wintergreen 4mg - Official Rogue",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/rogue-gum-wintergreen-4mg.webp"
+  },
+  {
+    "productId": "rogue-gum-peppermint-4mg",
+    "imageUrl": "https://swisher.bynder.com/transform/59094bf8-16d8-4f0f-8335-c28e289a8f6c/Rogue_Nicotine_Gum_Peppermint_4mg_Desktop?w=1200&q=90&f=webp",
+    "pageUrl": "https://www.roguenicotine.com/products/gum/nicotine-gum-5-pack-peppermint",
+    "label": "Rogue Nicotine Gum Peppermint 4mg - Official Rogue",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/rogue-gum-peppermint-4mg.webp"
+  },
+  {
+    "productId": "dzrt-mint-fusion-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6afac445478fe2c5c3bde952/585/585/fill/c/plytix-6afac445478fe2c5c3bde952-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/dzrt/dzrt-mint-fusion-6mg",
+    "label": "DZRT Mint Fusion 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/dzrt-mint-fusion-6mg.webp"
+  },
+  {
+    "productId": "dzrt-twilight-burst-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6afac41c0a055640d3a5f138/585/585/fill/c/plytix-6afac41c0a055640d3a5f138-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/dzrt/dzrt-twilight-burst-6mg",
+    "label": "DZRT Twilight Burst 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/dzrt-twilight-burst-6mg.webp"
+  },
+  {
+    "productId": "dzrt-icy-rush-7mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6afac402d1d3022587859736/585/585/fill/c/plytix-6afac402d1d3022587859736-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/dzrt/dzrt-icy-rush-7mg",
+    "label": "DZRT Icy Rush 7mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/dzrt-icy-rush-7mg.webp"
+  },
+  {
+    "productId": "dzrt-garden-mint-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6afac48132754c7c6ac30906/585/585/fill/c/plytix-6afac48132754c7c6ac30906-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/dzrt/dzrt-garden-mint-6mg",
+    "label": "DZRT Garden Mint 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/dzrt-garden-mint-6mg.webp"
+  },
+  {
+    "productId": "dzrt-highland-berries-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6afac4656c1e1b9eb9424bc7/585/585/fill/c/plytix-6afac4656c1e1b9eb9424bc7-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/dzrt/dzrt-highland-berries-6mg",
+    "label": "DZRT Highland Berries 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/dzrt-highland-berries-6mg.webp"
+  },
+  {
+    "productId": "klar-mint-mini-3mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-68c4102355ac4a69c874c927/585/585/fill/c/plytix-68c4102355ac4a69c874c927-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/klar/klar-mint-mini",
+    "label": "KLAR Mint Regular Mini 3.2mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/klar-mint-mini-3mg.webp"
+  },
+  {
+    "productId": "klar-mint-mini-strong-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-68c40ff455ac4a69c874c904/585/585/fill/c/plytix-68c40ff455ac4a69c874c904-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/klar/klar-mint-mini-strong",
+    "label": "KLAR Mint Strong Mini 6.4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/klar-mint-mini-strong-6mg.webp"
+  },
+  {
+    "productId": "klar-blueberry-mint-mini-3mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-69d76d1936d40795e150ac72/585/585/fill/c/plytix-69d76d1936d40795e150ac72-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/klar/klar-blueberry-mint-mini-regular",
+    "label": "KLAR Blueberry & Mint Mini 3.2mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/klar-blueberry-mint-mini-3mg.webp"
+  },
+  {
+    "productId": "klar-strawberry-basil-mini-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-69d76d5fe997ef3956d482b1/585/585/fill/c/plytix-69d76d5fe997ef3956d482b1-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/klar/klar-strawberry-basil-mini-strong",
+    "label": "KLAR Strawberry & Basil Mini 6.4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/klar-strawberry-basil-mini-6mg.webp"
+  },
+  {
+    "productId": "klar-blank-mini-9mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-68e3c8ab112cc54e46511e27/585/585/fill/c/plytix-68e3c8ab112cc54e46511e27-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/klar/klar-blank-mini-extra-strong",
+    "label": "KLAR BLANK Extra Strong Mini 9.4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/klar-blank-mini-9mg.webp"
+  },
+  {
+    "productId": "noat-cold-mint-10mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2a580243af41761573e66c/585/585/fill/c/plytix-6a2a580243af41761573e66c-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/noat/noat-coldmint-10mg",
+    "label": "NOAT Cold Mint 10mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/noat-cold-mint-10mg.webp"
+  },
+  {
+    "productId": "noat-peppermint-7mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2a581c8465832b7e6f22f3/585/585/fill/c/plytix-6a2a581c8465832b7e6f22f3-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/noat/noat-peppermint-7mg",
+    "label": "NOAT Peppermint 7mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/noat-peppermint-7mg.webp"
+  },
+  {
+    "productId": "noat-spearmint-4mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2a57f615924026ea657dfc/585/585/fill/c/plytix-6a2a57f615924026ea657dfc-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/noat/noat-spearmint-4mg",
+    "label": "NOAT Spearmint 4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/noat-spearmint-4mg.webp"
+  },
+  {
+    "productId": "noat-ginger-peach-7mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2a58108465832b7e6f22f0/585/585/fill/c/plytix-6a2a58108465832b7e6f22f0-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/noat/noat-ginger-peach-7mg",
+    "label": "NOAT Ginger Peach 7mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/noat-ginger-peach-7mg.webp"
+  },
+  {
+    "productId": "noat-spicy-melon-7mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2a57ea5e87993209f039ec/585/585/fill/c/plytix-6a2a57ea5e87993209f039ec-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/noat/noat-spicy-melon-7mg",
+    "label": "NOAT Spicy Melon 7mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/noat-spicy-melon-7mg.webp"
+  },
+  {
+    "productId": "noat-matcha-7mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2a57da8465832b7e6f22e7/585/585/fill/c/plytix-6a2a57da8465832b7e6f22e7-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/noat/noat-matcha-7mg",
+    "label": "NOAT Matcha 7mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/noat-matcha-7mg.webp"
+  },
+  {
+    "productId": "noat-spicy-lime-7mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a2a5829b45eb8a9a2d41808/585/585/fill/c/plytix-6a2a5829b45eb8a9a2d41808-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/noat/noat-spicy-lime-7mg",
+    "label": "NOAT Spicy Lime 7mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/noat-spicy-lime-7mg.webp"
+  },
+  {
+    "productId": "fumi-freezy-mint-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a1fefd8322b6fc5bff68124/585/585/fill/c/plytix-6a1fefd8322b6fc5bff68124-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/fumi/fumi-freezy-mint-extra-strong",
+    "label": "FUMi Freezy Mint 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/fumi-freezy-mint-11mg.webp"
+  },
+  {
+    "productId": "fumi-strawberry-8mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a1fef657d8f7047c16022eb/585/585/fill/c/plytix-6a1fef657d8f7047c16022eb-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/fumi/fumi-tangy-strawberry-strong",
+    "label": "FUMi Strawberry 8mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/fumi-strawberry-8mg.webp"
+  },
+  {
+    "productId": "fumi-spearmint-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a1fedd7e7b0c8a277ddfc9e/585/585/fill/c/plytix-6a1fedd7e7b0c8a277ddfc9e-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/fumi/fumi-spearmint-extra-strong",
+    "label": "FUMi Spearmint 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/fumi-spearmint-11mg.webp"
+  },
+  {
+    "productId": "fumi-fiery-mango-8mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a1fef277d8f7047c16022e5/585/585/fill/c/plytix-6a1fef277d8f7047c16022e5-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/fumi/fumi-fiery-mango-strong",
+    "label": "FUMi Fiery Mango 8mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/fumi-fiery-mango-8mg.webp"
+  },
+  {
+    "productId": "fumi-salty-raspberry-8mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a1fee8943ae2d079311e411/585/585/fill/c/plytix-6a1fee8943ae2d079311e411-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/fumi/fumi-salty-raspberry-strong",
+    "label": "FUMi Salty Raspberry 8mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/fumi-salty-raspberry-8mg.webp"
+  },
+  {
+    "productId": "ubbs-ice-cold-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6ac61ee43b207233696136a8/585/585/fill/c/plytix-6ac61ee43b207233696136a8-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/ubbs-pouches/ubbs-ice-cold-11mg",
+    "label": "Übbs Ice Cold 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/ubbs-ice-cold-11mg.webp"
+  },
+  {
+    "productId": "ubbs-coffee-4mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6ac61078386307314ae4a8a6/585/585/fill/c/plytix-6ac61078386307314ae4a8a6-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/ubbs-pouches/ubbs-coffee-4mg",
+    "label": "Übbs Coffee 4mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/ubbs-coffee-4mg.webp"
+  },
+  {
+    "productId": "ubbs-berry-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6ac8ba9c1c7104703d00ca02/585/585/fill/c/plytix-6ac8ba9c1c7104703d00ca02-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/ubbs-pouches/ubbs-berry-strong",
+    "label": "Übbs Berry 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/ubbs-berry-11mg.webp"
+  },
+  {
+    "productId": "ubbs-salted-caramel-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6ac628061fae7e8fe3022772/585/585/fill/c/plytix-6ac628061fae7e8fe3022772-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/ubbs-pouches/ubbs-salted-caramel",
+    "label": "Übbs Salted Caramel 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/ubbs-salted-caramel-6mg.webp"
+  },
+  {
+    "productId": "ubbs-peppermint-20mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-69303ee0e5005b8059fa9da6/585/585/fill/c/plytix-69303ee0e5005b8059fa9da6-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/ubbs-pouches/ubbs-peppermint-intense-ultra-strong",
+    "label": "Übbs Peppermint 20mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/ubbs-peppermint-20mg.webp"
+  },
+  {
+    "productId": "rush-labs-spicy-pineapple-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6abba3711b00d0c8a8e9c1eb/585/585/fill/c/plytix-6abba3711b00d0c8a8e9c1eb-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/rush/rush-labs-spicy-pineapple-6mg",
+    "label": "RUSH LABS Spicy Pineapple 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/rush-labs-spicy-pineapple-6mg.webp"
+  },
+  {
+    "productId": "rush-green-apple-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a85482b6977bfc46fae0bee/585/585/fill/c/plytix-6a85482b6977bfc46fae0bee-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/rush/rush-green-apple-11-2mg",
+    "label": "RUSH Green Apple 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/rush-green-apple-11mg.webp"
+  },
+  {
+    "productId": "rush-classic-cola-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a85482a4b4ca6d489858b1a/585/585/fill/c/plytix-6a85482a4b4ca6d489858b1a-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/rush/rush-classic-cola-11-2mg",
+    "label": "RUSH Classic Cola 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/rush-classic-cola-11mg.webp"
+  },
+  {
+    "productId": "rush-espressino-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a85482b6977bfc46fae0bed/585/585/fill/c/plytix-6a85482b6977bfc46fae0bed-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/rush/rush-espressino-11-2mg",
+    "label": "RUSH Espressino 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/rush-espressino-11mg.webp"
+  },
+  {
+    "productId": "rush-nordic-peppermint-17mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a27be2e5e87993209ef630c/585/585/fill/c/plytix-6a27be2e5e87993209ef630c-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/rush/rush-nordic-peppermint-17mg",
+    "label": "RUSH Nordic Peppermint 17mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/rush-nordic-peppermint-17mg.webp"
+  },
+  {
+    "productId": "slay-raspberry-sky-1mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a44fa94cc2ddf170166c430/585/585/fill/c/plytix-6a44fa94cc2ddf170166c430-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/slay/slay-raspberry-sky-1mg",
+    "label": "SLAY. Raspberry Sky 1mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/slay-raspberry-sky-1mg.webp"
+  },
+  {
+    "productId": "slay-raspberry-sky-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-690b0e5f4fe516bf34411021/585/585/fill/c/plytix-690b0e5f4fe516bf34411021-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/slay/slay-raspberry-sky-6mg",
+    "label": "SLAY. Raspberry Sky 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/slay-raspberry-sky-6mg.webp"
+  },
+  {
+    "productId": "slay-matcha-mint-6mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-690b0e824fe516bf34411024/585/585/fill/c/plytix-690b0e824fe516bf34411024-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/slay/slay-matcha-mint-6mg",
+    "label": "SLAY. Matcha Mint 6mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/slay-matcha-mint-6mg.webp"
+  },
+  {
+    "productId": "slay-mad-menthol-9mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-690b1f774fe516bf344113db/585/585/fill/c/plytix-690b1f774fe516bf344113db-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/slay/slay-mad-menthol-9mg",
+    "label": "SLAY. Mad Menthol 9mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/slay-mad-menthol-9mg.webp"
+  },
+  {
+    "productId": "kuma-ice-cool-5-5mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a8c45951ea1464eaddf77ca/585/585/fill/c/plytix-6a8c45951ea1464eaddf77ca-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/kuma/kuma-ice-cool-5-5mg",
+    "label": "KUMA Ice Cool 5.5mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/kuma-ice-cool-5-5mg.webp"
+  },
+  {
+    "productId": "kuma-wintergreen-5-5mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-6a8c46627fb0cedb07976b5b/585/585/fill/c/plytix-6a8c46627fb0cedb07976b5b-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/kuma/kuma-wintergreen-5-5mg",
+    "label": "KUMA Wintergreen 5.5mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/kuma-wintergreen-5-5mg.webp"
+  },
+  {
+    "productId": "kuma-cherry-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-68de5f52f67f06eb4daef9e2/585/585/fill/c/plytix-68de5f52f67f06eb4daef9e2-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/kuma/kuma-cherry",
+    "label": "KUMA Cherry Ultra Strong 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/kuma-cherry-11mg.webp"
+  },
+  {
+    "productId": "kuma-banana-toffee-11mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-68de5f0ee2cd3e8139b6a0ac/585/585/fill/c/plytix-68de5f0ee2cd3e8139b6a0ac-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/kuma/kuma-banana-toffee",
+    "label": "KUMA Banana Toffee Ultra Strong 11mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/kuma-banana-toffee-11mg.webp"
+  },
+  {
+    "productId": "neafs-mint-fusion-12mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67890e4f7d62ad55995e69cc/585/585/fill/c/plytix-67890e4f7d62ad55995e69cc-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/neafs/neafs-mint-fusion-12mg",
+    "label": "NEAFS Mint Fusion 12mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/neafs-mint-fusion-12mg.webp"
+  },
+  {
+    "productId": "neafs-lush-ice-7-8mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-678910ccf8680d55236852df/585/585/fill/c/plytix-678910ccf8680d55236852df-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/neafs/neafs-lush-ice-8mg",
+    "label": "NEAFS Lush Ice 7.8mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/neafs-lush-ice-7-8mg.webp"
+  },
+  {
+    "productId": "neafs-blueberry-ice-12mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67890cf8f8680d552368525b/585/585/fill/c/plytix-67890cf8f8680d552368525b-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/neafs/neafs-blueberry-ice-12mg",
+    "label": "NEAFS Blueberry Ice 12mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/neafs-blueberry-ice-12mg.webp"
+  },
+  {
+    "productId": "neafs-ice-cool-16-2mg",
+    "imageUrl": "https://v3-media-we.haypp.com/ukhaypp/images/plytix-67890be6376de9165a974bcb/585/585/fill/c/plytix-67890be6376de9165a974bcb-png.png",
+    "pageUrl": "https://www.haypp.com/uk/nicotine-pouches/neafs/neafs-ice-cool-16mg",
+    "label": "NEAFS Ice Cool 16.2mg - Haypp UK",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/neafs-ice-cool-16-2mg.webp"
+  },
+  {
+    "productId": "zeus-arctic-freeze-4mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/681_ae39ca56e8-zeusarcticfreeze_light3-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/zeus-arctic-freeze-4mg",
+    "label": "ZEUS Arctic Freeze Light 4mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/zeus-arctic-freeze-4mg.webp"
+  },
+  {
+    "productId": "zeus-cherry-blossom-10mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/956_0d4a718ff2-zeuscherryblossom_strong-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/zeus-cherry-blossom-strong",
+    "label": "ZEUS Cherry Blossom Strong (10mg/pouch, 20mg/g) - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/zeus-cherry-blossom-10mg.webp"
+  },
+  {
+    "productId": "zeus-tropic-burst-10mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/796_7efd6ebbf0-zeustropicburst_strong2-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/zeus-tropic-burst-strong",
+    "label": "ZEUS Tropic Burst Strong (10mg/pouch, 20mg/g) - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/zeus-tropic-burst-10mg.webp"
+  },
+  {
+    "productId": "zeus-mint-rage-25mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/1431_ZEUS-MINTRAGE-XSTRONG4-1258f6e7-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/zeus-mint-rage-x-strong",
+    "label": "ZEUS Mint Rage X-Strong 25mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/zeus-mint-rage-25mg.webp"
+  },
+  {
+    "productId": "buff-1up-lava-4mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/532_3940bc6998-buff-new-lava-light3-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/buff-1up-lava-4mg-1_-can",
+    "label": "BUFF 1UP Lava Light 4mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/buff-1up-lava-4mg.webp"
+  },
+  {
+    "productId": "stockholm-white-wintergreen-4mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/210_9281b584a5-sthlmwhite-wintergreen-light3-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/stockholm-white-wintergreen-light",
+    "label": "Stockholm White Wintergreen Light 4mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/stockholm-white-wintergreen-4mg.webp"
+  },
+  {
+    "productId": "stockholm-white-matcha-strawberry-8mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/1766_184a4f452f-sw-ms-s_1-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/stockholm-white-matcha-strawberry-strong",
+    "label": "Stockholm White Matcha Strawberry 8mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/stockholm-white-matcha-strawberry-8mg.webp"
+  },
+  {
+    "productId": "stockholm-white-licorice-root-12mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/990_e28dd4dfa9-sthlm-white-liqo-x-strong-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/stockholm-white-licorice-root-x-strong",
+    "label": "Stockholm White Licorice Root 12mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/stockholm-white-licorice-root-12mg.webp"
+  },
+  {
+    "productId": "royal-white-arctic-freeze-8-3mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/1185_edd81776fe-royalwhite_acrcticfreeze_strong250521-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/royal-white-arctic-freeze-strong-1-can",
+    "label": "Royal White Arctic Freeze Strong 8.3mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/royal-white-arctic-freeze-8-3mg.webp"
+  },
+  {
+    "productId": "royal-white-black-currant-8-3mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/1187_50be658fe9-royalwhite_blackcurrant_strong250521-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/royal-white-black-currant-strong-1-can",
+    "label": "Royal White Black Currant Strong 8.3mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/royal-white-black-currant-8-3mg.webp"
+  },
+  {
+    "productId": "royal-white-cappuccino-8-3mg",
+    "imageUrl": "https://whitepouches.centracdn.net/client/dynamic/images/1191_0709d5d194-royalwhite_cappuscino_strong250521-full.jpg",
+    "pageUrl": "https://www.whitepouches.com/us/royal-white-cappuccino-strong-1-can",
+    "label": "Royal White Cappuccino Strong 8.3mg - WhitePouches",
+    "match": "exact-variant",
+    "accessedAt": "2026-12-22",
+    "localImage": "/products/ext/royal-white-cappuccino-8-3mg.webp"
   }
 ]

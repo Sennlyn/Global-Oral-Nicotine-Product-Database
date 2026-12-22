@@ -6,6 +6,7 @@ import { traditionalBrands, traditionalManufacturers, traditionalProducts } from
 import { expandedBrands, expandedProducts } from "./catalog-expansion";
 import { supplementalBrands, supplementalProducts } from "./catalog-supplement";
 import { storefrontBrands, storefrontManufacturers, storefrontProducts } from "./storefront-additions";
+import { ngpBrands, ngpManufacturers, ngpProducts } from "./ngp-expansion";
 import { attachProductImage } from "./product-images";
 
 const accessedAt = "2026-09-23";
@@ -602,7 +603,7 @@ const huabaoGroupSource: Source = {
   accessedAt: "2026-09-30", verifiedAt: "2026-09-30",
 };
 
-const productRecords: Product[] = [...zynProducts, ...zynUltraProducts, ...zynSwissProducts, ...nicoretteProducts, ...veloProducts, ...swedishSnusProducts, ...onPlusProducts, ...traditionalProducts, ...expandedProducts, ...supplementalProducts, ...asianProducts, ...storefrontProducts];
+const productRecords: Product[] = [...zynProducts, ...zynUltraProducts, ...zynSwissProducts, ...nicoretteProducts, ...veloProducts, ...swedishSnusProducts, ...onPlusProducts, ...traditionalProducts, ...expandedProducts, ...supplementalProducts, ...asianProducts, ...storefrontProducts, ...ngpProducts];
 
 const marketRegulatorySources: Record<string, Source> = {
   "united-states": currentRegulatorSource(
@@ -674,7 +675,7 @@ const productRecordsWithManufacturerData: Product[] = productRecords.map((produc
       sources: [...product.sources, officialSource("manufacturer-location", "ZYN Switzerland official FAQ", "https://www.zyn.com/ch/en/faq/nicotine-pouches-zyn", "The FAQ says ZYN is produced in Swedish Match factories in Scandinavia. / 官网 FAQ 说明 ZYN 在斯堪的纳维亚的 Swedish Match 工厂生产。")],
     };
   }
-  if (product.brandId === "zyn") {
+  if (product.brandId === "zyn" && product.series !== "Melts") {
     return {
       ...product,
       manufacturerId: "swedish-match-north-america",
@@ -883,7 +884,7 @@ const brandRecords: Brand[] = [
   },
 ];
 
-export const brands: Brand[] = [...brandRecords, ...traditionalBrands, ...expandedBrands, ...supplementalBrands, ...asianBrands, ...storefrontBrands].map(enrichBrand).map(applyResearchedAffiliation).map(brand => {
+export const brands: Brand[] = [...brandRecords, ...traditionalBrands, ...expandedBrands, ...supplementalBrands, ...asianBrands, ...storefrontBrands, ...ngpBrands].map(enrichBrand).map(applyResearchedAffiliation).map(brand => {
   const records = products.filter(product => product.brandId === brand.id);
   const knownSources = new Set(brand.sources.map(source => source.sourceUrl ?? source.id));
   const additionalSources: Source[] = [];
@@ -906,6 +907,7 @@ export const manufacturers: Manufacturer[] = [
   ...asianManufacturers,
   ...traditionalManufacturers,
   ...storefrontManufacturers,
+  ...ngpManufacturers,
   {
     id: "helix-innovations",
     slug: "helix-innovations",

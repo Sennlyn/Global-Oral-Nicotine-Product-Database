@@ -47,10 +47,12 @@ function InfoSection({
   title,
   rows,
   locale,
+  footnote,
 }: {
   title: string;
   rows: [string, Value][];
   locale: Locale;
+  footnote?: string;
 }) {
   const visible = presentRows(rows, locale);
   if (!visible.length) return null;
@@ -66,6 +68,7 @@ function InfoSection({
           </div>
         ))}
       </div>
+      {footnote && <p className="detail-note">{footnote}</p>}
     </section>
   );
 }
@@ -244,11 +247,20 @@ export function ProductDetail({ product }: { product: Product }) {
               nicotine?.totalNicotine === undefined ? undefined : `${nicotine.totalNicotine} mg`,
             ],
             ["Nicotine form", nicotine?.nicotineForm],
+            ["Brand strength scale", nicotine?.brandScale],
             [
               "Strength label",
               nicotine?.nicotineStrengthMg === undefined ? nicotine?.strengthLabel : undefined,
             ],
           ]}
+          footnote={
+            nicotine?.brandScale
+              ? tr(
+                  locale,
+                  "Visual scales (dots/stars/bars) reflect this brand's internal nomenclature only and are not comparable across brands.",
+                )
+              : undefined
+          }
         />
 
         <InfoSection

@@ -29,6 +29,35 @@ const routeOptions = [
   "other",
 ];
 
+const flavorCategoryOptions = [
+  { value: "mint", label: "Mint" },
+  { value: "fruit", label: "Fruit & Berry" },
+  { value: "citrus", label: "Citrus" },
+  { value: "coffee", label: "Coffee" },
+  { value: "tea", label: "Tea & Matcha" },
+  { value: "spice", label: "Spice & Licorice" },
+  { value: "specialty", label: "Beverage & Specialty" },
+  { value: "tobacco", label: "Tobacco & Original" },
+  { value: "unflavored", label: "Unflavored" },
+];
+const strengthTierOptions = [
+  { value: "light", label: "Light (≤4 mg)" },
+  { value: "normal", label: "Normal (4.1–8 mg)" },
+  { value: "strong", label: "Strong (8.1–15 mg)" },
+  { value: "extra", label: "Extra / Ultra (>15 mg)" },
+  { value: "unquantified", label: "Loose / mg/g / Pending" },
+];
+const pouchSizeOptions = [
+  { value: "mini", label: "Mini" },
+  { value: "slim", label: "Slim" },
+  { value: "super-slim", label: "Super Slim" },
+  { value: "regular", label: "Regular / Large" },
+];
+const moistureOptions = [
+  { value: "dry", label: "Dry" },
+  { value: "moist", label: "Moist" },
+];
+
 function FilterSelect({
   name,
   label,
@@ -94,6 +123,10 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
   const selectedCategory = initial.category ? resolveCategoryId(initial.category) : undefined;
   const selectedFormat = initial.format ? resolveFormatId(initial.format) : undefined;
   const hasMoreFilters = [
+    initial.flavor,
+    initial.strength,
+    initial.pouchSize,
+    initial.moisture,
     initial.manufacturer,
     initial.country,
     initial.marketStatus,
@@ -209,13 +242,19 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
                   label: item.name[locale],
                 }))}
               />
-              <FilterInput locale={locale} name="flavor" label="Flavor" value={initial.flavor} />
-              <FilterInput
+              <FilterSelect
                 locale={locale}
-                name="strength"
-                label="Nicotine strength"
-                value={initial.strength}
-                placeholder="e.g. 6 mg"
+                name="flavorCategory"
+                label="Flavor family"
+                value={initial.flavorCategory}
+                options={flavorCategoryOptions}
+              />
+              <FilterSelect
+                locale={locale}
+                name="strengthTier"
+                label="Strength tier"
+                value={initial.strengthTier}
+                options={strengthTierOptions}
               />
             </div>
 
@@ -225,6 +264,28 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
                 <ChevronDown size={15} aria-hidden="true" />
               </summary>
               <div className="filter-extra-grid">
+                <FilterSelect
+                  locale={locale}
+                  name="pouchSize"
+                  label="Pouch size"
+                  value={initial.pouchSize}
+                  options={pouchSizeOptions}
+                />
+                <FilterSelect
+                  locale={locale}
+                  name="moisture"
+                  label="Moisture"
+                  value={initial.moisture}
+                  options={moistureOptions}
+                />
+                <FilterInput locale={locale} name="flavor" label="Flavor" value={initial.flavor} />
+                <FilterInput
+                  locale={locale}
+                  name="strength"
+                  label="Nicotine strength"
+                  value={initial.strength}
+                  placeholder="e.g. 6 mg"
+                />
                 <FilterSelect
                   locale={locale}
                   name="imageStatus"
@@ -408,6 +469,8 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
                 }}
               >
                 <option value="featured">{tr(locale, "Recommended · Oral Nicotine First")}</option>
+                <option value="strength-asc">{tr(locale, "Strength: Low to High")}</option>
+                <option value="strength-desc">{tr(locale, "Strength: High to Low")}</option>
                 <option value="name-asc">{tr(locale, "Name A–Z")}</option>
                 <option value="name-desc">{tr(locale, "Name Z–A")}</option>
               </select>

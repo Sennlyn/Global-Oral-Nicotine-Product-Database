@@ -9,6 +9,7 @@ const { countryForBrand, brandCountries } = require("../src/data/countries.ts");
 const { searchProducts } = require("../src/lib/catalog.ts");
 const { asianProducts } = require("../src/data/asian-products.ts");
 const { storefrontProducts } = require("../src/data/storefront-additions.ts");
+const { ngpProducts } = require("../src/data/ngp-expansion.ts");
 const { hasVariantImage } = require("../src/lib/product-image-policy.ts");
 
 // A committed snapshot also works after this update is committed or shallow-cloned.
@@ -20,7 +21,7 @@ const retiredBaselineIds = new Set([
 ]);
 const currentIds = new Set(products.map(product => product.id));
 assert(baseline.productIds.every(id => retiredBaselineIds.has(id) || currentIds.has(id)), "A pre-existing product was removed");
-assert.equal(products.length, baseline.productIds.length - retiredBaselineIds.size + asianProducts.length + storefrontProducts.length);
+assert.equal(products.length, baseline.productIds.length - retiredBaselineIds.size + asianProducts.length + storefrontProducts.length + ngpProducts.length);
 
 assert.equal(new Set(countryProfiles.flatMap(country => country.brands.map(brand => brand.id))).size, brands.length);
 assert.equal(countryProfiles.reduce((sum, country) => sum + country.products.length, 0), products.length);
