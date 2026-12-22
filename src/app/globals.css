@@ -5127,6 +5127,645 @@ a.chip-link:hover {
   }
 }
 
+/* V3.7.0 Brand Explorer Sticky Sidebar & Product Engineering Visual Atlas */
+.brand-store-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-block-end: 1.5rem;
+  margin-block-end: 1.75rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.brand-store-title-block {
+  max-inline-size: 46ch;
+}
+
+.brand-store-title-block h1 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.brand-store-desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.brand-store-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.brand-store-stats > div:not(.brand-store-header-actions) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.brand-store-stats strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brand-store-stats span {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.brand-store-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-store-layout {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.brand-mobile-filter-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  justify-content: center;
+  padding: 0.625rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.brand-filter-dot {
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.brand-filter-sidebar {
+  position: sticky;
+  inset-block-start: 4.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+  max-block-size: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  padding-inline-end: 0.375rem;
+  scrollbar-width: thin;
+}
+
+.brand-sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8125rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid rgb(0 0 0 / 0.07);
+}
+
+.brand-sidebar-search:focus-within {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.brand-sidebar-search svg {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.brand-sidebar-search input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.84375rem;
+  color: var(--ink);
+}
+
+.brand-filter-group h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 0 0 0.5rem;
+  padding-inline: 0.625rem;
+}
+
+.brand-filter-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.brand-filter-group button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  inline-size: 100%;
+  padding: 0.4375rem 0.625rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.84375rem;
+  color: var(--ink-secondary);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.brand-filter-group button:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.brand-filter-group button.is-active {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.brand-filter-group button em {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.brand-filter-group button.is-active em {
+  color: var(--accent);
+}
+
+.brand-photo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.625rem;
+  font-size: 0.84375rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.brand-reset-btn {
+  margin-inline: 0.625rem;
+  padding: 0.4375rem 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.brand-reset-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.brand-results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-block-end: 1.25rem;
+}
+
+.brand-results-bar p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.brand-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.brand-store-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.brand-empty-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-store-footer-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-block-start: 3.5rem;
+  padding-block-start: 2.5rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.brand-meta-col h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.paper-two-col-table.is-single-col {
+  grid-template-columns: 1fr;
+}
+
+/* Engineering & Visual Atlas (/products/[slug]) */
+.atlas-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.atlas-stack-spacer {
+  margin-block-start: 1rem;
+}
+
+.atlas-card {
+  margin: 0;
+  padding: 1.25rem 1.375rem;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.atlas-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-end: 0.875rem;
+  font-size: 0.875rem;
+}
+
+.atlas-tag {
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink-secondary);
+}
+
+.atlas-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.eng-top-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #1d1d1f;
+}
+
+.eng-label {
+  font-size: 10px;
+  fill: #515154;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid rgb(0 0 0 / 0.055);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.atlas-muted {
+  color: var(--ink-muted);
+}
+
+.atlas-radar-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin-block: 0.5rem 0.75rem;
+  padding-block-start: 0.625rem;
+  border-block-start: 1px solid rgb(0 0 0 / 0.06);
+  font-size: 0.75rem;
+}
+
+.atlas-radar-readout span {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.atlas-radar-readout strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.atlas-radar-readout em {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 700;
+  margin-inline-start: 0.25rem;
+}
+
+.atlas-empty {
+  padding-block: 1rem;
+  font-size: 0.84375rem;
+  color: var(--ink-muted);
+}
+
+.atlas-fallback-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.atlas-fallback-bars li > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  margin-block-end: 0.25rem;
+  color: var(--ink);
+}
+
+/* Mass & Dose Accounting */
+.mass-flow-block {
+  margin-block-end: 1.125rem;
+}
+
+.mass-bar-track {
+  display: flex;
+  block-size: 0.75rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+  gap: 2px;
+}
+
+.mass-bar-nic {
+  background: #135d43;
+  block-size: 100%;
+  transition: inline-size 0.22s ease;
+}
+
+.mass-bar-carrier {
+  flex: 1;
+  background: #d4d4d8;
+  block-size: 100%;
+}
+
+.mass-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-block-start: 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.mass-bar-legend i {
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  margin-inline-end: 0.375rem;
+}
+
+.dot-nic {
+  background: #135d43;
+}
+
+.dot-carrier {
+  background: #d4d4d8;
+}
+
+.mass-eq-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  border: 1px solid rgb(0 0 0 / 0.05);
+}
+
+.mass-eq-row > div span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.mass-eq-row > div strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mass-eq-row > div.is-total strong {
+  color: var(--accent);
+}
+
+.mass-op {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* Strength Ladder & Brand Flavor Map */
+.ladder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.ladder-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.3125rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  transition: background-color 0.16s ease;
+}
+
+a.ladder-row:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.ladder-row.is-current {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ladder-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ladder-row em {
+  font-style: normal;
+  text-align: end;
+  font-size: 0.75rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Interactive pH Explorer */
+.ph-generic-note {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-block-start: 0.1875rem;
+}
+
+.ph-temp-toggle {
+  display: inline-flex;
+  padding: 0.1875rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid rgb(0 0 0 / 0.06);
+}
+
+.ph-temp-toggle button {
+  padding: 0.25rem 0.6875rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.ph-temp-toggle button.is-selected {
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.ph-explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.ph-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.ph-slider-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.84375rem;
+  color: var(--ink-secondary);
+}
+
+.ph-slider-label strong {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.ph-slider-label input[type="range"] {
+  inline-size: 100%;
+  accent-color: #135d43;
+}
+
+.ph-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ph-readouts span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.ph-readouts strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 1024px) {
+  .brand-store-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .brand-store-layout,
+  .brand-store-footer-meta,
+  .atlas-grid-2,
+  .ph-explorer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-mobile-filter-toggle {
+    display: inline-flex;
+  }
+
+  .brand-filter-sidebar {
+    position: static;
+    max-block-size: none;
+    display: none;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-elevated);
+    border: 1px solid var(--line);
+  }
+
+  .brand-filter-sidebar.is-open {
+    display: flex;
+  }
+}
+
 /* Brand Detail Metrics & Filters */
 .brand-detail-title-row {
   display: flex;

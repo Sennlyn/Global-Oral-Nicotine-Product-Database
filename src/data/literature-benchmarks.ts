@@ -291,7 +291,12 @@ export function matchDissolutionBenchmark(product: Product): DissolutionRecord |
   return DISSOLUTION_BENCHMARKS.find((item) => item.brandId === product.brandId);
 }
 
-/** Henderson–Hasselbalch theoretical unprotonated free-base fraction for nicotine (pKa ≈ 8.01 at 25°C). */
-export function nicotineFreeBasePct(ph: number, pKa = 8.01): number {
+/** ZYN-only sensory/WS-3 literature study guard — never render on non-ZYN brands. */
+export function hasSensoryStudyMatch(product: Product): boolean {
+  return product.brandId === "zyn";
+}
+
+/** Henderson–Hasselbalch theoretical unprotonated free-base fraction for nicotine (pKa 8.02 at 25°C, 7.81 at 37°C). */
+export function nicotineFreeBasePct(ph: number, pKa = 8.02): number {
   return 100 / (1 + Math.pow(10, pKa - ph));
 }

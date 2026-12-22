@@ -7,18 +7,25 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ProductMarketStatusDetails } from "@/components/products/market-status";
 import { ProductPicture } from "@/components/products/product-picture";
 import {
-  CatalogStrengthDistributionChart,
   DissolutionKineticsChart,
   PhFreeBaseCurveChart,
   PhysChemReferenceTable,
   SensoryEvaluationChart,
 } from "@/components/products/product-research-charts";
+import {
+  InteractivePhExplorer,
+  MassDoseAccountingBar,
+  PhysicalFormSchematic,
+  SeriesLadderAndFlavorMap,
+  SpecPercentileRadar,
+} from "@/components/products/product-engineering-visuals";
 import { categories, resolveCategoryId } from "@/data/categories";
 import { formats, resolveFormatId } from "@/data/formats";
 import { brands, manufacturers, products } from "@/data/products";
 import {
   COOLING_STUDY,
   DISSOLUTION_STUDY,
+  hasSensoryStudyMatch,
   MALLOCK_STUDY,
   matchDissolutionBenchmark,
   PERMEATION_STUDY,
@@ -82,8 +89,11 @@ export function ProductDetail({ product }: { product: Product }) {
       ? nicotine.nicotineSource.replaceAll("-", " ")
       : undefined;
 
-  const isPouchCategory = resolveCategoryId(product.categoryId) === "nicotine-pouches";
+  // Strict lab data isolation: ONLY surface experimental literature sections when THIS brand/SKU matches.
   const matchedBenchmark = matchDissolutionBenchmark(product);
+  const hasSensoryMatch = hasSensoryStudyMatch(product);
+  const hasLabData = Boolean(product.historicalMeasurements || matchedBenchmark || hasSensoryMatch);
+
   const unitMg = unitNicotineMg(product);
   const spec = product.specifications;
   const unitWeightMg = "unitWeightMg" in spec ? spec.unitWeightMg : undefined;
@@ -121,7 +131,13 @@ export function ProductDetail({ product }: { product: Product }) {
       value: nicotine?.totalNicotine !== undefined ? `${nicotine.totalNicotine} mg` : "—",
     },
     {
-      label: moistureVal ? (locale === "zh" ? "湿度类型" : "Moisture") : locale === "zh" ? "物理形态" : "Format",
+      label: moistureVal
+        ? locale === "zh"
+          ? "湿度类型"
+          : "Moisture"
+        : locale === "zh"
+          ? "物理形态"
+          : "Format",
       value: moistureVal ? tr(locale, moistureVal) : (format?.name[locale] ?? "—"),
     },
   ];
@@ -174,6 +190,17 @@ export function ProductDetail({ product }: { product: Product }) {
     ).values(),
   ];
 
+  const paperRefs: { label: string; url: string }[] = [];
+  if (matchedBenchmark) {
+    paperRefs.push({ label: DISSOLUTION_STUDY.citation, url: DISSOLUTION_STUDY.url });
+    paperRefs.push({ label: PERMEATION_STUDY.citation, url: PERMEATION_STUDY.url });
+    paperRefs.push({ label: MALLOCK_STUDY.citation, url: MALLOCK_STUDY.url });
+  }
+  if (hasSensoryMatch) {
+    paperRefs.push({ label: SENSORY_STUDY.citation, url: SENSORY_STUDY.url });
+    paperRefs.push({ label: COOLING_STUDY.citation, url: COOLING_STUDY.url });
+  }
+
   return (
     <div className="container page-shell paper-monograph">
       <Breadcrumb
@@ -184,7 +211,6 @@ export function ProductDetail({ product }: { product: Product }) {
         ]}
       />
 
-      {/* Monograph Header + Quantitative Strip */}
       <header className="paper-header">
         <div className="paper-header-media">
           <ProductPicture key={product.id} product={product} />
@@ -244,16 +270,96 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
       </header>
 
-      {/* Section 1: Compact Specification Matrix (Table 1) */}
+      {/* FIRST PRIORITY: Only render experimental literature section when THIS product/brand has published measurements */}
+      {hasLabData && (
+        <section className="paper-section">
+          <div className="paper-section-head">
+            <h2>{locale === "zh" ? "实测与同品牌文献数据" : "Measured & brand-level study data"}</h2>
+            {matchedBenchmark && (
+              <span className="paper-evidence-tag is-brand-match">
+                {locale === "zh"
+                  ? `受测样本：${matchedBenchmark.testedProduct}（需区分批次）`
+                  : `Tested sample: ${matchedBenchmark.testedProduct}`}
+              </span>
+            )}
+          </div>
+
+          {product.historicalMeasurements && (
+            <div className="paper-sku-lab-box">
+              <strong>{tr(locale, "Historical laboratory measurements")}</strong>
+              <dl className="paper-kpi-grid is-compact">
+                <div>
+                  <dt>{tr(locale, "Sample period")}</dt>
+                  <dd>{product.historicalMeasurements.samplePeriod[locale]}</dd>
+                </div>
+                <div>
+                  <dt>{locale === "zh" ? "湿重尼古丁" : "Nicotine (wet)"}</dt>
+                  <dd className="tabular">{product.historicalMeasurements.nicotineMgPerGWet} mg/g</dd>
+                </div>
+                <div>
+                  <dt>{tr(locale, "Measured pH")}</dt>
+                  <dd className="tabular">{product.historicalMeasurements.ph}</dd>
+                </div>
+                <div>
+                  <dt>{tr(locale, "Measured moisture")}</dt>
+                  <dd className="tabular">{product.historicalMeasurements.moisturePercent}%</dd>
+                </div>
+              </dl>
+              <p className="paper-caption-muted">{product.historicalMeasurements.notes[locale]}</p>
+            </div>
+          )}
+
+          {matchedBenchmark && (
+            <>
+              <div className="paper-charts-grid">
+                <DissolutionKineticsChart matched={matchedBenchmark} locale={locale} />
+                <PhFreeBaseCurveChart matched={matchedBenchmark} locale={locale} />
+              </div>
+              <PhysChemReferenceTable matched={matchedBenchmark} locale={locale} />
+            </>
+          )}
+
+          {hasSensoryMatch && (
+            <div className="paper-sensory-spacer">
+              <SensoryEvaluationChart locale={locale} />
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Bespoke Spec-Derived Engineering & Product Visual Atlas (ALL products, zero borrowed brand lab data) */}
       <section className="paper-section">
         <div className="paper-section-head">
-          <h2>
-            <span className="paper-sec-num tabular">1</span>
-            {locale === "zh" ? "产品标称参数" : "Nominal specifications"}
-          </h2>
-          <span className="paper-sec-meta">
-            {locale === "zh" ? "表 1 · 规格与归属" : "Table 1 · Identity & specs"}
-          </span>
+          <h2>{locale === "zh" ? "规格图谱与结构示意" : "Engineering & spec atlas"}</h2>
+        </div>
+
+        <div className="atlas-grid-2">
+          <PhysicalFormSchematic product={product} locale={locale} />
+          <SpecPercentileRadar product={product} locale={locale} />
+        </div>
+
+        <div className="atlas-stack-spacer">
+          <MassDoseAccountingBar product={product} locale={locale} />
+        </div>
+
+        <div className="atlas-stack-spacer">
+          <SeriesLadderAndFlavorMap
+            product={product}
+            brandSlug={brand?.slug}
+            brandName={brand?.name}
+            locale={locale}
+          />
+        </div>
+
+        <div className="atlas-stack-spacer">
+          <InteractivePhExplorer locale={locale} />
+        </div>
+      </section>
+
+      {/* Compact Two-Column Nominal Specification Matrix */}
+      <section className="paper-section">
+        <div className="paper-section-head">
+          <h2>{locale === "zh" ? "标称参数明细" : "Specification matrix"}</h2>
         </div>
 
         <div className="paper-two-col-table">
@@ -286,111 +392,10 @@ export function ProductDetail({ product }: { product: Product }) {
         )}
       </section>
 
-      {/* Section 2: Catalog Distribution (Fig. 1) */}
+      {/* Market Status & Numbered References */}
       <section className="paper-section">
         <div className="paper-section-head">
-          <h2>
-            <span className="paper-sec-num tabular">2</span>
-            {locale === "zh" ? "库内同类定量分布" : "Catalog dose distribution"}
-          </h2>
-        </div>
-        <CatalogStrengthDistributionChart product={product} locale={locale} />
-      </section>
-
-      {/* Section 3: Historical Lab Data (if SKU-specific) + Peer-Reviewed Literature Evidence */}
-      <section className="paper-section">
-        <div className="paper-section-head">
-          <h2>
-            <span className="paper-sec-num tabular">3</span>
-            {locale === "zh" ? "实验测试与文献基准" : "Experimental & literature data"}
-          </h2>
-          <span className={`paper-evidence-tag${matchedBenchmark ? " is-brand-match" : ""}`}>
-            {matchedBenchmark
-              ? locale === "zh"
-                ? `含同品牌文献实测（${matchedBenchmark.testedProduct}，需区分批次）`
-                : `Includes brand-level study data (${matchedBenchmark.testedProduct})`
-              : locale === "zh"
-                ? "本单品暂无公开实验室报告 · 下方为行业文献基准"
-                : "No SKU-specific lab report · showing peer-reviewed baselines"}
-          </span>
-        </div>
-
-        {product.historicalMeasurements && (
-          <div className="paper-sku-lab-box">
-            <strong>{tr(locale, "Historical laboratory measurements")}</strong>
-            <dl className="paper-kpi-grid is-compact">
-              <div>
-                <dt>{tr(locale, "Sample period")}</dt>
-                <dd>{product.historicalMeasurements.samplePeriod[locale]}</dd>
-              </div>
-              <div>
-                <dt>{locale === "zh" ? "湿重尼古丁" : "Nicotine (wet)"}</dt>
-                <dd className="tabular">{product.historicalMeasurements.nicotineMgPerGWet} mg/g</dd>
-              </div>
-              <div>
-                <dt>{tr(locale, "Measured pH")}</dt>
-                <dd className="tabular">{product.historicalMeasurements.ph}</dd>
-              </div>
-              <div>
-                <dt>{tr(locale, "Measured moisture")}</dt>
-                <dd className="tabular">{product.historicalMeasurements.moisturePercent}%</dd>
-              </div>
-            </dl>
-            <p className="paper-caption-muted">{product.historicalMeasurements.notes[locale]}</p>
-          </div>
-        )}
-
-        {(isPouchCategory || matchedBenchmark) ? (
-          <>
-            <div className="paper-charts-grid">
-              <DissolutionKineticsChart matched={matchedBenchmark} locale={locale} />
-              <PhFreeBaseCurveChart matched={matchedBenchmark} locale={locale} />
-            </div>
-
-            <PhysChemReferenceTable matched={matchedBenchmark} locale={locale} />
-
-            <div className="paper-sensory-spacer">
-              <SensoryEvaluationChart locale={locale} />
-            </div>
-          </>
-        ) : (
-          <div className="paper-charts-grid">
-            <PhFreeBaseCurveChart locale={locale} />
-            <div className="paper-figure paper-empty-lab">
-              <strong>
-                {locale === "zh"
-                  ? "非袋装形态文献数据待补"
-                  : "Non-pouch lab kinetics pending"}
-              </strong>
-              <p>
-                {locale === "zh"
-                  ? "当前开放获取的体外溶出曲线（PMC12864968）集中于尼古丁袋。含片、口香糖、口溶珠与口含膜的定量溶出与感官数据将在后续收录真实同行评审文献后接入。"
-                  : "Open-access dissolution curves (PMC12864968) currently cover nicotine pouches. Verified peer-reviewed kinetics for lozenges, gum, pearls, and films will be integrated as sourced."}
-              </p>
-            </div>
-          </div>
-        )}
-
-        <div className="paper-study-strip">
-          <div className="tabular">
-            <strong>{locale === "zh" ? "BfR 独立样本概览" : "BfR independent survey"}</strong>{" "}
-            n = {MALLOCK_STUDY.sampleSize} ({MALLOCK_STUDY.manufacturers} mfrs) ·{" "}
-            {MALLOCK_STUDY.nicotineMinMg}–{MALLOCK_STUDY.nicotineMaxMg} mg/pouch · pH {MALLOCK_STUDY.medianPh} ·{" "}
-            Free-base {MALLOCK_STUDY.medianFreeBasePct}% · TSNAs {MALLOCK_STUDY.tsnaDetectedCount}/{MALLOCK_STUDY.sampleSize} (max {MALLOCK_STUDY.maxNnnNgPerPouch} ng NNN)
-          </div>
-          <a href={MALLOCK_STUDY.url} target="_blank" rel="noreferrer" className="paper-cite-link">
-            PMID {MALLOCK_STUDY.pmid} <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      {/* Section 4: Market Status & Numbered References */}
-      <section className="paper-section">
-        <div className="paper-section-head">
-          <h2>
-            <span className="paper-sec-num tabular">4</span>
-            {locale === "zh" ? "市场状态与参考文献" : "Market status & references"}
-          </h2>
+          <h2>{locale === "zh" ? "市场状态与参考文献" : "Market status & references"}</h2>
         </div>
 
         <ProductMarketStatusDetails product={product} locale={locale} />
@@ -423,36 +428,14 @@ export function ProductDetail({ product }: { product: Product }) {
               </small>
             </li>
           ))}
-          <li>
-            <span className="tabular">[{deduplicatedRefs.length + 1}]</span>{" "}
-            <a href={DISSOLUTION_STUDY.url} target="_blank" rel="noreferrer">
-              {DISSOLUTION_STUDY.citation} <ArrowUpRight size={11} aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <span className="tabular">[{deduplicatedRefs.length + 2}]</span>{" "}
-            <a href={PERMEATION_STUDY.url} target="_blank" rel="noreferrer">
-              {PERMEATION_STUDY.citation} <ArrowUpRight size={11} aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <span className="tabular">[{deduplicatedRefs.length + 3}]</span>{" "}
-            <a href={MALLOCK_STUDY.url} target="_blank" rel="noreferrer">
-              {MALLOCK_STUDY.citation} <ArrowUpRight size={11} aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <span className="tabular">[{deduplicatedRefs.length + 4}]</span>{" "}
-            <a href={SENSORY_STUDY.url} target="_blank" rel="noreferrer">
-              {SENSORY_STUDY.citation} <ArrowUpRight size={11} aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <span className="tabular">[{deduplicatedRefs.length + 5}]</span>{" "}
-            <a href={COOLING_STUDY.url} target="_blank" rel="noreferrer">
-              {COOLING_STUDY.citation} <ArrowUpRight size={11} aria-hidden="true" />
-            </a>
-          </li>
+          {paperRefs.map((ref, idx) => (
+            <li key={ref.url}>
+              <span className="tabular">[{deduplicatedRefs.length + idx + 1}]</span>{" "}
+              <a href={ref.url} target="_blank" rel="noreferrer">
+                {ref.label} <ArrowUpRight size={11} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
         </ol>
       </section>
     </div>
