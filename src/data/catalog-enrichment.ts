@@ -9,6 +9,25 @@ const zynUltraOfficial = reference("zyn-ultra-official-range", "ZYN USA: officia
 const classic = new Set(["Chill", "Cinnamon", "Citrus", "Coffee", "Cool Mint", "Menthol", "Peppermint", "Smooth", "Spearmint", "Wintergreen"]);
 const smpcIds: Record<string, string> = {"nicorette-uk-fresh-mint-gum-2mg-105":"6205", "nicorette-uk-original-gum-2mg-105":"1089", "nicorette-uk-cools-lozenge-2mg-40":"4110", "nicorette-uk-fruit-lozenge-2mg-40":"9438", "nicorette-uk-microtab-2mg-100":"6182"};
 
+const verifiedPouchEnrichments: Record<string, { pouchSize?: "Slim" | "Mini"; portionsPerCan?: number; mgGram?: number; mgUnit?: number; brandScale?: string }> = {
+  "velo-bright-spearmint-4-mg": { pouchSize: "Mini", portionsPerCan: 15, mgGram: 9.5 },
+  "velo-bright-spearmint-8-mg": { pouchSize: "Slim", portionsPerCan: 20, mgGram: 11.4 },
+  "velo-strawberry-ice-6-mg": { pouchSize: "Mini", portionsPerCan: 15, mgGram: 14.3 },
+  "velo-purple-grape-4-mg": { pouchSize: "Mini", portionsPerCan: 15, mgGram: 9.5 },
+  "velo-purple-grape-8-mg": { pouchSize: "Slim", portionsPerCan: 20, mgGram: 11.4 },
+  "velo-peach-ice-6-mg": { pouchSize: "Mini", portionsPerCan: 15, mgGram: 14.3 },
+  "velo-tropical-ice-6-mg": { pouchSize: "Mini", portionsPerCan: 15, mgGram: 14.3 },
+  "velo-ruby-berry-6-mg": { pouchSize: "Slim", portionsPerCan: 20, mgGram: 8.57 },
+  "velo-tangy-lime-4-mg": { pouchSize: "Mini", portionsPerCan: 15, mgGram: 7.5 },
+  "velo-cherry-ice-6-mg": { pouchSize: "Mini", portionsPerCan: 15, mgGram: 14.3 },
+  "velo-minty-lemon-10-mg": { pouchSize: "Slim", portionsPerCan: 20, mgGram: 14.3 },
+  "velo-polar-mint-17-mg": { brandScale: "6 / 6 dots" },
+  "alp-tropical-fruit-12-mg": { pouchSize: "Slim", portionsPerCan: 20, mgGram: 24 },
+  "alp-spearmint-12-mg": { pouchSize: "Slim", portionsPerCan: 20, mgGram: 24 },
+  "loop-licorice-raspberry-strong": { pouchSize: "Slim", mgUnit: 9.5 },
+  "klint-pomegranate": { pouchSize: "Slim", mgGram: 8 },
+};
+
 /** Enrichment is shared by detail, comparison, filters and all catalog indexes. */
 export function enrichProduct(record: Product): Product {
   const p: Product = {...record, nicotine: {...record.nicotine}, flavor: {...record.flavor, name: record.flavor?.name ?? "Not documented in reviewed sources"}, specifications: {...record.specifications}, sources: [...record.sources]};
@@ -57,16 +76,50 @@ export function enrichProduct(record: Product): Product {
     p.flavor!.sensoryNotes = fresh ? "Peppermint oil and levomenthol listed in the formulation; no standardized sensory rating published" : fruit ? "Tutti-frutti flavouring listed in the formulation; no standardized sensory rating published" : kind === "tablet" ? "No flavouring listed in the reviewed excipient list; sensory intensity not documented" : "See the product leaflet for formulation; no standardized sensory rating published";
   }
   if (p.brandId === "on-plus") p.flavor!.category = p.flavor!.name === "Tobacco" ? "tobacco flavor" : "mint";
-  if (!p.flavor!.category) {
+  if (!p.flavor!.category || p.flavor!.category === "Not documented in reviewed sources") {
     const flavorName = p.flavor!.name.toLowerCase();
     p.flavor!.category = flavorName.startsWith("not documented") ? "Not documented in reviewed sources"
-      : flavorName.includes("coffee") ? "coffee"
-      : flavorName.includes("mint") || flavorName.includes("menthol") || flavorName.includes("wintergreen") ? "mint"
-      : flavorName.includes("citrus") || flavorName.includes("orange") || flavorName.includes("lemon") ? "citrus"
-      : flavorName.includes("fruit") || flavorName.includes("berry") || flavorName.includes("cherry") || flavorName.includes("peach") || flavorName.includes("papaya") || flavorName.includes("grape") || flavorName.includes("mango") ? "fruit"
-      : flavorName.includes("cinnamon") ? "spice"
-      : flavorName.includes("tobacco") ? "tobacco flavor"
-      : flavorName === "original" ? "original" : ["smooth","chill","signature smooth","chill mist"].includes(flavorName) ? "unflavored" : "Not documented in reviewed sources";
+      : ["smooth","chill","signature smooth","chill mist","clear","blank","flavour free","flavor free","mellow"].includes(flavorName) ? "unflavored"
+      : flavorName === "original" ? "original"
+      : /coffee|espresso|cappuccino|mocha|java|latte/.test(flavorName) ? "coffee"
+      : /citrus|orange|lemon|lime|bergamot|grapefruit|tangerine|yuzu/.test(flavorName) ? "citrus"
+      : /fruit|berry|berries|cherry|peach|papaya|grape|mango|watermelon|melon|lush|apple|banana|pineapple|passion|raspberry|strawberry|blueberry|blackberry|blackcurrant|kiwi|pomegranate|guava|lychee|pear/.test(flavorName) ? "fruit"
+      : /tea|matcha/.test(flavorName) ? "tea"
+      : /cola|fizz|spritz|drink|mojito|curd|caramel|bubblegum|ice cream/.test(flavorName) ? "specialty"
+      : /cinnamon|spice|spicy|chili|chilli|ginger|wasabi|jalapeño|jalapeno|clove|licorice|liquorice|anise|salmiak/.test(flavorName) ? "spice"
+      : /mint|menthol|wintergreen|arctic|frost|polar|cool|ice|freeze|freezing|fresh|glacial/.test(flavorName) ? "mint"
+      : /tobacco/.test(flavorName) ? "tobacco flavor"
+      : "Not documented in reviewed sources";
+  }
+
+  const pouchPatch = verifiedPouchEnrichments[p.id];
+  if (pouchPatch && p.specifications.kind === "pouch") {
+    p.specifications = {
+      ...p.specifications,
+      ...(pouchPatch.pouchSize && !p.specifications.pouchSize ? { pouchSize: pouchPatch.pouchSize } : {}),
+      ...(pouchPatch.portionsPerCan && !p.specifications.portionsPerCan ? { portionsPerCan: pouchPatch.portionsPerCan } : {}),
+    };
+    if (pouchPatch.mgGram !== undefined && p.nicotine!.nicotinePerGram === undefined) p.nicotine!.nicotinePerGram = pouchPatch.mgGram;
+    if (pouchPatch.mgUnit !== undefined && p.nicotine!.nicotinePerUnit === undefined) {
+      p.nicotine!.nicotinePerUnit = pouchPatch.mgUnit;
+      p.nicotine!.nicotineStrengthMg ??= pouchPatch.mgUnit;
+    }
+    if (pouchPatch.brandScale && !p.nicotine!.brandScale) p.nicotine!.brandScale = pouchPatch.brandScale;
+  }
+  if (p.specifications.kind === "pouch") {
+    if (p.brandId === "lucy" && p.series === "Slim") {
+      p.specifications = { ...p.specifications, pouchSize: p.specifications.pouchSize ?? "Slim", moisture: p.specifications.moisture ?? "Moist", portionsPerCan: p.specifications.portionsPerCan ?? 15 };
+    } else if (p.brandId === "lucy" && p.series === "Breakers") {
+      p.specifications = { ...p.specifications, portionsPerCan: p.specifications.portionsPerCan ?? 15 };
+    } else if (p.brandId === "velo" && p.series === "PLUS") {
+      p.specifications = { ...p.specifications, pouchSize: p.specifications.pouchSize ?? "Slim", moisture: p.specifications.moisture ?? "Moist", portionsPerCan: p.specifications.portionsPerCan ?? 20 };
+    } else if (p.brandId === "velo" && p.series === "US original") {
+      p.specifications = { ...p.specifications, pouchSize: p.specifications.pouchSize ?? "Mini", moisture: p.specifications.moisture ?? "Dry", portionsPerCan: p.specifications.portionsPerCan ?? 20 };
+    } else if (p.brandId === "fre" && p.series !== "Mega Pack") {
+      p.specifications = { ...p.specifications, pouchSize: p.specifications.pouchSize ?? "Slim", moisture: p.specifications.moisture ?? "Moist", portionsPerCan: p.specifications.portionsPerCan ?? 20 };
+    } else if (p.brandId === "alp") {
+      p.specifications = { ...p.specifications, portionsPerCan: p.specifications.portionsPerCan ?? 20 };
+    }
   }
   if (p.id === "velo-uk-smooth-papaya-8mg") {
     p.flavor!.sensoryNotes = "Papaya with tropical fruit notes (manufacturer description)";

@@ -1,5 +1,7 @@
 import {
+  CLASSIC_BRAND_IDS,
   CURRENT_TOBACCO_ORDER,
+  EMERGING_BRAND_IDS,
   NRT_BRAND_IDS,
   ORAL_FIRST_CATEGORY_ORDER,
   PRIORITY_NICOTINE_BRANDS,
@@ -12,26 +14,19 @@ import { groupProductFamilies, type ProductFamily } from "@/lib/product-families
 import { hasVariantImage } from "@/lib/product-image-policy";
 import type { Brand, Category, Product, ProductFormat } from "@/types/catalog";
 
+// Unified 4 concrete brand groups (plus "all" in UI) across the entire site:
+// 全部分类 / 经典品牌 / 新兴热门 / 医药相关 / 传统口含烟草
 export type BrandTierId =
-  | "oral-nicotine"
-  | "oral-nrt"
-  | "oral-tobacco"
-  | "historical-archive";
-
-export type BrandSubGroupId =
-  | "consumer-nicotine"
-  | "nrt-medicine"
-  | "current-tobacco"
-  | "historical-nicotine"
-  | "historical-tobacco"
-  | "surveillance-archive";
+  | "classic"
+  | "emerging"
+  | "pharma"
+  | "traditional-tobacco";
 
 export type BrandSourceBacking = "official" | "retail" | "scientific";
 
 export interface BrandDirectoryEntry {
   brand: Brand;
   tier: BrandTierId;
-  subGroup: BrandSubGroupId;
   products: Product[];
   families: ProductFamily[];
   photoCount: number;
@@ -43,6 +38,13 @@ export interface BrandDirectoryEntry {
   sourceBacking: BrandSourceBacking;
   isDiscontinuedOrHistorical: boolean;
 }
+
+export const BRAND_TIER_LABELS: Record<BrandTierId, { en: string; zh: string }> = {
+  classic: { en: "Classics", zh: "经典品牌" },
+  emerging: { en: "Emerging & Popular", zh: "新兴热门" },
+  pharma: { en: "Pharmaceutical / NRT", zh: "医药相关" },
+  "traditional-tobacco": { en: "Traditional Oral Tobacco", zh: "传统口含烟草" },
+};
 
 export const orderedCategories: Category[] = [...categories].sort(
   (a, b) =>
@@ -84,7 +86,6 @@ function pickRepresentativeProduct(brandId: string, records: Product[]): Product
 
 function classifyBrand(brand: Brand, records: Product[]): {
   tier: BrandTierId;
-  subGroup: BrandSubGroupId;
   isDiscontinuedOrHistorical: boolean;
 } {
   const allHistorical =
@@ -94,44 +95,25 @@ function classifyBrand(brand: Brand, records: Product[]): {
     records.length > 0 &&
     records.every((item) => resolveCategoryId(item.categoryId) === "oral-smokeless-tobacco");
 
-  if (allHistorical) {
-    if (!allTobacco) {
-      return {
-        tier: "historical-archive",
-        subGroup: "historical-nicotine",
-        isDiscontinuedOrHistorical: true,
-      };
-    }
-    const isMumbaiArchive = records.every((item) =>
-      item.sources.some((s) => s.id === "india-mumbai-surveillance-2024"),
-    );
-    return {
-      tier: "historical-archive",
-      subGroup: isMumbaiArchive ? "surveillance-archive" : "historical-tobacco",
-      isDiscontinuedOrHistorical: true,
-    };
+  if (NRT_BRAND_IDS.has(brand.id)) {
+    return { tier: "pharma", isDiscontinuedOrHistorical: allHistorical };
   }
 
   if (allTobacco) {
-    return {
-      tier: "oral-tobacco",
-      subGroup: "current-tobacco",
-      isDiscontinuedOrHistorical: false,
-    };
+    return { tier: "traditional-tobacco", isDiscontinuedOrHistorical: allHistorical };
   }
 
-  if (NRT_BRAND_IDS.has(brand.id)) {
-    return {
-      tier: "oral-nrt",
-      subGroup: "nrt-medicine",
-      isDiscontinuedOrHistorical: false,
-    };
+  if (CLASSIC_BRAND_IDS.has(brand.id)) {
+    return { tier: "classic", isDiscontinuedOrHistorical: allHistorical };
+  }
+
+  if (EMERGING_BRAND_IDS.has(brand.id)) {
+    return { tier: "emerging", isDiscontinuedOrHistorical: allHistorical };
   }
 
   return {
-    tier: "oral-nicotine",
-    subGroup: "consumer-nicotine",
-    isDiscontinuedOrHistorical: false,
+    tier: allHistorical ? "traditional-tobacco" : "emerging",
+    isDiscontinuedOrHistorical: allHistorical,
   };
 }
 
@@ -159,27 +141,24 @@ function computeStrengthRange(records: Product[]): { min: number; max: number } 
 }
 
 function tierRank(entry: BrandDirectoryEntry): number {
+  const priorityIdx = PRIORITY_NICOTINE_BRANDS.indexOf(
+    entry.brand.id as (typeof PRIORITY_NICOTINE_BRANDS)[number],
+  );
+  const subRank = priorityIdx === -1 ? 99 : priorityIdx;
+
   switch (entry.tier) {
-    case "oral-nicotine": {
-      const idx = PRIORITY_NICOTINE_BRANDS.indexOf(
-        entry.brand.id as (typeof PRIORITY_NICOTINE_BRANDS)[number],
-      );
-      return idx === -1 ? 100 : idx;
+    case "classic":
+      return subRank;
+    case "emerging":
+      return 200 + (entry.isDiscontinuedOrHistorical ? 50 : 0) + subRank;
+    case "pharma": {
+      const order = ["nicorette", "nicotinell", "niquitin", "nicostop", "nicorak"];
+      const idx = order.indexOf(entry.brand.id);
+      return 400 + (idx === -1 ? 50 : idx);
     }
-    case "oral-nrt":
-      return 200 + (entry.brand.id === "nicorette" ? 0 : 1);
-    case "oral-tobacco": {
+    case "traditional-tobacco": {
       const idx = (CURRENT_TOBACCO_ORDER as readonly string[]).indexOf(entry.brand.id);
-      return 300 + (idx === -1 ? 50 : idx);
-    }
-    case "historical-archive": {
-      const subOffset =
-        entry.subGroup === "historical-nicotine"
-          ? 400
-          : entry.subGroup === "historical-tobacco"
-            ? 500
-            : 600;
-      return subOffset;
+      return 500 + (entry.isDiscontinuedOrHistorical ? 50 : 0) + (idx === -1 ? 40 : idx);
     }
   }
 }
@@ -188,13 +167,12 @@ export const brandDirectoryEntries: BrandDirectoryEntry[] = brands
   .map((brand) => {
     const brandProducts = products.filter((item) => item.brandId === brand.id);
     const families = groupProductFamilies(brandProducts);
-    const { tier, subGroup, isDiscontinuedOrHistorical } = classifyBrand(brand, brandProducts);
+    const { tier, isDiscontinuedOrHistorical } = classifyBrand(brand, brandProducts);
     const categoryIds = [...new Set(brandProducts.map((item) => resolveCategoryId(item.categoryId)))];
     const formatIds = [...new Set(brandProducts.map((item) => resolveFormatId(item.formatId)))];
     return {
       brand,
       tier,
-      subGroup,
       products: brandProducts,
       families,
       photoCount: brandProducts.filter(hasVariantImage).length,
@@ -219,24 +197,26 @@ export function getBrandDirectoryEntry(brandId: string): BrandDirectoryEntry | u
   return entryMap.get(brandId);
 }
 
+export const classicBrands = brandDirectoryEntries.filter((entry) => entry.tier === "classic");
+export const emergingBrands = brandDirectoryEntries.filter((entry) => entry.tier === "emerging");
+export const pharmaBrands = brandDirectoryEntries.filter((entry) => entry.tier === "pharma");
+export const traditionalTobaccoBrands = brandDirectoryEntries.filter(
+  (entry) => entry.tier === "traditional-tobacco",
+);
+
+// Compatibility aliases kept minimal for existing callers
 export const consumerOralNicotineBrands = brandDirectoryEntries.filter(
-  (entry) => entry.tier === "oral-nicotine",
+  (entry) => entry.tier === "classic" || entry.tier === "emerging",
 );
-
-export const nrtOralBrands = brandDirectoryEntries.filter(
-  (entry) => entry.tier === "oral-nrt",
-);
-
+export const nrtOralBrands = pharmaBrands;
 export const currentOralNicotineBrands = brandDirectoryEntries.filter(
-  (entry) => entry.tier === "oral-nicotine" || entry.tier === "oral-nrt",
+  (entry) => (entry.tier === "classic" || entry.tier === "emerging" || entry.tier === "pharma") && !entry.isDiscontinuedOrHistorical,
 );
-
-export const currentTobaccoBrands = brandDirectoryEntries.filter(
-  (entry) => entry.tier === "oral-tobacco",
+export const currentTobaccoBrands = traditionalTobaccoBrands.filter(
+  (entry) => !entry.isDiscontinuedOrHistorical,
 );
-
 export const historicalArchiveBrands = brandDirectoryEntries.filter(
-  (entry) => entry.tier === "historical-archive",
+  (entry) => entry.isDiscontinuedOrHistorical,
 );
 
 export const brandPriorityRank = new Map(

@@ -18,7 +18,7 @@
 
 - 线上站点：https://sennlyn.github.io/Global-Oral-Nicotine-Product-Database/
 - 仓库：https://github.com/Sennlyn/Global-Oral-Nicotine-Product-Database（账号 `Sennlyn`）
-- 当前版本：**3.3.2**，1,034 个产品变体 / 96 个品牌（603 个系列，889 款已配本地压缩实拍图；2026-12-14 优化精简规则体系，并同步英国 10 月新规、FDA Velo 24 项上市许可、FDA 登记合规政策与欧盟烟草消费税指令等 2026 Q4 最新监管动态）
+- 当前版本：**3.7.0**，1,081 个产品变体 / 72 个品牌（637 个系列，1,018 款已配本地压缩精确变体实拍图；2026-12-22 完成品牌页左侧粘滞筛选栏重构、产品页严格隔离非本品实验曲线并上线定制物理形态工程示意 SVG、品类分位雷达图、质量计量核验条、同口味强度阶梯/品牌风味分布及交互式 pH 理论解离工具）
 - 它是**信息资源，不是商店**；价值在于准确、可追溯、中立，不在记录数量。
 
 **收录范围：** 尼古丁袋、尼古丁口含膜、尼古丁口香糖与糖果、含片/片剂等固体形态、口含烟草（snus、湿鼻烟、咀嚼烟等）、其他口含尼古丁产品。
@@ -104,17 +104,19 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
    - **字体与文字色阶**：`--font-inter` + `SF Pro Display` / `PingFang SC` / `Hiragino Sans GB` / `Microsoft YaHei`；主文字 `--ink: #1d1d1f`、`--ink-secondary: #515154`、`--ink-muted: #6e6e73`。所有数字、剂量与统计值统一加 `.tabular`（`tabular-nums`）。
    - **版心与圆角**：`--container: 1180px`（`padding-inline: clamp(1.25rem, 4vw, 2.75rem)`）；圆角 `--radius-sm: 10px`、`--radius-md: 16px`、`--radius-lg: 22px`（Promo 大卡片为 `24px`）。
 3. **全局顶栏与页脚：**
-   - **顶栏（`.site-header`）**：吸顶毛玻璃（`backdrop-filter: saturate(180%) blur(20px)`，`min-block-size: 3.375rem`）；左侧 `GONPD.` Logo 组合；中间严格精简为 **5 项导航**（`Brands` / `Products` / `Categories` / `Countries` / `Updates`）；右侧为 `⌘K` 全局搜索（支持品牌直达与产品检索）+ `EN / 中文` 语言切换；移动端收束为抽屉菜单。
+   - **顶栏（`.site-header`）**：吸顶毛玻璃（`backdrop-filter: saturate(180%) blur(20px)`，`min-block-size: 3.375rem`）；左侧 `GONPD.` Logo 组合；中间严格精简为 **5 项导航**（`Brands` / `Categories` / `Countries` / `Updates` / `Products`，品牌与形态优先、产品库后置）；右侧为 `⌘K` 全局搜索（支持品牌直达与产品检索）+ `EN / 中文` 语言切换；移动端收束为抽屉菜单。
    - **页脚（`.site-footer`）**：3 栏链接（`Brands & Catalog` / `Taxonomy` / `Project`）+ 底部科研免责声明 + **网络图片版权声明**（「图片来自网络，仅用于研究展示，侵权必删。」 / `"Product images are sourced from the web for research display only and will be removed upon copyright request."`）+ 版本号。
 4. **首页六段式固定版式（`src/app/page.tsx`，自上而下）：**
    - **Band 1 — 极简首屏 + 横向产品货架（`.apple-hero`）**：H1 主标题**中英文均不带句号**（`口含尼古丁 全球图鉴` / `Oral Nicotine`），单行数字副标题 + 胶囊搜索框 + `13` 品牌横向缩略图货架（`.apple-product-shelf`，`<=1080px` 转横向滑动）。
    - **Band 2 — 全球四大热门品牌 2-Up 旗舰陈列（`.apple-promo-grid`）**：桌面端 2×2 大圆角展区（`<=820px` 转单列），固定展示全球四大主流品牌 **ZYN**（深墨 `is-dark`）、**VELO**（浅灰 `is-light`）、**on!**（白框 `is-white-frame`）、**Rogue**（浅绿 `is-emerald-wash`）；仅保留品牌名、1 行参数（强度 · 款数 · 形态/已确认起源）、浏览链接与透明抠图大图（浅色卡用柔和 `drop-shadow`，不用 `mix-blend-mode`）。
-   - **Band 3 — 现行口含尼古丁品牌四列矩阵（`.home-brands-band`）**：4 组分组 Tab（全部现行 / 消费与研发 / 膜・胶基・含片 / 医药 NRT）+ `BrandCard` **4 列网格**（`<=1080px` 3 列、`<=820px` 2 列）。每张 `BrandCard` 只保留 4:3 图片台 + 品牌名 + 1 行客观参数（已确认国家 · 形态 · 强度区间 · 款数）。
-   - **Band 4 — 深墨粘滞剂型对照展台（`.obsidian-stage-section`）**：`#0A0B0A` 全幅深墨底；左侧 `.obsidian-sticky-col` 粘滞聚光框展示大图、4 项核心参数与档案/品牌按钮；右侧 `.obsidian-chapters-col` 为 **14 款全透明抠图标本**（两位补零编号 `01`–`14`，覆盖袋装、口香糖、含片、舌下片与传统瑞典 snus），桌面端通过 `IntersectionObserver` 随滚动高亮切换并支持点击切换；`<=920px` 取消粘滞改为 2 列（`<=600px` 1 列）。
-   - **Band 5 — 底部三栏建筑感素雅索引（`.apple-directory-band`）**：浅灰底 3 列紧凑清单，集中收束传统口含烟草、6 大产品类别、历史与停售档案入口。
-   - **Band 6 — 历史时间轴与全球覆盖（`.home-timeline-section` + `.home-coverage-band`）**：1822–2026 横向滚动里程碑轨道（带按钮与进度条）+ 全球品牌国家分布图与最新 3 条动态。
+   - **Band 3 — 精选口含尼古丁品牌（`.home-brands-band`）**：Apple 分段式 Tab（精选 / 经典 / 新兴与新形态 / 医药 NRT，无冗长计数堆砌），精简展示 `8` 款代表品牌卡片 + 右上角「全部品牌」入口。
+   - **Band 4 — 深墨粘滞剂型对照展台（`.obsidian-stage-section`）**：`#0A0B0A` 全幅深墨底；移除装饰性小字说明；左侧 `.obsidian-sticky-col` 粘滞聚光框展示大图、4 项核心参数与档案/品牌按钮；右侧 `.obsidian-chapters-col` 为 **14 款全透明抠图标本**（两位补零编号 `01`–`14`），桌面端通过 `IntersectionObserver` 随滚动高亮切换并支持点击切换；`<=920px` 取消粘滞改为 2 列（`<=600px` 1 列）。
+   - **Band 5 — 底部三栏建筑感素雅索引（`.apple-directory-band`）**：浅灰底 3 列紧凑清单，优先展示物理形态与产品类别，传统烟草、历史档案与全部产品库入口后置。
+   - **Band 6 — 历史时间轴与全球覆盖（`.home-timeline-section` + `.home-coverage-band`）**：`2026–1822` **最新在左**横向滚动里程碑轨道（去除类别小标，带按钮与进度条）+ 全球品牌国家分布图与最新 3 条**产品发展方向**动态。
 5. **内页排版、占位与图片动效规范：**
-   - **`/brands` 品牌总览**：搜索与剂型筛选栏 + 四级分区（消费与研发 → 医药 NRT → 现行口含烟草 → 浅灰独立框收束的历史停售档案与 3 列孟买 2019 采样网格）。
+- **`/brands` 品牌总览**：单行统一工具栏（Apple 分段式 Tier 切换 + 内联搜索 + 剂型下拉）+ 四级分区（消费与研发 → 医药 NRT → 现行口含烟草 → 浅灰独立框收束的历史停售档案，底部 2019 孟买市场采样索引采用可展开对齐表格 `.archive-ledger-panel`，默认展示 10 行）。
+- **`/countries` 国家与法规专项**：全球分布图 + 区域分段筛选 + 国家卡片 + `#regulations` **NGP 法规专项**（覆盖 11 个已确认品牌国家与欧盟税收修订共识、状态筛选与可展开细则、以及从 `/news` 迁移过来的 9 条监管动态）；国家详情页同步展示本国法规概览。
+- **`/news` 产品发展方向**：剔除全部监管与执法内容，专注口含 NGP 袋膜材质、生物陶瓷／燕麦基质、口溶珠／口融片／超薄口含膜等形态演进。
    - **`/products` 目录与详情页**：桌面端 **3 列**分组卡片网格（或 1 列列表视图），卡内按钮直接切换同系列不同强度的图片与链接；详情页采用大图 + Tech-Specs 参数表（未知字段隐藏不显示）+ 独立来源与国家市场许可。
    - **缺图统一排版标牌（`.specimen-slate`）**：无精确变体图或仅参考图时渲染灰白径向渐变标牌（形态 + 剂量 + 状态提示），严禁借用同系列照片。
    - **图片与动效准则**：外部产品图统一去水印去角标并压缩为 WebP 存入 `public/products/ext/`（最长边 ≤ 640px）本地托管，同时保留原 `imageUrl` / `pageUrl` 溯源；启用渐进式 `@view-transition { navigation: auto }`；所有动画与平滑滚动必须遵循 `prefers-reduced-motion: reduce` 降级。
@@ -135,10 +137,10 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 ## 十一、已知研究边界（来自 `scripts/research/`）
 
-- 当前基线为 **1,034 变体 / 96 品牌 / 603 系列**，保留历史基线全部有效 ID（仅移除 HUABAO 3 条未核实产品条目，保留 `HUABAO` 品牌档案）。
-- 配图状态：**889** 款精确变体匹配（覆盖本地 789 张压缩 WebP 与原有本地资源，0 外链渲染）、**145** 款诚实缺图占位、**18** 条仅参考图证据。
-- 默认目录按系列/口味聚合强度与包装规格，Mini/Mega/技术、形态、历史身份独立成卡；`display=variants` 切回逐条，`imageStatus=missing` 筛选待补图规格；数值强度为精确匹配。
-- 导航与主筛选按**品牌国家**（`/countries`，查询参数 `brandCountry`）：已确认 **9 个**品牌国家（China、Denmark、India、Japan、Poland、Russia、South Korea、Sweden、United States），另有 **60 个**品牌归属未确认；俄罗斯同时归入亚洲与欧洲区域筛选但全球只计一次。
+- 当前基线为 **1,121 变体 / 111 品牌 / 677 系列**，保留历史基线全部有效 ID（仅移除 HUABAO 3 条未核实产品条目，保留 `HUABAO` 品牌档案）。
+- 配图状态：**1,018** 款精确变体匹配（全库 `public/products/ext/` 共 921 张本地压缩 WebP 配合原有本地资源，0 外链渲染）、**103** 款诚实缺图占位（含 `21` 条参考图证据；其中 82 款为历史档案）。
+- 默认目录按系列/口味聚合强度与包装规格，支持 `Flavor family`、数字 `Strength tier`、`Pouch size`、`Moisture` 筛选与按 `mg/unit` 升降序排序（缺少单份毫克的散装或仅标 `mg/g` 条目排序时后置，不估算换算）；Mini/Mega/技术、形态、历史身份独立成卡；`display=variants` 切回逐条，`imageStatus=missing` 筛选待补图规格；数值强度为精确匹配。
+- 导航与主筛选按**品牌国家**（`/countries`，查询参数 `brandCountry`）：已确认 **11 个**品牌国家（China、Denmark、India、Japan、Poland、Russia、Saudi Arabia、South Korea、Sweden、United Kingdom、United States），另有 **59 个**品牌归属未确认；俄罗斯同时归入亚洲与欧洲区域筛选但全球只计一次。
 - 关键合规边界：FDA 对 Copenhagen 的既有市场依据与 MRTP 授权不同；ZYN 的 20 款 MRTP 与 11 款 ZYN ULTRA PMTA 适用范围不同；Velo Mini 24 款 PMTA 仅覆盖 Modoral Brands 列名 4 mg 规格；Camel Mint 监管决定不推及 Fresh/Mellow；LOOP Cassis Bliss Strong 为 Blackcurrant Strong 别名；区域配方（如 VELO 英/美/巴基斯坦）保持独立。
 - 研究记录见 `scripts/research/`；月度/新闻调研只按一手来源记录，不推断未载明规格。
 
@@ -146,14 +148,19 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 - [x] V2.0–V3.3.1 架构演进与数据扩充：完成 Apple 画廊极简风格与 6 段式首页改版、96 品牌 / 1,034 变体库整合、全库图片本地化 WebP 压缩（`public/products/ext/`）及页脚版权声明
 - [x] V3.3.2 规则体系精简与 2026 Q4 最新监管/新闻动态同步（清理旧版 `CLAUDE.md`/`DESIGN.md`/`PRODUCT.md`/`.impeccable/`，同步英国、FDA 与欧盟最新官方动态）
-- [ ] 为仍缺图的 145 个变体（多为历史或南亚监测记录）补全可信包装照片
+- [x] V3.4.0 口含 NGP 多形态扩库与筛选/参数体系升级（新增 `87` SKU / `15` 品牌、`132` 张本地 WebP 图片、目录风味/强度/袋型/湿度筛选排序、`brandScale` 字段及 `/formats` 中立参数与感官参考指南）
+- [ ] 为仍缺图的 103 个变体（多为历史或南亚监测记录，现行仅 21 款待补）补全可信包装照片
 - [ ] 把 `pending` 记录用一手来源核实并补全规格
-- [ ] 确认约 60 个归属未确认的品牌国家
+- [ ] 确认其余 59 个归属未确认的品牌国家
 - [ ] 按地区和形态扩充覆盖，缺口记录在 `scripts/research/`
 - [ ] 评估成人提示/年龄门槛交互（当前仅页脚声明）
 - [ ] 内容流程稳定后评估数据库迁移
 
 ## 当前状态
 
+- **2026-12-22（V3.7.0 品牌页粘滞侧栏与产品工程图谱重构）：** 重构 `/brands/[slug]` 为 Apple Store 式左侧粘滞筛选栏（实时口味搜索、风味大类、系列、剂型、强度分级、仅看实拍、支持 `?flavor=` 直达）+ 右侧无套框 `ProductFamilyCard` 网格（维持同口味 mg 聚合不变，移动端自动折叠）；彻底落实 `/products/[slug]` 测试数据严格隔离——仅对有实测文献的品牌（`Zyn`/`on!`/`Rogue`/`Velo`/`Volt`/`Dryft`/`Loop` 或含 `historicalMeasurements` 单品）将真实实验区前置展示，`PMC13454924` 感官评价图仅限 `ZYN` 展示，无实测产品不再借用任何他牌曲线；全站产品统一上线五大真实参数衍生视觉模块（定制物理形态剖面示意 SVG、5 维品类百分位雷达图、单份质量/整包计量核验条、同口味强度阶梯 + 品牌风味分布双向联动、明确标注非本品实测的 `25°C/37°C` 交互式 Henderson–Hasselbalch 解离工具）；详情见 `scripts/research/v370-brand-sidebar-and-engineering-atlas-2026-12-22.md`，版本号升至 `3.7.0`。
+- **2026-12-22（V3.6.0 孟买记录清理、五类统一、AI 趋势与论文风详情页）：** 删除 2019 孟买监测采样数据集（`39` 品牌 / `40` 产品行，总库现为 `72` 品牌 / `1,081` 变体 / `637` 系列，匹配实拍率提升至 `94.2%`，保留印度法规条目）；全站品牌分组统一为「全部分类 / 经典品牌 / 新兴热门 / 医药相关 / 传统口含烟草」（取消单独“停售/历史档案” Tab，单品详情保留真实生命周期字段）；`/countries` 更名为「国家与政策」；`/news` 新增标注 AI 综合研判说明的「AI 研发趋势分析」；重构 `/products/[slug]` 为科研论文风（定量指标条、表 1 标称参数、图 1 同类剂量分布、图 2 `PMC12864968` 一级溶出动力学曲线、图 3 Henderson–Hasselbalch pH–游离态曲线与实测散点、表 2 理化对照与图 4 `PMC13454924` 感官评价），严格区分同品牌文献参考与单品实测；详情见 `scripts/research/v360-monograph-and-taxonomy-2026-12-22.md`，版本号升至 `3.6.0`。
+- **2026-12-22（V3.5.0 信息架构、UI 降噪与法规/动态拆分）：** 顶栏与首页索引调整为**品牌与形态优先、产品库后置**（`Brands / Categories / Countries / Updates / Products`）；清除全站 AI 感小字眉标与类别角标（含深墨展台计数标、时间轴分类标、`NewsGrid` 全大写标签与 `/news` 副标题）；首页 Band 3 精简为 `8` 张卡片的经典/新兴/新形态分段 Tab 展区，Band 6 时间轴改为 **`2026–1822` 最新在左**；重构 `/brands` 为单行统一分段栏 + 内联搜索/下拉，并将孟买 2019 采样索引改造为可折叠 Apple 档案表格；新增 `src/data/country-regulations.ts`，在 `/countries` 与 `/countries/[slug]` 建设 **NGP 法规专项**（覆盖 11 国 + 欧盟税收共识）并接收自 `/news` 迁出的全部 9 条监管动态；`/news` 专注产品发展方向（`on! PLUS`、`ZYN Melts`、`KLAR SERATEK®`、`PERLZ`、`ZAR AirPouch`、`NOAT`、`Nic Nac`、`VELO Plus`）；详情见 `scripts/research/v350-redesign-and-regulations-2026-12-22.md`，版本号升至 `3.5.0`。
+- **2026-12-22（V3.4.0 NGP 扩库与目录筛选升级）：** 严格按口含 NGP 边界（排除吸入类与 0 mg，跳过 Cloudflare 429 的 `zpixtoothpicks.com`）新增 **87** 条实查变体与 **15** 个品牌（Perlz 7 mm 口溶珠、Nic Nac 合成游离态含片、ZYN Melts 口融片、Rogue 4 mg 口香糖，以及 DZRT、KLAR SERATEK® 生物陶瓷、NOAT 燕麦基质、Übbs、FUMi、KUMA、RUSH、SLAY.、NEAFS、ZEUS、Stockholm White、Royal White、Buff 1Up）；回填 **47** 款缺图产品（Lucy 11/11、VELO UK/US/PK 等）并本地化压制 **132** 张 640px WebP 存入 `public/products/ext/`（全库共 `921` 张）；一手条款核定 Saudi Arabia 等 **11** 个品牌国家（新增沙特、`United Kingdom` 首入现行品牌，另有 9 个原有未定品牌获确认）；保持 Apple 画廊视觉零漂移前提下，升级 `/products` 风味大类/数字强度分段/袋型/湿度筛选与毫克数值排序、卡片单行精简参数、`brandScale` 标尺及 `/formats` 中立参数与感官参考指南；详情见 `scripts/research/ngp-expansion-2026-12-22.md`，版本号升至 `3.4.0`。
 - **2026-12-14（V3.3.2 规则清理与新闻同步）：** 删除已过时的冗余文件 `CLAUDE.md`、`DESIGN.md`、`PRODUCT.md` 与 `.impeccable/`，优化精简 `Gemini.md`（正式固化设计系统与版式规范并消除过时统计冲突）；搜索核验 2026 年 10–12 月官方监管动态，更新 `src/data/home-updates.ts`、`src/app/news/news-page-client.tsx` 并记录 `scripts/research/news-sync-2026-12-14.md`，版本号升级至 `3.3.2`。
 - **2026-11-30（本地化图片与 V3.3.1）：** 将全库外链图片去水印角标并压缩为 789 张 WebP 存入 `public/products/ext/`（全站 907 张展示图片 100% 本地托管，保留原来源 URL），页脚增加「图片来自网络，仅用于研究展示，侵权必删。」中英文声明；同步完成 V3.3.1 首页无句号主标题、四大热门品牌展区与 14 项深墨粘滞展台升级，均已合并推送 `main`（`efbb2d9`）。

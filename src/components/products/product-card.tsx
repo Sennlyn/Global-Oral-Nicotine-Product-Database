@@ -8,6 +8,7 @@ import { formats, resolveFormatId } from "@/data/formats";
 import { brands } from "@/data/products";
 import { useLanguage } from "@/components/layout/language-provider";
 import { tr } from "@/lib/i18n";
+import { compactCardSpecs } from "@/lib/catalog";
 import { ProductPicture } from "@/components/products/product-picture";
 import { ProductMarketStatusBadges } from "@/components/products/market-status";
 import { hasVariantImage } from "@/lib/product-image-policy";
@@ -25,6 +26,7 @@ export function ProductCard({
   const brand = brands.find((item) => item.id === product.brandId);
   const category = categories.find((item) => item.id === resolveCategoryId(product.categoryId));
   const format = formats.find((item) => item.id === resolveFormatId(product.formatId));
+  const specsSummary = compactCardSpecs(product, locale);
 
   return (
     <Link
@@ -45,6 +47,7 @@ export function ProductCard({
         )}
         <p className="family-category">
           {category?.name[locale]} · {format?.name[locale]}
+          {specsSummary ? ` · ${specsSummary}` : ""}
         </p>
         <ProductMarketStatusBadges product={product} locale={locale} marketIds={marketIds} />
       </div>

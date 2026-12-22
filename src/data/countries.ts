@@ -15,6 +15,7 @@ export const brandCountries: BrandCountry[] = [
   { slug: "russia", name: { en: "Russia", zh: "俄罗斯" }, regions: ["asia", "europe"], coordinates: { lon: 90, lat: 60 } },
   { slug: "india", name: { en: "India", zh: "印度" }, regions: ["asia"], coordinates: { lon: 79, lat: 22 } },
   { slug: "pakistan", name: { en: "Pakistan", zh: "巴基斯坦" }, regions: ["asia"], coordinates: { lon: 69, lat: 30 } },
+  { slug: "saudi-arabia", name: { en: "Saudi Arabia", zh: "沙特阿拉伯" }, regions: ["middle-east"], coordinates: { lon: 45, lat: 24 } },
   { slug: "sweden", name: { en: "Sweden", zh: "瑞典" }, regions: ["europe"], coordinates: { lon: 15, lat: 62 } },
   { slug: "denmark", name: { en: "Denmark", zh: "丹麦" }, regions: ["europe"], coordinates: { lon: 9.5, lat: 56 } },
   { slug: "united-kingdom", name: { en: "United Kingdom", zh: "英国" }, regions: ["europe"], coordinates: { lon: -2.5, lat: 54 } },

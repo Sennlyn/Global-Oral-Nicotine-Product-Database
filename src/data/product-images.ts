@@ -7,7 +7,7 @@ export function attachProductImage(product: Product): Product {
   const entry: ImageEntry | undefined = byId.get(product.id);
   if (!entry || product.productImage) return product;
   const host = new URL(entry.pageUrl).hostname;
-  const official = /(?:^|\.)(?:velo\.com|alppouch\.com|pixotine\.com|nordicspirit\.co\.uk|lucy\.co|roguenicotine\.com|seshproducts\.com|nicorette\.co\.uk|ministryofsnus\.com|swedishmatch\.se|zimopouches\.com|zarpouch\.com|helwit\.com|nicotobacco\.eu|icebergtobacco\.com|icebergstrips\.com|egpouch\.com|ngptobacco\.dk)$/.test(host);
+  const official = /(?:^|\.)(?:velo\.com|pk\.velo\.com|alppouch\.com|pixotine\.com|nordicspirit\.co\.uk|lucy\.co|roguenicotine\.com|seshproducts\.com|nicorette\.co\.uk|ministryofsnus\.com|swedishmatch\.se|zyn\.com|perlz\.co\.uk|nicnac\.com|klarpouch\.com|noat\.se|shop\.noat\.com|ubbspouches\.com|apres\.se|dzrt\.com|badaelcompany\.com|frepouch\.com|skruf\.se|anothersnusfactory\.com|habit-factory\.com|oliver-twist\.dk|zimopouches\.com|zarpouch\.com|helwit\.com|nicotobacco\.eu|icebergtobacco\.com|icebergstrips\.com|egpouch\.com|ngptobacco\.dk)$/.test(host);
   const verifiedDate = entry.accessedAt ?? "2026-10-09";
   const source: Source = {id: product.id + "-photo-page", sourceName: `${host}: ${entry.label}`, sourceUrl: entry.pageUrl, sourceType: official ? "official-brand" : "retail-reference", accessedAt: verifiedDate, verifiedAt: verifiedDate, notes: "Packaging evidence only; does not establish current authorization or factory location. / 图片依据，不证明当前许可或生产地。"};
   const imageMatch = entry.match as NonNullable<Product["imageMatch"]>;
