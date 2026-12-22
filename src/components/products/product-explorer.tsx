@@ -422,17 +422,17 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
           </button>
           <button
             type="button"
-            className={`hero-jump-chip${selectedCategory === "oral-smokeless-tobacco" && initial.recordKind !== "historical" ? " is-selected" : ""}`}
-            onClick={() => router.push("/products?category=oral-smokeless-tobacco&recordKind=current")}
+            className={`hero-jump-chip${selectedCategory === "oral-smokeless-tobacco" ? " is-selected" : ""}`}
+            onClick={() => router.push("/products?category=oral-smokeless-tobacco")}
           >
-            {locale === "zh" ? "传统口含烟草" : "Oral Tobacco"}
+            {tr(locale, "Traditional Oral Tobacco")}
           </button>
           <button
             type="button"
-            className={`hero-jump-chip${initial.recordKind === "historical" ? " is-selected" : ""}`}
-            onClick={() => router.push("/products?recordKind=historical")}
+            className={`hero-jump-chip${selectedCategory === "nicotine-gum-confectionery" ? " is-selected" : ""}`}
+            onClick={() => router.push("/products?category=nicotine-gum-confectionery")}
           >
-            {locale === "zh" ? "已停售与历史档案" : "Historical Archive"}
+            {locale === "zh" ? "口香糖与糖果" : "Gum & Confectionery"}
           </button>
         </div>
 

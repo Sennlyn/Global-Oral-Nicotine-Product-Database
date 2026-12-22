@@ -12,7 +12,7 @@ import { OralNicotineMark } from "@/components/oral-nicotine-mark";
 const links = [
   { href: "/brands", label: "Brands", prefixes: ["/brands"] },
   { href: "/categories", label: "Categories", prefixes: ["/categories", "/formats"] },
-  { href: "/countries", label: "Countries", prefixes: ["/countries"] },
+  { href: "/countries", label: "Countries & Policy", prefixes: ["/countries"] },
   { href: "/news", label: "Updates", prefixes: ["/news"] },
   { href: "/products", label: "Products", prefixes: ["/products", "/compare"] },
 ];

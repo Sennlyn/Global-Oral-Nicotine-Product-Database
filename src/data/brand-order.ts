@@ -1,3 +1,58 @@
+export const CLASSIC_NICOTINE_BRANDS = [
+  "zyn",
+  "velo",
+  "on",
+  "on-plus",
+  "rogue",
+  "loop",
+  "klint",
+  "apres",
+  "skruf-superwhite",
+  "nordic-spirit",
+  "ace",
+  "helwit",
+  "noto",
+  "lucy",
+  "fre",
+  "zone",
+  "killa",
+  "pablo",
+  "cuba",
+  "grizzly-pouches",
+  "egp",
+  "baron",
+  "thor",
+  "clew",
+  "sesh",
+  "juice-head",
+  "alp",
+] as const;
+
+export const EMERGING_POPULAR_BRANDS = [
+  "zar",
+  "zimo",
+  "perlz",
+  "nic-nac",
+  "dzrt",
+  "klar",
+  "noat",
+  "ubbs",
+  "fumi",
+  "kuma",
+  "iceberg",
+  "rush",
+  "slay",
+  "neafs",
+  "zeus",
+  "stockholm-white",
+  "royal-white",
+  "buff-1up",
+  "pixotine",
+  "huabao",
+  "corvus-historical",
+  "snussbor-historical",
+] as const;
+
 export const PRIORITY_NICOTINE_BRANDS = [
   "zyn",
   "velo",
@@ -48,7 +103,16 @@ export const PRIORITY_NICOTINE_BRANDS = [
   "huabao",
 ] as const;
 
-export const NRT_BRAND_IDS = new Set(["nicorette", "nicotinell"]);
+export const NRT_BRAND_IDS = new Set([
+  "nicorette",
+  "nicotinell",
+  "niquitin",
+  "nicostop",
+  "nicorak",
+]);
+
+export const CLASSIC_BRAND_IDS = new Set<string>(CLASSIC_NICOTINE_BRANDS);
+export const EMERGING_BRAND_IDS = new Set<string>(EMERGING_POPULAR_BRANDS);
 
 export const CURRENT_TOBACCO_ORDER = [
   "general",

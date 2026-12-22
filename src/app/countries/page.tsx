@@ -42,16 +42,17 @@ export default function CountriesPage() {
     { id: "banned", en: "Prohibited", zh: "禁止销售" },
   ];
 
-  const countryNameBySlug = new Map(
-    confirmedCountryProfiles.map((country) => [country.slug, country.name[locale]]),
-  );
+  const countryNameBySlug = new Map<string, string>([
+    ["india", tr(locale, "India")],
+    ...confirmedCountryProfiles.map((country): [string, string] => [country.slug, country.name[locale]]),
+  ]);
 
   return (
     <div className="container page-shell">
-      <Breadcrumb items={[{ label: "Countries" }]} />
+      <Breadcrumb items={[{ label: "Countries & Policy" }]} />
 
       <div className="page-heading">
-        <h1>{tr(locale, "Countries")}</h1>
+        <h1>{tr(locale, "Countries & Policy")}</h1>
       </div>
 
       <HomeCoverageMap locale={locale} />
@@ -188,12 +189,19 @@ export default function CountriesPage() {
                     <tr key={item.countrySlug} className={isOpen ? "is-expanded" : undefined}>
                       <td>
                         <div className="reg-country-cell">
-                          <Link
-                            href={`/countries/${item.countrySlug}`}
-                            className="ledger-row-link"
-                          >
-                            {countryNameBySlug.get(item.countrySlug) ?? item.countrySlug}
-                          </Link>
+                          {countryNameBySlug.has(item.countrySlug) &&
+                          item.countrySlug !== "india" ? (
+                            <Link
+                              href={`/countries/${item.countrySlug}`}
+                              className="ledger-row-link"
+                            >
+                              {countryNameBySlug.get(item.countrySlug)}
+                            </Link>
+                          ) : (
+                            <span className="ledger-row-link">
+                              {countryNameBySlug.get(item.countrySlug) ?? item.countrySlug}
+                            </span>
+                          )}
                           <button
                             type="button"
                             className="reg-expand-btn"

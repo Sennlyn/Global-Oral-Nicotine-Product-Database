@@ -29,7 +29,7 @@ export function Footer() {
             </div>
             <div>
               <strong>{tr(locale, "Markets & Catalog")}</strong>
-              <Link href="/countries">{tr(locale, "Countries")}</Link>
+              <Link href="/countries">{tr(locale, "Countries & Policy")}</Link>
               <Link href="/news">{tr(locale, "Updates")}</Link>
               <Link href="/products">{tr(locale, "Products")}</Link>
             </div>
@@ -62,7 +62,7 @@ export function Footer() {
                 ? "全球口含尼古丁产品数据库"
                 : "Global Oral Nicotine Product Database"}
             </span>
-            <span className="tabular">{tr(locale, "Version 3.5.0")}</span>
+            <span className="tabular">{tr(locale, "Version 3.6.0")}</span>
           </div>
         </div>
       </div>

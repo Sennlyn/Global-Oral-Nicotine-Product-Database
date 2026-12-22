@@ -1,26 +1,24 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { BrandCard } from "@/components/brands/brand-card";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useLanguage } from "@/components/layout/language-provider";
 import {
+  BRAND_TIER_LABELS,
   brandDirectoryEntries,
-  consumerOralNicotineBrands,
-  currentTobaccoBrands,
-  historicalArchiveBrands,
-  nrtOralBrands,
+  classicBrands,
+  emergingBrands,
+  pharmaBrands,
+  traditionalTobaccoBrands,
   type BrandDirectoryEntry,
 } from "@/lib/brands";
 import { tr } from "@/lib/i18n";
 
-type BrandTierTab = "all" | "oral-nicotine" | "oral-nrt" | "oral-tobacco" | "archive";
+type BrandTierTab = "all" | "classic" | "emerging" | "pharma" | "traditional-tobacco";
 type FormatFilter = "all" | "pouch" | "film" | "gum-lozenge" | "other";
-
-const INITIAL_LEDGER_ROWS = 10;
 
 function matchesFormatFilter(entry: BrandDirectoryEntry, format: FormatFilter): boolean {
   if (format === "all") return true;
@@ -38,7 +36,6 @@ export default function BrandsPage() {
   const [tierTab, setTierTab] = useState<BrandTierTab>("all");
   const [query, setQuery] = useState("");
   const [formatFilter, setFormatFilter] = useState<FormatFilter>("all");
-  const [showAllSurveillance, setShowAllSurveillance] = useState(false);
 
   const filteredIds = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -67,41 +64,36 @@ export default function BrandsPage() {
   const filterList = (list: BrandDirectoryEntry[]) =>
     list.filter((entry) => filteredIds.has(entry.brand.id));
 
-  const consumer = tierTab === "all" || tierTab === "oral-nicotine" ? filterList(consumerOralNicotineBrands) : [];
-  const nrt = tierTab === "all" || tierTab === "oral-nrt" ? filterList(nrtOralBrands) : [];
-  const tobacco = tierTab === "all" || tierTab === "oral-tobacco" ? filterList(currentTobaccoBrands) : [];
-  const historicalNicotine =
-    tierTab === "all" || tierTab === "archive"
-      ? filterList(historicalArchiveBrands.filter((entry) => entry.subGroup === "historical-nicotine"))
-      : [];
-  const historicalTobacco =
-    tierTab === "all" || tierTab === "archive"
-      ? filterList(historicalArchiveBrands.filter((entry) => entry.subGroup === "historical-tobacco"))
-      : [];
-  const surveillanceArchive =
-    tierTab === "all" || tierTab === "archive"
-      ? filterList(historicalArchiveBrands.filter((entry) => entry.subGroup === "surveillance-archive"))
-      : [];
+  const sections: { id: Exclude<BrandTierTab, "all">; items: BrandDirectoryEntry[] }[] = [
+    {
+      id: "classic",
+      items: tierTab === "all" || tierTab === "classic" ? filterList(classicBrands) : [],
+    },
+    {
+      id: "emerging",
+      items: tierTab === "all" || tierTab === "emerging" ? filterList(emergingBrands) : [],
+    },
+    {
+      id: "pharma",
+      items: tierTab === "all" || tierTab === "pharma" ? filterList(pharmaBrands) : [],
+    },
+    {
+      id: "traditional-tobacco",
+      items:
+        tierTab === "all" || tierTab === "traditional-tobacco"
+          ? filterList(traditionalTobaccoBrands)
+          : [],
+    },
+  ];
 
-  const totalMatches =
-    consumer.length +
-    nrt.length +
-    tobacco.length +
-    historicalNicotine.length +
-    historicalTobacco.length +
-    surveillanceArchive.length;
-
-  const isExpanded = showAllSurveillance || Boolean(query.trim());
-  const visibleSurveillance = isExpanded
-    ? surveillanceArchive
-    : surveillanceArchive.slice(0, INITIAL_LEDGER_ROWS);
+  const totalMatches = sections.reduce((sum, s) => sum + s.items.length, 0);
 
   const tierTabs: { id: BrandTierTab; en: string; zh: string }[] = [
-    { id: "all", en: "All", zh: "全部" },
-    { id: "oral-nicotine", en: "Oral Nicotine", zh: "口含尼古丁" },
-    { id: "oral-nrt", en: "OTC NRT", zh: "医药 NRT" },
-    { id: "oral-tobacco", en: "Oral Tobacco", zh: "口含烟草" },
-    { id: "archive", en: "Archive", zh: "历史档案" },
+    { id: "all", en: "All Categories", zh: "全部分类" },
+    { id: "classic", en: "Classics", zh: "经典品牌" },
+    { id: "emerging", en: "Emerging & Popular", zh: "新兴热门" },
+    { id: "pharma", en: "Pharmaceutical / NRT", zh: "医药相关" },
+    { id: "traditional-tobacco", en: "Traditional Oral Tobacco", zh: "传统口含烟草" },
   ];
 
   const formatOptions: { id: FormatFilter; en: string; zh: string }[] = [
@@ -120,12 +112,12 @@ export default function BrandsPage() {
         <h1>{tr(locale, "Brands")}</h1>
         <p className="tabular">
           {locale === "zh"
-            ? `${brandDirectoryEntries.length} 个品牌 · ${consumerOralNicotineBrands.length + nrtOralBrands.length} 现行 · ${currentTobaccoBrands.length} 传统烟草 · ${historicalArchiveBrands.length} 历史档案`
-            : `${brandDirectoryEntries.length} brands · ${consumerOralNicotineBrands.length + nrtOralBrands.length} active · ${currentTobaccoBrands.length} tobacco · ${historicalArchiveBrands.length} archived`}
+            ? `${brandDirectoryEntries.length} 个品牌 · ${classicBrands.length} 经典 · ${emergingBrands.length} 新兴热门 · ${pharmaBrands.length} 医药相关 · ${traditionalTobaccoBrands.length} 传统口含烟草`
+            : `${brandDirectoryEntries.length} brands · ${classicBrands.length} classics · ${emergingBrands.length} emerging · ${pharmaBrands.length} pharmaceutical · ${traditionalTobaccoBrands.length} traditional tobacco`}
         </p>
       </div>
 
-      {/* Unified Apple single-row control bar: segmented tier selector + inline search & format dropdown */}
+      {/* Unified Apple single-row control bar */}
       <div className="brands-unified-toolbar">
         <div
           className="apple-segmented-tabs"
@@ -191,163 +183,21 @@ export default function BrandsPage() {
         />
       ) : (
         <div className="brands-tier-stack">
-          {consumer.length > 0 && (
-            <section id="oral-nicotine" className="brands-tier-section">
-              <div className="brands-tier-heading">
-                <h2>{locale === "zh" ? "口含尼古丁品牌" : "Oral Nicotine"}</h2>
-                <span className="brands-tier-count tabular">{consumer.length}</span>
-              </div>
-              <div className="brand-gallery-grid">
-                {consumer.map((entry) => (
-                  <BrandCard key={entry.brand.id} entry={entry} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {nrt.length > 0 && (
-            <section id="oral-nrt" className="brands-tier-section">
-              <div className="brands-tier-heading">
-                <h2>{locale === "zh" ? "医药 NRT 品牌" : "Medicated Oral NRT"}</h2>
-                <span className="brands-tier-count tabular">{nrt.length}</span>
-              </div>
-              <div className="brand-gallery-grid">
-                {nrt.map((entry) => (
-                  <BrandCard key={entry.brand.id} entry={entry} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {tobacco.length > 0 && (
-            <section id="oral-tobacco" className="brands-tier-section">
-              <div className="brands-tier-heading">
-                <h2>{locale === "zh" ? "传统口含烟草" : "Oral Smokeless Tobacco"}</h2>
-                <span className="brands-tier-count tabular">{tobacco.length}</span>
-              </div>
-              <div className="brand-gallery-grid">
-                {tobacco.map((entry) => (
-                  <BrandCard key={entry.brand.id} entry={entry} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {(historicalNicotine.length > 0 ||
-            historicalTobacco.length > 0 ||
-            surveillanceArchive.length > 0) && (
-            <section id="historical-archive" className="brands-tier-section is-archive-zone">
-              <div className="brands-tier-heading">
-                <h2>
-                  {locale === "zh" ? "历史与停售档案" : "Discontinued & Historical Archive"}
-                </h2>
-                <span className="brands-tier-count tabular">
-                  {historicalNicotine.length + historicalTobacco.length + surveillanceArchive.length}
-                </span>
-              </div>
-
-              {historicalNicotine.length > 0 && (
-                <div className="archive-subblock">
-                  <h3>{locale === "zh" ? "历史口含尼古丁" : "Historical Oral Nicotine"}</h3>
-                  <div className="brand-gallery-grid">
-                    {historicalNicotine.map((entry) => (
-                      <BrandCard key={entry.brand.id} entry={entry} />
-                    ))}
-                  </div>
+          {sections
+            .filter((section) => section.items.length > 0)
+            .map((section) => (
+              <section key={section.id} id={section.id} className="brands-tier-section">
+                <div className="brands-tier-heading">
+                  <h2>{BRAND_TIER_LABELS[section.id][locale]}</h2>
+                  <span className="brands-tier-count tabular">{section.items.length}</span>
                 </div>
-              )}
-
-              {historicalTobacco.length > 0 && (
-                <div className="archive-subblock">
-                  <h3>
-                    {locale === "zh"
-                      ? "美／日历史口含烟草"
-                      : "Historical Oral Tobacco (US / JP)"}
-                  </h3>
-                  <div className="brand-gallery-grid">
-                    {historicalTobacco.map((entry) => (
-                      <BrandCard key={entry.brand.id} entry={entry} />
-                    ))}
-                  </div>
+                <div className="brand-gallery-grid">
+                  {section.items.map((entry) => (
+                    <BrandCard key={entry.brand.id} entry={entry} />
+                  ))}
                 </div>
-              )}
-
-              {surveillanceArchive.length > 0 && (
-                <div className="archive-subblock">
-                  <div className="archive-ledger-panel">
-                    <div className="archive-ledger-head">
-                      <div>
-                        <h3>
-                          {locale === "zh"
-                            ? "2019 孟买市场采样索引"
-                            : "Mumbai 2019 Surveillance Index"}
-                        </h3>
-                        <p>
-                          {locale === "zh"
-                            ? "学术研究记录的 2019 年印度孟买零售无烟烟草采样，按品牌归档。"
-                            : "Smokeless tobacco retail samples documented in Mumbai in 2019, indexed by brand."}
-                        </p>
-                      </div>
-                      <span className="brands-tier-count tabular">
-                        {surveillanceArchive.length}
-                      </span>
-                    </div>
-
-                    <div className="archive-table-scroll">
-                      <table className="archive-ledger-table">
-                        <thead>
-                          <tr>
-                            <th>{tr(locale, "Brand")}</th>
-                            <th>{tr(locale, "Category")}</th>
-                            <th className="is-num">{tr(locale, "Records")}</th>
-                            <th className="is-action" aria-hidden="true" />
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {visibleSurveillance.map((entry) => (
-                            <tr key={entry.brand.id}>
-                              <td>
-                                <Link href={`/brands/${entry.brand.slug}`} className="ledger-row-link">
-                                  {entry.brand.name}
-                                </Link>
-                              </td>
-                              <td className="ledger-muted">
-                                {entry.products[0]?.subcategory ?? entry.formats[0]?.name[locale]}
-                              </td>
-                              <td className="is-num tabular">{entry.products.length}</td>
-                              <td className="is-action">
-                                <Link
-                                  href={`/brands/${entry.brand.slug}`}
-                                  aria-label={entry.brand.name}
-                                  className="ledger-arrow-link"
-                                >
-                                  <ArrowUpRight size={14} aria-hidden="true" />
-                                </Link>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    {surveillanceArchive.length > INITIAL_LEDGER_ROWS && !query.trim() && (
-                      <div className="archive-ledger-foot">
-                        <button
-                          type="button"
-                          className="button button-secondary"
-                          onClick={() => setShowAllSurveillance((prev) => !prev)}
-                        >
-                          {showAllSurveillance
-                            ? tr(locale, "Collapse")
-                            : `${tr(locale, "Show all")} ${surveillanceArchive.length}`}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </section>
-          )}
+              </section>
+            ))}
         </div>
       )}
     </div>

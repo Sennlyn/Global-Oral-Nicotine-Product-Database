@@ -1,6 +1,6 @@
 # Global Oral Nicotine Product Database / 全球口含尼古丁产品数据库
 
-V3.5.0 is a source-linked research website organizing 111 oral nicotine and oral smokeless tobacco brands (1,121 product variants across 677 families), prioritizing brands and physical formats ahead of the full catalog. Country pages include a dedicated NGP Regulations section while Updates focuses strictly on product directions. This is not an e-commerce site.
+V3.6.0 is a source-linked research website organizing 72 oral nicotine and oral smokeless tobacco brands (1,081 product variants across 637 families) across four unified categories (Classics, Emerging & Popular, Pharmaceutical / NRT, Traditional Oral Tobacco). Country & Policy pages cover NGP regulations, Updates includes an AI-synthesized R&D trend analysis, and product monographs combine nominal specifications with peer-reviewed literature charts. This is not an e-commerce site.
 
 ## Stack
 

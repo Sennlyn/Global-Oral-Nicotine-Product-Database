@@ -12,12 +12,13 @@ import { confirmedCountryProfiles } from "@/lib/countries";
 import { nicotineStrengthLabel } from "@/lib/catalog";
 import {
   brandDirectoryEntries,
+  classicBrands,
   currentOralNicotineBrands,
-  currentTobaccoBrands,
+  emergingBrands,
   getBrandDirectoryEntry,
-  historicalArchiveBrands,
-  nrtOralBrands,
   orderedCategories,
+  pharmaBrands,
+  traditionalTobaccoBrands,
 } from "@/lib/brands";
 import { useLanguage } from "@/components/layout/language-provider";
 import { localize, tr, type Locale } from "@/lib/i18n";
@@ -60,7 +61,7 @@ const STAGE_SPECIMEN_SLUGS = [
   "grov-sweden-original-portion",
 ] as const;
 
-const FEATURED_BRAND_IDS = [
+const ALL_FEATURED_IDS = [
   "zyn",
   "velo",
   "on",
@@ -71,7 +72,7 @@ const FEATURED_BRAND_IDS = [
   "dzrt",
 ] as const;
 
-const CLASSIC_BRAND_IDS = [
+const CLASSIC_HOME_IDS = [
   "zyn",
   "velo",
   "on",
@@ -82,7 +83,7 @@ const CLASSIC_BRAND_IDS = [
   "skruf-superwhite",
 ] as const;
 
-const EMERGING_BRAND_IDS = [
+const EMERGING_HOME_IDS = [
   "perlz",
   "nic-nac",
   "zar",
@@ -93,7 +94,7 @@ const EMERGING_BRAND_IDS = [
   "zimo",
 ] as const;
 
-type HomeBrandTab = "featured" | "classic" | "emerging" | "nrt";
+type HomeBrandTab = "all" | "classic" | "emerging" | "pharma" | "traditional-tobacco";
 
 function buildSpecimenMetrics(product: Product, locale: Locale): { label: string; value: string }[] {
   const format = formats.find((item) => item.id === resolveFormatId(product.formatId));
@@ -130,7 +131,7 @@ export default function Home() {
   const { locale } = useLanguage();
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [brandTab, setBrandTab] = useState<HomeBrandTab>("featured");
+  const [brandTab, setBrandTab] = useState<HomeBrandTab>("all");
   const timelineRef = useRef<HTMLDivElement>(null);
   const stageRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -170,13 +171,15 @@ export default function Home() {
         .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
     switch (brandTab) {
       case "classic":
-        return pick(CLASSIC_BRAND_IDS);
+        return pick(CLASSIC_HOME_IDS);
       case "emerging":
-        return pick(EMERGING_BRAND_IDS);
-      case "nrt":
-        return nrtOralBrands;
+        return pick(EMERGING_HOME_IDS);
+      case "pharma":
+        return pharmaBrands.slice(0, 8);
+      case "traditional-tobacco":
+        return traditionalTobaccoBrands.slice(0, 8);
       default:
-        return pick(FEATURED_BRAND_IDS);
+        return pick(ALL_FEATURED_IDS);
     }
   }, [brandTab]);
 
@@ -232,10 +235,11 @@ export default function Home() {
   }
 
   const brandTabs: { id: HomeBrandTab; en: string; zh: string }[] = [
-    { id: "featured", en: "Featured", zh: "精选" },
-    { id: "classic", en: "Classics", zh: "经典" },
-    { id: "emerging", en: "Emerging & Novel", zh: "新兴与新形态" },
-    { id: "nrt", en: "OTC NRT", zh: "医药 NRT" },
+    { id: "all", en: "All Categories", zh: "全部分类" },
+    { id: "classic", en: "Classics", zh: "经典品牌" },
+    { id: "emerging", en: "Emerging & Popular", zh: "新兴热门" },
+    { id: "pharma", en: "Pharmaceutical / NRT", zh: "医药相关" },
+    { id: "traditional-tobacco", en: "Traditional Oral Tobacco", zh: "传统口含烟草" },
   ];
 
   return (
@@ -562,33 +566,35 @@ export default function Home() {
             <div className="apple-directory-col">
               <div className="apple-directory-head">
                 <h3>
-                  {locale === "zh" ? "传统、档案与产品库" : "Tobacco, Archive & Catalog"}
+                  {locale === "zh" ? "品牌分组与总库" : "Brands, Policy & Catalog"}
                 </h3>
-                <Link href="/brands#historical-archive">
-                  {currentTobaccoBrands.length + historicalArchiveBrands.length}{" "}
+                <Link href="/brands">
+                  {brandDirectoryEntries.length}{" "}
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
               <ul className="apple-directory-list">
                 <li>
-                  <Link href="/brands#oral-tobacco">
-                    <span>
-                      {locale === "zh" ? "传统口含烟草品牌" : "Oral Smokeless Tobacco"}
-                    </span>
-                    <span className="tabular">{currentTobaccoBrands.length}</span>
+                  <Link href="/brands#classic">
+                    <span>{tr(locale, "Classics")}</span>
+                    <span className="tabular">{classicBrands.length}</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/brands#historical-archive">
-                    <span>
-                      {locale === "zh" ? "历史与停售品牌档案" : "Historical & Archived Brands"}
-                    </span>
-                    <span className="tabular">{historicalArchiveBrands.length}</span>
+                  <Link href="/brands#emerging">
+                    <span>{tr(locale, "Emerging & Popular")}</span>
+                    <span className="tabular">{emergingBrands.length}</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/brands#traditional-tobacco">
+                    <span>{tr(locale, "Traditional Oral Tobacco")}</span>
+                    <span className="tabular">{traditionalTobaccoBrands.length}</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/countries#regulations">
-                    <span>{tr(locale, "NGP Regulations")}</span>
+                    <span>{tr(locale, "Countries & Policy")}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                 </li>

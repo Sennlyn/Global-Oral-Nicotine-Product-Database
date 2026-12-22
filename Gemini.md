@@ -18,7 +18,7 @@
 
 - 线上站点：https://sennlyn.github.io/Global-Oral-Nicotine-Product-Database/
 - 仓库：https://github.com/Sennlyn/Global-Oral-Nicotine-Product-Database（账号 `Sennlyn`）
-- 当前版本：**3.5.0**，1,121 个产品变体 / 111 个品牌（677 个系列，1,018 款已配本地压缩精确变体实拍图；2026-12-22 完成导航偏向品牌与形态、首页精简与时间轴倒序、`/brands` 统一分段栏与档案表格重构、`/countries` NGP 法规专项迁移、`/news` 纯产品方向改版）
+- 当前版本：**3.6.0**，1,081 个产品变体 / 72 个品牌（637 个系列，1,018 款已配本地压缩精确变体实拍图；2026-12-22 移除孟买 2019 采样记录、统一全站五类品牌分组、`国家与政策` 更名、`/news` 加入 AI 研发趋势分析、`/products/[slug]` 重构为科研论文风详情页并接入真实 PMC/PubMed 文献图表）
 - 它是**信息资源，不是商店**；价值在于准确、可追溯、中立，不在记录数量。
 
 **收录范围：** 尼古丁袋、尼古丁口含膜、尼古丁口香糖与糖果、含片/片剂等固体形态、口含烟草（snus、湿鼻烟、咀嚼烟等）、其他口含尼古丁产品。
@@ -158,6 +158,7 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 ## 当前状态
 
+- **2026-12-22（V3.6.0 孟买记录清理、五类统一、AI 趋势与论文风详情页）：** 删除 2019 孟买监测采样数据集（`39` 品牌 / `40` 产品行，总库现为 `72` 品牌 / `1,081` 变体 / `637` 系列，匹配实拍率提升至 `94.2%`，保留印度法规条目）；全站品牌分组统一为「全部分类 / 经典品牌 / 新兴热门 / 医药相关 / 传统口含烟草」（取消单独“停售/历史档案” Tab，单品详情保留真实生命周期字段）；`/countries` 更名为「国家与政策」；`/news` 新增标注 AI 综合研判说明的「AI 研发趋势分析」；重构 `/products/[slug]` 为科研论文风（定量指标条、表 1 标称参数、图 1 同类剂量分布、图 2 `PMC12864968` 一级溶出动力学曲线、图 3 Henderson–Hasselbalch pH–游离态曲线与实测散点、表 2 理化对照与图 4 `PMC13454924` 感官评价），严格区分同品牌文献参考与单品实测；详情见 `scripts/research/v360-monograph-and-taxonomy-2026-12-22.md`，版本号升至 `3.6.0`。
 - **2026-12-22（V3.5.0 信息架构、UI 降噪与法规/动态拆分）：** 顶栏与首页索引调整为**品牌与形态优先、产品库后置**（`Brands / Categories / Countries / Updates / Products`）；清除全站 AI 感小字眉标与类别角标（含深墨展台计数标、时间轴分类标、`NewsGrid` 全大写标签与 `/news` 副标题）；首页 Band 3 精简为 `8` 张卡片的经典/新兴/新形态分段 Tab 展区，Band 6 时间轴改为 **`2026–1822` 最新在左**；重构 `/brands` 为单行统一分段栏 + 内联搜索/下拉，并将孟买 2019 采样索引改造为可折叠 Apple 档案表格；新增 `src/data/country-regulations.ts`，在 `/countries` 与 `/countries/[slug]` 建设 **NGP 法规专项**（覆盖 11 国 + 欧盟税收共识）并接收自 `/news` 迁出的全部 9 条监管动态；`/news` 专注产品发展方向（`on! PLUS`、`ZYN Melts`、`KLAR SERATEK®`、`PERLZ`、`ZAR AirPouch`、`NOAT`、`Nic Nac`、`VELO Plus`）；详情见 `scripts/research/v350-redesign-and-regulations-2026-12-22.md`，版本号升至 `3.5.0`。
 - **2026-12-22（V3.4.0 NGP 扩库与目录筛选升级）：** 严格按口含 NGP 边界（排除吸入类与 0 mg，跳过 Cloudflare 429 的 `zpixtoothpicks.com`）新增 **87** 条实查变体与 **15** 个品牌（Perlz 7 mm 口溶珠、Nic Nac 合成游离态含片、ZYN Melts 口融片、Rogue 4 mg 口香糖，以及 DZRT、KLAR SERATEK® 生物陶瓷、NOAT 燕麦基质、Übbs、FUMi、KUMA、RUSH、SLAY.、NEAFS、ZEUS、Stockholm White、Royal White、Buff 1Up）；回填 **47** 款缺图产品（Lucy 11/11、VELO UK/US/PK 等）并本地化压制 **132** 张 640px WebP 存入 `public/products/ext/`（全库共 `921` 张）；一手条款核定 Saudi Arabia 等 **11** 个品牌国家（新增沙特、`United Kingdom` 首入现行品牌，另有 9 个原有未定品牌获确认）；保持 Apple 画廊视觉零漂移前提下，升级 `/products` 风味大类/数字强度分段/袋型/湿度筛选与毫克数值排序、卡片单行精简参数、`brandScale` 标尺及 `/formats` 中立参数与感官参考指南；详情见 `scripts/research/ngp-expansion-2026-12-22.md`，版本号升至 `3.4.0`。
 - **2026-12-14（V3.3.2 规则清理与新闻同步）：** 删除已过时的冗余文件 `CLAUDE.md`、`DESIGN.md`、`PRODUCT.md` 与 `.impeccable/`，优化精简 `Gemini.md`（正式固化设计系统与版式规范并消除过时统计冲突）；搜索核验 2026 年 10–12 月官方监管动态，更新 `src/data/home-updates.ts`、`src/app/news/news-page-client.tsx` 并记录 `scripts/research/news-sync-2026-12-14.md`，版本号升级至 `3.3.2`。

@@ -41,8 +41,6 @@ const refs = {
   oliverUK: source("oliver-uk-assortment-20261009", "Oliver Twist: UK chewing tobacco bits assortment", "https://oliver-twist.dk/en/the-assortment/", "official-brand"),
   oliverUS: source("oliver-us-assortment-20261009", "Oliver Twist: USA chewing tobacco bits assortment", "https://oliver-twist.dk/us/assortment/", "official-brand"),
   pixotine: source("pixotine-assortment-20261009", "Pixotine: nicotine toothpick assortment", "https://pixotine.com/collections/nicotine-toothpicks", "official-brand"),
-  india: source("india-mumbai-surveillance-2024", "Mumbai smokeless tobacco surveillance study (2024)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384967/", "scientific", "Named samples in the published study, not evidence of present legal availability or standardized flavor/strength. / 论文中的具名样品，不作为当前合法销售或统一口味／强度的依据。"),
-  indiaPDF: source("india-mumbai-table1-2024", "Healis: Mumbai surveillance study, table 1 and sampling methods", "https://healis.in/docs/Variability%20in%20addictive%20and%20carcinogenic%20potential%20of%20smokeless%20tobacco%20products%20marketed%20in%20Mumbai,%20India%20a%20surveillance%20study.pdf", "scientific", "Samples purchased August–September 2019; paper published in 2024. This distinguishes acquisition from publication date. / 样品于 2019 年 8—9 月购买，论文于 2024 年发表；采样日期与发表日期分别记录。"),
 };
 
 const slugify = (name: string) => name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -247,29 +245,6 @@ const toothpicks = ["Cinnamon", "Original Flavor", "Tobacco Flavor", "Winter Ice
   physicalFormDetails: { shape: "stick", unitization: "pre-portioned", useMode: "placement" }, deliveryRoute: ["oral-mucosal"],
 }));
 
-// Research sample identities: no manufacturer, dose, flavor or current legal sale is invented.
-const indiaRows = [
-  ["gai-chap", "Gai Chap", "Packaged plain tobacco", "loose"],
-  ["om-special-pandharpuri", "Om Special Pandharpuri", "Packaged plain tobacco", "loose"],
-  ["chaini-khaini", "Chaini Khaini", "Khaini", "loose"],
-  ["miraj", "Miraj Khaini", "Khaini", "loose"],
-  ["vimal", "Vimal Pan Masala with Companion Tobacco", "Pan masala with tobacco", "granule"],
-  ["ekka", "Ekka Gutkha-like Tobacco", "Gutkha-like tobacco mixture", "granule"],
-] as const;
-const indiaAdditionalRows: [string, string, string, string][] = [
-  ...["Kamath Hathi Chhap", "Aasha Jyoti", "No 555", "Mrugaraj", "Veer", "No 777", "Pandharpuri Sandeep", "Kalaa", "Barika", "Jagata"].map(name => [slugify(name), `${name} Plain Chewing Tobacco`, "Packaged plain tobacco", "loose"] as [string, string, string, string]),
-  ...["Kuber", "Dhariwal Special Tobacco"].map(name => [slugify(name), `${name} Khaini`, "Khaini", "loose"] as [string, string, string, string]),
-  ...["Shikhar", "Goa", "Kolhapuri", "Sagar", "4K", "RMD"].map(name => [slugify(name), `${name} Gutkha / Gutkha-like Tobacco`, "Gutkha / gutkha-like tobacco mixture", "granule"] as [string, string, string, string]),
-  ...["Rajanigandha", "Raj Niwas", "Rajashree", "RMD", "Musafir", "Tansen Blue", "Jafri", "Shudh Plus", "Pan Bahar", "Cash Gold", "Pukar", "Kamala Pasand", "Rokada", "Hot", "Banarasi Ashik", "Vilasa"].map(name => [slugify(name), `${name} Companion Tobacco for Pan Masala`, "Companion tobacco for pan masala", "loose"] as [string, string, string, string]),
-];
-const allIndiaRows: readonly (readonly [string, string, string, string])[] = [...indiaRows, ...indiaAdditionalRows];
-const indiaProducts = allIndiaRows.map(([brandId, name, subcategory, formatId]) => oralProduct(brandId, name, formatId, { kind: "tobacco", tobaccoType: subcategory }, refs.india, {
-  categoryId: "oral-smokeless-tobacco", subcategory, recordKind: "historical", markets: ["india"], containsTobacco: true, tobaccoFree: false,
-  physicalFormDetails: { unitization: "loose", useMode: "chewing" }, sources: [refs.india, refs.indiaPDF],
-  historicalNames: brandId === "chaini-khaini" ? ["Khaini Chaini"] : brandId === "gai-chap" ? ["Gai Chhap"] : undefined,
-  recordContext: { en: "Named tobacco-containing sample purchased in Mumbai in August–September 2019, documented in the 2024 study's table 1. This is a study-era identity, not a verified current SKU. Flavor, numerical strength, manufacturing identity and exact package image remain unconfirmed.", zh: "2019 年 8—9 月于孟买购买的具名含烟草样品，载于 2024 年论文表 1。记录研究时期的身份，不声称是已核实的当前 SKU。口味、数值强度、制造商及对应包装照片均尚未确认。" },
-}));
-
 /** Same named variant across sources/markets is one record; bundles are not new products. */
 function mergeObservedProducts(records: Product[]): Product[] {
   const result = new Map<string, Product>();
@@ -288,7 +263,7 @@ function mergeObservedProducts(records: Product[]): Product[] {
 }
 export const expandedProducts: Product[] = mergeObservedProducts([
   ...veloExpansion, ...veloPakistan, ...usPouches, ...lucyPouches, ...nordicPouches, ...europeanPouches, ...otherEuropeanPouches,
-  ...lucyGums, ...nicoretteExtra, ...nicotinellExtra, ...historicalExtra, ...oliver, ...toothpicks, ...indiaProducts,
+  ...lucyGums, ...nicoretteExtra, ...nicotinellExtra, ...historicalExtra, ...oliver, ...toothpicks,
 ]);
 
 const brandRows: [string, string, Source][] = [
@@ -298,7 +273,6 @@ const brandRows: [string, string, Source][] = [
   ["nicotinell", "Nicotinell", refs.nicotinell], ["taboka", "Taboka", refs.historical], ["niquitin", "NiQuitin", refs.niquitin],
   ["oliver-twist", "Oliver Twist", refs.oliverUK], ["pixotine", "Pixotine", refs.pixotine],
   ...otherEuropeanRows.map(([id, name, , reference]) => [id, name, reference] as [string, string, Source]),
-  ...new Map(allIndiaRows.map(([id, name]) => [id, [id, name.replace(/ (Plain Chewing Tobacco|Gutkha \/ Gutkha-like Tobacco|Companion Tobacco for Pan Masala|Pan Masala with Companion Tobacco|Gutkha-like Tobacco)$/, ""), refs.india] as [string, string, Source]])).values(),
 ];
 const brandDescriptions: Record<string, { en: string; zh: string }> = {
   on: { en: "Mini dry tobacco-free nicotine pouches offered in 2 mg, 4 mg, and 8 mg across Mint, Citrus, Coffee, and Original.", zh: "干爽型迷你无烟叶尼古丁袋品牌，涵盖 2、4、8 毫克三档浓度及薄荷、柑橘、咖啡等风味。" },
@@ -321,25 +295,9 @@ const brandDescriptions: Record<string, { en: string; zh: string }> = {
   apres: { en: "Stockholm-styled tobacco-free pouches spanning Ice Tea Peach, Cactus Lime, Cola, and Hypèr Strong editions.", zh: "无烟叶尼古丁袋品牌，聚焦冰茶桃子、仙人掌青柠、可乐等特调香型及高强度版本。" },
   thor: { en: "European all-white nicotine pouch line featuring Honeymelon Heaven, Mint, and fruit blends.", zh: "欧洲全白无烟叶尼古丁袋品牌，主打蜜瓜、薄荷及复合果香风味。" },
 };
-const indiaSubZh: Record<string, string> = {
-  "Packaged plain tobacco": "包装原味咀嚼烟草",
-  Khaini: "Khaini（石灰揉制嚼烟）",
-  "Pan masala with tobacco": "含烟草槟榔粉（Pan masala）",
-  "Gutkha-like tobacco mixture": "Gutkha 类烟草混合物",
-  "Gutkha / gutkha-like tobacco mixture": "Gutkha 类复合烟草",
-  "Companion tobacco for pan masala": "Pan masala 配套烟草",
-};
-const indiaBrandDesc = (brandId: string) => {
-  const row = allIndiaRows.find(([id]) => id === brandId);
-  const sub = row?.[2] ?? "Smokeless tobacco";
-  return {
-    en: `Mumbai 2019 smokeless tobacco surveillance sample (${sub}); archived in the historical research registry.`,
-    zh: `2019 年孟买无烟烟草监测研究采样品牌（${indiaSubZh[sub] ?? sub}），归入历史研究档案。`,
-  };
-};
 export const expandedBrands: Brand[] = brandRows.map(([id, name, reference]) => ({
   id, slug: id, name, sources: [reference], lastVerified: reviewed, verificationStatus: "verified",
   officialWebsite: reference.sourceType === "official-brand" ? reference.sourceUrl : undefined,
   brandCountryBasis: { en: "Brand country requires primary headquarters verification.", zh: "品牌所属国尚待进一步原始出处核实。" },
-  localizedDescription: brandDescriptions[id] ?? indiaBrandDesc(id),
+  localizedDescription: brandDescriptions[id],
 }));

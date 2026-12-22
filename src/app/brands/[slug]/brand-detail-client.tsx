@@ -10,7 +10,7 @@ import { ProductSources } from "@/components/products/product-sources";
 import { categories, resolveCategoryId } from "@/data/categories";
 import { formats, resolveFormatId } from "@/data/formats";
 import { manufacturers, markets, products } from "@/data/products";
-import { getBrandDirectoryEntry } from "@/lib/brands";
+import { BRAND_TIER_LABELS, getBrandDirectoryEntry } from "@/lib/brands";
 import { groupProductFamilies } from "@/lib/product-families";
 import { hasVariantImage } from "@/lib/product-image-policy";
 import { useLanguage } from "@/components/layout/language-provider";
@@ -102,22 +102,7 @@ export function BrandDetailClient({ brand }: { brand: Brand }) {
       : `${entry.strengthRange.min}–${entry.strengthRange.max} mg`
     : undefined;
 
-  const tierLabel = (() => {
-    if (!entry) return undefined;
-    if (entry.subGroup === "nrt-medicine") return locale === "zh" ? "医药 NRT 品牌" : "OTC NRT Medicine";
-    if (entry.subGroup === "current-tobacco") return locale === "zh" ? "现行传统口含烟草" : "Current Oral Tobacco";
-    if (entry.isDiscontinuedOrHistorical) {
-      const allDisc = records.every((r) => r.status === "discontinued");
-      return allDisc
-        ? locale === "zh"
-          ? "已停产档案"
-          : "Discontinued Archive"
-        : locale === "zh"
-          ? "历史研究档案"
-          : "Historical Archive";
-    }
-    return locale === "zh" ? "现行口含尼古丁品牌" : "Current Oral Nicotine Brand";
-  })();
+  const tierLabel = entry ? BRAND_TIER_LABELS[entry.tier][locale] : undefined;
 
   return (
     <div className="container page-shell">

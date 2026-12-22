@@ -27,7 +27,7 @@ export function CountryDetailClient({ slug }: { slug: string }) {
 
   return (
     <div className="container page-shell">
-      <Breadcrumb items={[{ label: "Countries", href: "/countries" }, { label: title }]} />
+      <Breadcrumb items={[{ label: "Countries & Policy", href: "/countries" }, { label: title }]} />
 
       <div className="page-heading">
         <h1>{title}</h1>
