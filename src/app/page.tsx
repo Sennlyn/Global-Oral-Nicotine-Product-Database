@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from "lucide-react";
-import { resolveCategoryId } from "@/data/categories";
 import { formats, resolveFormatId } from "@/data/formats";
 import { brands, products } from "@/data/products";
 import { homeMilestones, homeNews } from "@/data/home-updates";
@@ -13,11 +12,8 @@ import { confirmedCountryProfiles } from "@/lib/countries";
 import { nicotineStrengthLabel } from "@/lib/catalog";
 import {
   brandDirectoryEntries,
-  classicBrands,
   currentOralNicotineBrands,
-  emergingBrands,
   getBrandDirectoryEntry,
-  orderedCategories,
   pharmaBrands,
   traditionalTobaccoBrands,
 } from "@/lib/brands";
@@ -511,106 +507,7 @@ export default function Home() {
         </section>
       )}
 
-      {/* Band 5: Quiet Architectural 3-Column Directory (Formats & Categories First, Tobacco/Archive & Catalog After) */}
-      <section className="home-section apple-directory-band">
-        <div className="container">
-          <div className="apple-directory-columns" data-scroll-reveal>
-            <div className="apple-directory-col">
-              <div className="apple-directory-head">
-                <h3>{tr(locale, "Physical forms")}</h3>
-                <Link href="/formats">
-                  {formats.length} <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-              <ul className="apple-directory-list">
-                {formats.slice(0, 8).map((format) => {
-                  const count = products.filter(
-                    (item) => resolveFormatId(item.formatId) === format.id,
-                  ).length;
-                  return (
-                    <li key={format.id}>
-                      <Link href={`/formats/${format.slug}`}>
-                        <span>{format.name[locale]}</span>
-                        <span className="tabular">{count}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div className="apple-directory-col">
-              <div className="apple-directory-head">
-                <h3>{tr(locale, "Product categories")}</h3>
-                <Link href="/categories">
-                  {orderedCategories.length} <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-              <ul className="apple-directory-list">
-                {orderedCategories.map((category) => {
-                  const count = products.filter(
-                    (item) => resolveCategoryId(item.categoryId) === category.id,
-                  ).length;
-                  return (
-                    <li key={category.id}>
-                      <Link href={`/categories/${category.slug}`}>
-                        <span>{category.name[locale]}</span>
-                        <span className="tabular">{count}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div className="apple-directory-col">
-              <div className="apple-directory-head">
-                <h3>
-                  {locale === "zh" ? "品牌分组与总库" : "Brands, Policy & Catalog"}
-                </h3>
-                <Link href="/brands">
-                  {brandDirectoryEntries.length}{" "}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-              <ul className="apple-directory-list">
-                <li>
-                  <Link href="/brands#classic">
-                    <span>{tr(locale, "Classics")}</span>
-                    <span className="tabular">{classicBrands.length}</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/brands#emerging">
-                    <span>{tr(locale, "Emerging & Popular")}</span>
-                    <span className="tabular">{emergingBrands.length}</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/brands#traditional-tobacco">
-                    <span>{tr(locale, "Traditional Oral Tobacco")}</span>
-                    <span className="tabular">{traditionalTobaccoBrands.length}</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/countries#regulations">
-                    <span>{tr(locale, "Countries & Policy")}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/products">
-                    <span>{locale === "zh" ? "浏览全部产品规格" : "Full Product Catalog"}</span>
-                    <span className="tabular">{products.length}</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Band 6: 2026–1822 History (Newest Left) & Global Coverage */}
+      {/* Band 5: 2026–1822 History (Newest Left) */}
       <section className="home-section home-timeline-section">
         <div className="container">
           <div className="home-section-head" data-scroll-reveal>
@@ -693,12 +590,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-
-          <p className="home-trends-disclaimer">
-            {locale === "zh"
-              ? "基于公开产品形态、专利文献与监管限值综合研判，不构成企业未公开路线图或健康声明。"
-              : "Synthesized from public product formats, patents, literature, and regulatory caps; not corporate roadmaps or health claims."}
-          </p>
         </div>
       </section>
 

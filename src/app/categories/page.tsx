@@ -19,7 +19,7 @@ export default function CategoriesPage() {
   const { locale } = useLanguage();
   const [tab, setTab] = useState<ViewTab>("all");
 
-  const { categoryStats, activeFormats, reservedFormats, totalProducts } = useMemo(() => {
+  const { categoryStats, allFormats, totalProducts } = useMemo(() => {
     const total = products.length;
     const catStats = orderedCategories.map((cat) => {
       const items = products.filter((p) => resolveCategoryId(p.categoryId) === cat.id);
@@ -28,18 +28,19 @@ export default function CategoriesPage() {
       return { category: cat, count: items.length, families, pct };
     });
 
-    const fmtStats = formats.map((fmt) => {
-      const items = products.filter((p) => resolveFormatId(p.formatId) === fmt.id);
-      const families = groupProductFamilies(items).length;
-      const group = formatGroups.find((g) => g.id === fmt.groupId);
-      const pct = total ? (items.length / total) * 100 : 0;
-      return { format: fmt, group, count: items.length, families, pct };
-    });
+    const fmtStats = formats
+      .map((fmt) => {
+        const items = products.filter((p) => resolveFormatId(p.formatId) === fmt.id);
+        const families = groupProductFamilies(items).length;
+        const group = formatGroups.find((g) => g.id === fmt.groupId);
+        const pct = total ? (items.length / total) * 100 : 0;
+        return { format: fmt, group, count: items.length, families, pct };
+      })
+      .sort((a, b) => b.count - a.count || a.format.name.en.localeCompare(b.format.name.en));
 
     return {
       categoryStats: catStats,
-      activeFormats: fmtStats.filter((f) => f.count > 0).sort((a, b) => b.count - a.count),
-      reservedFormats: fmtStats.filter((f) => f.count === 0),
+      allFormats: fmtStats,
       totalProducts: total,
     };
   }, []);
@@ -53,8 +54,8 @@ export default function CategoriesPage() {
           <h1>{tr(locale, "Classification")}</h1>
           <p className="tax-summary tabular">
             {locale === "zh"
-              ? `${orderedCategories.length} 个产品类别 · ${formats.length} 种物理形态（${activeFormats.length} 种在库 / ${reservedFormats.length} 种预留）· ${totalProducts} 款规格`
-              : `${orderedCategories.length} categories · ${formats.length} physical forms (${activeFormats.length} populated / ${reservedFormats.length} reserved) · ${totalProducts} variants`}
+              ? `${orderedCategories.length} 个产品类别 · ${formats.length} 种物理形态 · ${totalProducts.toLocaleString()} 款规格`
+              : `${orderedCategories.length} categories · ${formats.length} physical forms · ${totalProducts.toLocaleString()} variants`}
           </p>
         </div>
 
@@ -82,16 +83,11 @@ export default function CategoriesPage() {
         </div>
       </div>
 
-      {/* Product Categories — clean subgrid-aligned architectural tiles */}
+      {/* Product Categories */}
       {(tab === "all" || tab === "categories") && (
         <section className="tax-section" aria-labelledby="tax-categories-head">
           <div className="tax-section-head">
             <h2 id="tax-categories-head">{tr(locale, "Product categories")}</h2>
-            <span className="tax-section-note">
-              {locale === "zh"
-                ? "按产品身份与是否含烟叶划分，每条记录归属唯一类别"
-                : "Defined by product identity and tobacco content; one category per SKU"}
-            </span>
           </div>
 
           <div className="tax-cat-grid">
@@ -107,7 +103,7 @@ export default function CategoriesPage() {
                   </span>
                   <span className="tax-cat-count tabular">
                     <strong>{count}</strong>
-                    <small>{pct >= 1 ? `${pct.toFixed(1)}%` : `${pct.toFixed(1)}%`}</small>
+                    <small>{pct.toFixed(1)}%</small>
                   </span>
                 </div>
 
@@ -118,7 +114,7 @@ export default function CategoriesPage() {
                   <div className="tax-share-track" aria-hidden="true">
                     <div
                       className="tax-share-fill"
-                      style={{ inlineSize: `${Math.max(pct, 2)}%` }}
+                      style={{ inlineSize: `${count > 0 ? Math.max(pct, 2) : 0}%` }}
                     />
                   </div>
                   <span className="tax-cat-meta tabular">
@@ -132,16 +128,11 @@ export default function CategoriesPage() {
         </section>
       )}
 
-      {/* Physical Forms — tight architectural ledger for populated forms + quiet strip for 0-count reserved slots */}
+      {/* Physical Forms — all 13 unified in one aligned ledger */}
       {(tab === "all" || tab === "formats") && (
         <section className="tax-section" aria-labelledby="tax-formats-head">
           <div className="tax-section-head">
             <h2 id="tax-formats-head">{tr(locale, "Physical forms")}</h2>
-            <span className="tax-section-note">
-              {locale === "zh"
-                ? "与产品类别相互独立；按载体物理结构与成型方式划分"
-                : "Independent from category; classified by physical structure and matrix"}
-            </span>
           </div>
 
           <div className="tax-ledger-wrap">
@@ -156,8 +147,8 @@ export default function CategoriesPage() {
                 </tr>
               </thead>
               <tbody>
-                {activeFormats.map(({ format, group, count, families, pct }) => (
-                  <tr key={format.id}>
+                {allFormats.map(({ format, group, count, families, pct }) => (
+                  <tr key={format.id} className={count === 0 ? "is-zero" : undefined}>
                     <td>
                       <Link href={`/formats/${format.slug}`} className="tax-ledger-link">
                         <strong>{format.name[locale]}</strong>
@@ -173,11 +164,13 @@ export default function CategoriesPage() {
                     <td className="is-num tabular">
                       <div className="tax-bar-cell">
                         <strong>{count}</strong>
-                        <span className="tax-muted">{pct < 0.1 ? "<0.1%" : `${pct.toFixed(1)}%`}</span>
+                        <span className="tax-muted">
+                          {count === 0 ? "0.0%" : pct < 0.1 ? "<0.1%" : `${pct.toFixed(1)}%`}
+                        </span>
                         <div className="tax-share-track is-inline" aria-hidden="true">
                           <div
                             className="tax-share-fill"
-                            style={{ inlineSize: `${Math.max(pct, 1.5)}%` }}
+                            style={{ inlineSize: `${count > 0 ? Math.max(pct, 1.5) : 0}%` }}
                           />
                         </div>
                       </div>
@@ -188,38 +181,9 @@ export default function CategoriesPage() {
             </table>
           </div>
 
-          {reservedFormats.length > 0 && (
-            <div className="tax-reserved-strip">
-              <div className="tax-reserved-head">
-                <strong>
-                  {locale === "zh"
-                    ? `分类体系预留形态（${reservedFormats.length} 种，当前暂无入库记录）`
-                    : `Reserved taxonomy forms (${reservedFormats.length}, 0 records currently)`}
-                </strong>
-                <span>
-                  {locale === "zh"
-                    ? "经检索已确认现实对应类别（如压制嚼烟块 Days Work / Red Man Plug、南亚口腔烟粉 Mishri / Gul 与美国干鼻烟、颗粒 Gutkha、FDA 曾查处的历史软糖 Krave Nic 及历史复方棒棒糖 NicoPop），后续逐条核验单品来源后再入库，不填充占位条目。"
-                    : "Real-world exemplars verified (plugs: Days Work / Red Man Plug; powders: Mishri / Gul / US dry snuff; granule: Gutkha; historical gummy: Krave Nic; historical lollipop: NicoPop); kept at 0 until full SKU-level records are ingested."}
-                </span>
-              </div>
-              <div className="tax-reserved-list">
-                {reservedFormats.map(({ format, group }) => (
-                  <Link
-                    key={format.id}
-                    href={`/formats/${format.slug}`}
-                    className="tax-reserved-pill"
-                  >
-                    <span>{format.name[locale]}</span>
-                    <small>{group?.name[locale]}</small>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
           <div className="tax-cross-link">
             <Link href="/formats" className="section-more-link">
-              {locale === "zh" ? "查看物理形态参数与感官参考指南" : "Open format parameter & sensory guide"}
+              {locale === "zh" ? "物理形态参数与感官参考" : "Format parameter & sensory guide"}
               <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </div>

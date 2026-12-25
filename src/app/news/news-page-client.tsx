@@ -28,11 +28,6 @@ export default function NewsPageClient() {
         <div className="ai-outlook-head rd-head-row">
           <div>
             <h2 id="ai-rd-heading">{tr(locale, "Future R&D trend analysis")}</h2>
-            <p className="ai-outlook-note">
-              {locale === "zh"
-                ? "汇总公开专利、同行评审文献、第三方评测与监管限值的综合研判，不构成企业未公开路线图或健康声明。"
-                : "Synthesized from public patents, peer-reviewed papers, third-party reviews, and regulatory caps; not corporate roadmaps or health claims."}
-            </p>
           </div>
 
           <div
@@ -110,7 +105,6 @@ export default function NewsPageClient() {
                     <td>
                       <strong>{pat.assignee}</strong> · <span>{pat.title}</span>
                       <p>{pat.summary[locale]}</p>
-                      {pat.note && <small className="rd-muted-note">{pat.note[locale]}</small>}
                     </td>
                     <td className="is-num tabular rd-nowrap">{pat.date}</td>
                   </tr>

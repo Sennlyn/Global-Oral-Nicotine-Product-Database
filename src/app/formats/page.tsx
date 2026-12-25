@@ -65,7 +65,6 @@ export default function FormatsPage() {
       />
       <div className="page-heading">
         <h1>{tr(locale, "Physical forms")}</h1>
-        <p>{tr(locale, "Product categories and physical forms are tracked as independent dimensions.")}</p>
       </div>
 
       <div className="format-groups">

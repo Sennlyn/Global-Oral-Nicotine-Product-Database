@@ -129,7 +129,7 @@ export function HomeCoverageMap({
           </div>
         </div>
 
-        {selectedPolicy ? (
+        {selectedPolicy && (
           <div className={`policy-map-detail is-${selectedPolicy.level}`}>
             <div className="policy-map-detail-head">
               <div>
@@ -156,12 +156,6 @@ export function HomeCoverageMap({
               </div>
             </div>
             <p>{locale === "zh" ? selectedPolicy.noteZh : selectedPolicy.noteEn}</p>
-          </div>
-        ) : (
-          <div className="policy-map-hint">
-            {locale === "zh"
-              ? "点击或悬停着色国家／地区查看法规摘要；浅灰地区暂未收录确切政策依据。"
-              : "Hover or click a colored jurisdiction to view policy notes; light gray entries are not yet recorded."}
           </div>
         )}
 

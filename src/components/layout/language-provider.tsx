@@ -28,6 +28,10 @@ export function LanguageProvider({ initialLocale, children }: { initialLocale: L
         document.title = "全球口含尼古丁产品数据库";
       } else if (locale === "en" && document.title === "全球口含尼古丁产品数据库") {
         document.title = "Global Oral Nicotine Product Database";
+      } else if (locale === "zh" && document.title === "Product directions | GONPD") {
+        document.title = "产品发展方向 | GONPD";
+      } else if (locale === "en" && document.title === "产品发展方向 | GONPD") {
+        document.title = "Product directions | GONPD";
       }
     };
     syncTitle();

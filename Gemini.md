@@ -89,6 +89,7 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 - 中立、事实性语气，中英文一致。**不做健康声明，不说"比吸烟更安全"，无营销语言，无购买/联盟链接。**
 - 所有面向用户的字符串必须同时有 `en` 和 `zh`。专有名词与通行技术缩写可保留原文。
+- **全站界面严禁冗余解释说明**：不得在页面中堆砌元说明、流程解释或防御性免责文字（如“经检索已确认……后续逐条核验……不填充占位条目”“基于公开资料综合研判，不构成……”等）；零记录分类也应直接列在主表格内显示 `0`（不单设说明条或解释段）。仅保留用户要求的页脚网络图片版权声明、一个中国领土及 Natural Earth 地图简化边界声明，以及学术文献资助/COI 标签等客观事实标注。
 - 修改站点界面或元数据时，保证语言切换仍保留当前页面与查询参数。
 
 ## 八、网站视觉风格与整体版式规范（防漂移基线）
@@ -106,16 +107,15 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 3. **全局顶栏与页脚：**
    - **顶栏（`.site-header`）**：吸顶毛玻璃（`backdrop-filter: saturate(180%) blur(20px)`，`min-block-size: 3.375rem`）；左侧 `GONPD.` Logo 组合；中间严格精简为 **5 项导航**（`Brands` / `Categories` / `Countries` / `Updates` / `Products`，品牌与形态优先、产品库后置）；右侧为 `⌘K` 全局搜索（支持品牌直达与产品检索）+ `EN / 中文` 语言切换；移动端收束为抽屉菜单。
    - **页脚（`.site-footer`）**：3 栏链接（`Brands & Catalog` / `Taxonomy` / `Project`）+ 底部科研免责声明 + **网络图片版权声明**（「图片来自网络，仅用于研究展示，侵权必删。」 / `"Product images are sourced from the web for research display only and will be removed upon copyright request."`）+ 版本号。
-4. **首页六段式固定版式（`src/app/page.tsx`，自上而下）：**
+4. **首页五段式固定版式（`src/app/page.tsx`，自上而下）：**
    - **Band 1 — 极简首屏 + 横向产品货架（`.apple-hero`）**：H1 主标题**中英文均不带句号**（`口含尼古丁 全球图鉴` / `Oral Nicotine`），单行数字副标题 + 胶囊搜索框 + `13` 品牌横向缩略图货架（`.apple-product-shelf`，`<=1080px` 转横向滑动）。
    - **Band 2 — 全球四大热门品牌 2-Up 旗舰陈列（`.apple-promo-grid`）**：桌面端 2×2 大圆角展区（`<=820px` 转单列），固定展示全球四大主流品牌 **ZYN**（深墨 `is-dark`）、**VELO**（浅灰 `is-light`）、**on!**（白框 `is-white-frame`）、**Rogue**（浅绿 `is-emerald-wash`）；仅保留品牌名、1 行参数（强度 · 款数 · 形态/已确认起源）、浏览链接与透明抠图大图（浅色卡用柔和 `drop-shadow`，不用 `mix-blend-mode`）。
    - **Band 3 — 精选口含尼古丁品牌（`.home-brands-band`）**：Apple 分段式 Tab（精选 / 经典 / 新兴与新形态 / 医药 NRT，无冗长计数堆砌），精简展示 `8` 款代表品牌卡片 + 右上角「全部品牌」入口。
    - **Band 4 — 深墨粘滞剂型对照展台（`.obsidian-stage-section`）**：`#0A0B0A` 全幅深墨底；移除装饰性小字说明；左侧 `.obsidian-sticky-col` 粘滞聚光框展示大图、4 项核心参数与档案/品牌按钮；右侧 `.obsidian-chapters-col` 为 **14 款全透明抠图标本**（两位补零编号 `01`–`14`），桌面端通过 `IntersectionObserver` 随滚动高亮切换并支持点击切换；`<=920px` 取消粘滞改为 2 列（`<=600px` 1 列）。
-   - **Band 5 — 底部三栏建筑感素雅索引（`.apple-directory-band`）**：浅灰底 3 列紧凑清单，优先展示物理形态与产品类别，传统烟草、历史档案与全部产品库入口后置。
-   - **Band 6 — 未来研发趋势、历史时间轴与全球覆盖（`.home-timeline-section` + `.home-trends-band` + `.home-coverage-band`）**：`2026–1822` **最新在左**横向滚动里程碑轨道（去除类别小标，带按钮与进度条）+ **未来研发趋势分析**（4 大技术方向，复用 `src/data/rd-trends.ts` 证据链接）+ 全球品牌国家分布图与最新 3 条**产品发展方向**动态。
+   - **Band 5 — 历史时间轴、未来研发趋势与全球覆盖（`.home-timeline-section` + `.home-trends-band` + `.home-coverage-band`）**：`2026–1822` **最新在左**横向滚动里程碑轨道（去除类别小标，带按钮与进度条）+ **未来研发趋势分析**（4 大技术方向，复用 `src/data/rd-trends.ts` 证据链接，不加免责说明）+ 全球品牌国家分布图与最新 3 条**产品发展方向**动态。（已移除原三栏素雅目录索引 `.apple-directory-band`。）
 5. **内页排版、占位与图片动效规范：**
 - **`/brands` 品牌总览**：单行统一工具栏（Apple 分段式「全部分类 / 经典品牌 / 新兴热门 / 医药相关 / 传统口含烟草」切换 + 内联搜索 + 剂型下拉）。
-- **`/categories` 分类体系**：顶部统计（6 类 · 13 物理形态 · 1,081 款）+ 即时切换视图（全部总览 / 产品类别 / 物理形态）+ 3×2 类别卡片（含占比进度条）+ 8 种在库形态对齐账本表格 + 5 种 0 记录预留形态真实实例说明。
+- **`/categories` 分类体系**：顶部统计（6 类 · 13 物理形态 · 1,081 款）+ 即时切换视图（全部总览 / 产品类别 / 物理形态）+ 3×2 类别卡片（含占比进度条）+ **13 种物理形态统一对齐账本表格**（含 5 种 0 记录形态直接列示为 `0 / 0.0%`，不单设预留说明条或解释文字）。
 - **`/countries` 国家与法规专项**：全球 NGP 法规着色版图（绿=允许售卖/受规管、黄=受管控/路径受限、红=明令禁止、灰=暂未收录，点击查看详情并遵循**一个中国原则**：`TWN` 归并 `CHN` 统一归属标注，港澳台监管规定分列于中国条目；争议实体不单独标为独立国家，底部如实声明 Natural Earth 110m 简化边界局限）+ 区域分段筛选 + 国家卡片 + `#regulations` 法规专项。
 - **`/news` 产品发展方向**：剔除全部监管与执法内容，专注口含 NGP 袋膜材质、生物陶瓷／燕麦基质、口溶珠／口融片／超薄口含膜、容器结构与产能演进（已更新至 2026-12），并设 `趋势研判 / 核心专利 (10) / 同行文献 (8) / 第三方评测 (7)` 四栏即时证据视图（显式标注独立学术与企业资助/COI 披露）。
    - **`/products` 目录与详情页**：全站下拉框统一采用 Apple 风格 `CustomSelect`（禁用原生系统弹窗）；**禁用全站线性平滑滚动**（`scroll-behavior: auto`），能通过切换面板解决的一律原地切换。详情页 `/products/[slug]`：标题右侧并置同口味规格切换 + 居中加粗聚焦分段 Tab 栏（`标称参数` → `实测参数`（暂示 `保密内容`）→ `结构与定位` → `文献参考`（按需）→ `市场与来源`），各板块使用清晰温和背景区分；`本站记录编号` 采用 `formatSiteRecordId()`，具备真实 `launchDate` 时加 `YYYYMMDD-` 前缀，无确切上市日期不伪造；物理形态工程示意采用双视图（俯视 + 侧视剖面）并标注公开参考尺寸；雷达图支持 6 维定量指标并显式列出缺录维度。
@@ -160,6 +160,7 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 ## 当前状态
 
+- **2026-12-25（V3.10.0 精简修订：移除首页三栏目录、合并 13 种形态至统一表格、全站去解释说明，分支 `gemini/v310-trends-taxonomy-2026-12-25`）：** 应评审意见移除首页原 Band 5 `.apple-directory-band`（首页更新为五段式）；`/categories` 移除独立预留说明条及副标题解释，将 5 种 0 记录物理形态直接并入上方统一账本表格（并补上 `1,081` 千分位逗号）；全站清除同类元解释与免责说明（首页/动态页趋势研判说明、`/formats` 副标题说明、专利表注释、`HomeCoverageMap` 操作提示、详情页圆点说明与无实验数据长句说明），同步写入 `Gemini.md` 内容与版式规范；同时修复中文模式下 `/news/` 页面 `<title>` 同步。
 - **2026-12-25（V3.10.0 未来研发趋势、分类体系重排核对、剂量标签澄清与专利/文献/评测补源，分支 `gemini/v310-trends-taxonomy-2026-12-25`）：** 首页在「全球分布与近期动态」前新增「未来研发趋势分析」板块（4 大技术方向复用 `src/data/rd-trends.ts` 证据链接）；重构 `/categories` 为即时视图切换（全部总览 / 产品类别 / 物理形态）、3×2 类别占比卡片、8 种在库形态对齐账本表格及 5 种 0 记录预留形态真实实例栏；经三路 Swarm 核对修正 `Perlz` 7 款口溶珠从 `other-oral-nicotine` 迁入 `nicotine-lozenges-solids`（现 `40` / `4`）并为 `oral-smokeless-tobacco.typicalFormats` 补入 `bead-pellet`；全站澄清「单袋/单份尼古丁、尼古丁浓度、单袋/单份净重（含基质）、整罐/整包尼古丁总量」表述，修复 `catalog.ts` 76 条重复重量行与 `PhysicalFormSchematic` 对 ZYN `28 × 14 × 4.5 mm` 实录尺寸的解析回退；`/news` 增设 `趋势研判 / 核心专利 (10) / 同行文献 (8) / 第三方评测 (7)` 四栏即时证据视图（文献逐篇披露独立学术与企业 COI/资助，排除了预印本 `PMID 42800921` 并纠偏 3 项专利申请人归属错误）；详情见 `scripts/research/v310-taxonomy-patents-literature-2026-12-25.md`，版本号升至 `3.10.0`。
 - **2026-12-25（V3.9.0 全球法规版图、聚焦 Tab 详情页、CustomSelect 与去「待核实」，分支 `gemini/product-detail-v38-2026-12-25`）：** 完整响应 12 项批注：全站移除「待核实 / Pending verification」UI 状态与筛选表述（保留底层真实性规则）；新建 `src/components/ui/custom-select.tsx` 替换全站 7 处原生 `<select>`；全局关闭线性平滑滚动（`scroll-behavior: auto`）；`/products/[slug]` 改为标题右侧并置规格切换、支持 `galleryImages` 多视角预留与紧凑速览补齐右栏空白、居中加粗聚焦分段 Tab 栏即时切换面板（新增「实测参数」显示「保密内容」，各板块区分柔和背景底色）、`本站记录编号` 支持 `YYYYMMDD-` 上市日期前缀（全库 1,081 款当前均无确切逐 SKU 上市日期，不伪造）、双视图袋装工程蓝图叠加公开参考长宽高尺寸、雷达图扩展至 6 维并标注缺录维度；`/countries` 升级全球 60 国 NGP 法规着色版图（绿/黄/红/灰 + 可筛选图例 + 点击详情，遵循一个中国原则归并 `TWN→CHN` 并说明 Natural Earth 110m 边界局限，补入 STMA 2026 年第 1 号公告及香港/台湾地区规定）；`/news` 新增 6 条 2026 产品与工艺动态（KT&G×LOOP、VELO WRKS 双仓罐、ZYN BEYOND、PMI 奥罗拉工厂、Al Fakher、VELO Shift）；详情见 `scripts/research/v390-global-map-tabs-and-polish-2026-12-25.md`，版本号升至 `3.9.0`。
 - **2026-12-25（V3.8.0 产品详情页版式重构与三层证据隔离，分支 `gemini/product-detail-v38-2026-12-25`）：** 推倒重构 `/products/[slug]` 消除套框堆砌、不均留白与测试数据归属混淆：均衡 1:1 双栏首屏（移除眉标、浮动 ID 与胶囊堆砌，改用上下细线 4 项核心指标 + 同口味规格切换）、新增粘滞章节导航 `.pd-toc`、`#specs` 标称参数置顶（4 组 Apple Tech Specs 横向分组 + `Record ID` 全宽行 + 无嵌套框行内计量核验条）、`#atlas` 固定等高 `.pd-visual-well`（`248px`）+ 通用 `pH` 解离计算器默认折叠；`#studies` 严格区分翠绿「本品实测」（仅 3 款 `historicalMeasurements`）与暖石「非本品 · 文献参考」（顶置当前查看 vs 受测样本对照条、标注 `Volt`/`Dryft` 库外样本、修复 `pKa = 8.02` 一致性），无实测数据产品隐藏 `#studies`；详情见 `scripts/research/v380-product-detail-redesign-2026-12-25.md`，版本号升至 `3.8.0`（待用户确认后合并推送 `main`）。

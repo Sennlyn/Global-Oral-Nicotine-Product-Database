@@ -548,17 +548,9 @@ export function ProductDetail({ product }: { product: Product }) {
 
               <MassDoseAccountingBar product={product} locale={locale} />
 
-              {(nicotine?.brandScale || calculation) && (
+              {calculation && (
                 <div className="pd-footnotes">
-                  {nicotine?.brandScale && (
-                    <p>
-                      {tr(
-                        locale,
-                        "Visual scales (dots/stars/bars) reflect this brand's internal nomenclature only and are not comparable across brands.",
-                      )}
-                    </p>
-                  )}
-                  {calculation && <p>{calculation}</p>}
+                  <p>{calculation}</p>
                 </div>
               )}
             </section>
@@ -857,14 +849,6 @@ export function ProductDetail({ product }: { product: Product }) {
                         <p key={idx}>{note}</p>
                       ))}
                     </div>
-                  )}
-
-                  {!hasLabData && (
-                    <p className="pd-lab-absence-note">
-                      {locale === "zh"
-                        ? "当前库内未收录本品或同品牌的同行评审实验室实测数据；本页不借用其他品牌实验曲线。"
-                        : "No peer-reviewed lab measurements are linked to this SKU or brand; no external brand curves are substituted."}
-                    </p>
                   )}
                 </div>
 
