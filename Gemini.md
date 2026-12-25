@@ -18,7 +18,7 @@
 
 - 线上站点：https://sennlyn.github.io/Global-Oral-Nicotine-Product-Database/
 - 仓库：https://github.com/Sennlyn/Global-Oral-Nicotine-Product-Database（账号 `Sennlyn`）
-- 当前版本：**3.7.0**，1,081 个产品变体 / 72 个品牌（637 个系列，1,018 款已配本地压缩精确变体实拍图；2026-12-22 完成品牌页左侧粘滞筛选栏重构、产品页严格隔离非本品实验曲线并上线定制物理形态工程示意 SVG、品类分位雷达图、质量计量核验条、同口味强度阶梯/品牌风味分布及交互式 pH 理论解离工具）
+- 当前版本：**3.8.0**，1,081 个产品变体 / 72 个品牌（637 个系列，1,018 款已配本地压缩精确变体实拍图；2026-12-25 重构 `/products/[slug]` 为统一 4px 节律的 Apple Tech Specs 详情页，并实现本品标称 / 本品实测 / 非本品文献参考 / 通用原理工具的严格三层视觉隔离）
 - 它是**信息资源，不是商店**；价值在于准确、可追溯、中立，不在记录数量。
 
 **收录范围：** 尼古丁袋、尼古丁口含膜、尼古丁口香糖与糖果、含片/片剂等固体形态、口含烟草（snus、湿鼻烟、咀嚼烟等）、其他口含尼古丁产品。
@@ -158,6 +158,7 @@ node scripts/audit-country-classification.cjs  # 品牌国家聚合与亚洲记�
 
 ## 当前状态
 
+- **2026-12-25（V3.8.0 产品详情页版式重构与三层证据隔离，分支 `gemini/product-detail-v38-2026-12-25`）：** 推倒重构 `/products/[slug]` 消除套框堆砌、不均留白与测试数据归属混淆：均衡 1:1 双栏首屏（移除眉标、浮动 ID 与胶囊堆砌，改用上下细线 4 项核心指标 + 同口味规格切换）、新增粘滞章节导航 `.pd-toc`、`#specs` 标称参数置顶（4 组 Apple Tech Specs 横向分组 + `Record ID` 全宽行 + 无嵌套框行内计量核验条）、`#atlas` 固定等高 `.pd-visual-well`（`248px`）+ 通用 `pH` 解离计算器默认折叠；`#studies` 严格区分翠绿「本品实测」（仅 3 款 `historicalMeasurements`）与暖石「非本品 · 文献参考」（顶置当前查看 vs 受测样本对照条、标注 `Volt`/`Dryft` 库外样本、修复 `pKa = 8.02` 一致性），无实测数据产品隐藏 `#studies`；详情见 `scripts/research/v380-product-detail-redesign-2026-12-25.md`，版本号升至 `3.8.0`（待用户确认后合并推送 `main`）。
 - **2026-12-22（V3.7.0 品牌页粘滞侧栏与产品工程图谱重构）：** 重构 `/brands/[slug]` 为 Apple Store 式左侧粘滞筛选栏（实时口味搜索、风味大类、系列、剂型、强度分级、仅看实拍、支持 `?flavor=` 直达）+ 右侧无套框 `ProductFamilyCard` 网格（维持同口味 mg 聚合不变，移动端自动折叠）；彻底落实 `/products/[slug]` 测试数据严格隔离——仅对有实测文献的品牌（`Zyn`/`on!`/`Rogue`/`Velo`/`Volt`/`Dryft`/`Loop` 或含 `historicalMeasurements` 单品）将真实实验区前置展示，`PMC13454924` 感官评价图仅限 `ZYN` 展示，无实测产品不再借用任何他牌曲线；全站产品统一上线五大真实参数衍生视觉模块（定制物理形态剖面示意 SVG、5 维品类百分位雷达图、单份质量/整包计量核验条、同口味强度阶梯 + 品牌风味分布双向联动、明确标注非本品实测的 `25°C/37°C` 交互式 Henderson–Hasselbalch 解离工具）；详情见 `scripts/research/v370-brand-sidebar-and-engineering-atlas-2026-12-22.md`，版本号升至 `3.7.0`。
 - **2026-12-22（V3.6.0 孟买记录清理、五类统一、AI 趋势与论文风详情页）：** 删除 2019 孟买监测采样数据集（`39` 品牌 / `40` 产品行，总库现为 `72` 品牌 / `1,081` 变体 / `637` 系列，匹配实拍率提升至 `94.2%`，保留印度法规条目）；全站品牌分组统一为「全部分类 / 经典品牌 / 新兴热门 / 医药相关 / 传统口含烟草」（取消单独“停售/历史档案” Tab，单品详情保留真实生命周期字段）；`/countries` 更名为「国家与政策」；`/news` 新增标注 AI 综合研判说明的「AI 研发趋势分析」；重构 `/products/[slug]` 为科研论文风（定量指标条、表 1 标称参数、图 1 同类剂量分布、图 2 `PMC12864968` 一级溶出动力学曲线、图 3 Henderson–Hasselbalch pH–游离态曲线与实测散点、表 2 理化对照与图 4 `PMC13454924` 感官评价），严格区分同品牌文献参考与单品实测；详情见 `scripts/research/v360-monograph-and-taxonomy-2026-12-22.md`，版本号升至 `3.6.0`。
 - **2026-12-22（V3.5.0 信息架构、UI 降噪与法规/动态拆分）：** 顶栏与首页索引调整为**品牌与形态优先、产品库后置**（`Brands / Categories / Countries / Updates / Products`）；清除全站 AI 感小字眉标与类别角标（含深墨展台计数标、时间轴分类标、`NewsGrid` 全大写标签与 `/news` 副标题）；首页 Band 3 精简为 `8` 张卡片的经典/新兴/新形态分段 Tab 展区，Band 6 时间轴改为 **`2026–1822` 最新在左**；重构 `/brands` 为单行统一分段栏 + 内联搜索/下拉，并将孟买 2019 采样索引改造为可折叠 Apple 档案表格；新增 `src/data/country-regulations.ts`，在 `/countries` 与 `/countries/[slug]` 建设 **NGP 法规专项**（覆盖 11 国 + 欧盟税收共识）并接收自 `/news` 迁出的全部 9 条监管动态；`/news` 专注产品发展方向（`on! PLUS`、`ZYN Melts`、`KLAR SERATEK®`、`PERLZ`、`ZAR AirPouch`、`NOAT`、`Nic Nac`、`VELO Plus`）；详情见 `scripts/research/v350-redesign-and-regulations-2026-12-22.md`，版本号升至 `3.5.0`。

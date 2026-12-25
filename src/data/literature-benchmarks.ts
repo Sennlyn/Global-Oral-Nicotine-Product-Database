@@ -8,6 +8,8 @@ export interface DissolutionRecord {
   brandId: string;
   brandLabel: string;
   testedProduct: string;
+  inCatalog: boolean;
+  matchKeywords: string[];
   weightG: number;
   weightSd: number;
   labelledMg: number;
@@ -48,6 +50,8 @@ export const DISSOLUTION_BENCHMARKS: DissolutionRecord[] = [
     brandId: "zyn",
     brandLabel: "Zyn",
     testedProduct: "Zyn Cool Mint 6 mg",
+    inCatalog: true,
+    matchKeywords: ["cool mint", "6"],
     weightG: 0.38,
     weightSd: 0.002,
     labelledMg: 6,
@@ -74,6 +78,8 @@ export const DISSOLUTION_BENCHMARKS: DissolutionRecord[] = [
     brandId: "on",
     brandLabel: "on!",
     testedProduct: "on! Mint 8 mg",
+    inCatalog: true,
+    matchKeywords: ["mint", "8"],
     weightG: 0.25,
     weightSd: 0.009,
     labelledMg: 8,
@@ -98,6 +104,8 @@ export const DISSOLUTION_BENCHMARKS: DissolutionRecord[] = [
     brandId: "rogue",
     brandLabel: "Rogue",
     testedProduct: "Rogue Spearmint 6 mg",
+    inCatalog: true,
+    matchKeywords: ["spearmint", "6"],
     weightG: 0.69,
     weightSd: 0.043,
     labelledMg: 6,
@@ -124,6 +132,8 @@ export const DISSOLUTION_BENCHMARKS: DissolutionRecord[] = [
     brandId: "velo",
     brandLabel: "Velo",
     testedProduct: "Velo Spearmint 7 mg",
+    inCatalog: true,
+    matchKeywords: ["spearmint", "7"],
     weightG: 0.33,
     weightSd: 0.043,
     labelledMg: 7,
@@ -150,6 +160,8 @@ export const DISSOLUTION_BENCHMARKS: DissolutionRecord[] = [
     brandId: "volt",
     brandLabel: "Volt",
     testedProduct: "Volt Spearmint Breeze 8.3 mg",
+    inCatalog: false,
+    matchKeywords: ["spearmint breeze", "8.3"],
     weightG: 0.64,
     weightSd: 0.022,
     labelledMg: 8.3,
@@ -176,6 +188,8 @@ export const DISSOLUTION_BENCHMARKS: DissolutionRecord[] = [
     brandId: "dryft",
     brandLabel: "Dryft",
     testedProduct: "Dryft Spearmint 7 mg",
+    inCatalog: false,
+    matchKeywords: ["spearmint", "7"],
     weightG: 0.37,
     weightSd: 0.015,
     labelledMg: 7,
@@ -202,6 +216,8 @@ export const DISSOLUTION_BENCHMARKS: DissolutionRecord[] = [
     brandId: "loop",
     brandLabel: "Loop",
     testedProduct: "Loop Mint Mania 9.4 mg",
+    inCatalog: true,
+    matchKeywords: ["mint mania", "9.4"],
     weightG: 0.6,
     weightSd: 0.024,
     labelledMg: 9.4,
@@ -291,9 +307,39 @@ export function matchDissolutionBenchmark(product: Product): DissolutionRecord |
   return DISSOLUTION_BENCHMARKS.find((item) => item.brandId === product.brandId);
 }
 
+/** Distinguishes a close flavor+strength literature match (still different batch/lot) from another SKU of the same brand. */
+export function dissolutionMatchRelation(
+  product: Product,
+  benchmark: DissolutionRecord,
+): "same-flavor-strength" | "same-brand-other-sku" {
+  const name = product.productName.toLowerCase();
+  const [flavorToken, strengthToken] = benchmark.matchKeywords;
+  const strengthVal =
+    product.nicotine?.nicotineStrengthMg ?? product.nicotine?.nicotinePerUnit;
+  const strengthMatch =
+    strengthVal !== undefined
+      ? Math.abs(strengthVal - Number(strengthToken)) < 0.05
+      : name.includes(strengthToken);
+  return name.includes(flavorToken) && strengthMatch
+    ? "same-flavor-strength"
+    : "same-brand-other-sku";
+}
+
 /** ZYN-only sensory/WS-3 literature study guard — never render on non-ZYN brands. */
 export function hasSensoryStudyMatch(product: Product): boolean {
   return product.brandId === "zyn";
+}
+
+/** Checks whether the viewed ZYN SKU is one of the exact US flavors (Chill/Smooth/Classic/Original, 3 or 6 mg) tested in PMC13454924. */
+export function sensoryMatchRelation(
+  product: Product,
+): "tested-line-batch-diff" | "other-zyn-line" {
+  const name = product.productName.toLowerCase();
+  const isTestedFlavor = /\b(chill|smooth|classic|original)\b/.test(name);
+  const strengthVal =
+    product.nicotine?.nicotineStrengthMg ?? product.nicotine?.nicotinePerUnit;
+  const isTestedDose = strengthVal === 3 || strengthVal === 6;
+  return isTestedFlavor && isTestedDose ? "tested-line-batch-diff" : "other-zyn-line";
 }
 
 /** Henderson–Hasselbalch theoretical unprotonated free-base fraction for nicotine (pKa 8.02 at 25°C, 7.81 at 37°C). */

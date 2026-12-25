@@ -1,6 +1,6 @@
 # Global Oral Nicotine Product Database / 全球口含尼古丁产品数据库
 
-V3.7.0 is a source-linked research website organizing 72 oral nicotine and oral smokeless tobacco brands (1,081 product variants across 637 families) with Apple Store-style brand flavor sidebars, strict lab-data isolation on product monographs, bespoke engineering schematics, percentile radar charts, and interactive chemistry tools. This is not an e-commerce site.
+V3.8.0 is a source-linked research website organizing 72 oral nicotine and oral smokeless tobacco brands (1,081 product variants across 637 families) with Apple Store-style brand flavor sidebars, redesigned hairline-structured product specification sheets with strict three-tier evidence provenance (nominal SKU specs, exact-SKU historical measurements, and visually isolated brand-level study references), bespoke engineering schematics, percentile radar charts, and collapsible chemistry principle tools. This is not an e-commerce site.
 
 ## Stack
 

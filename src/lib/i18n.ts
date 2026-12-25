@@ -595,7 +595,7 @@ const zh: Record<string, string> = {
   "Swedish Snus": "瑞典传统口含烟（Snus）",
   "Product images are sourced from the web for research display only and will be removed upon copyright request.":
     "图片来自网络，仅用于研究展示，侵权必删。",
-  "Version 3.7.0": "版本 3.7.0",
+  "Version 3.8.0": "版本 3.8.0",
   "Version 3.6.0": "版本 3.6.0",
   "Version 3.5.0": "版本 3.5.0",
   "All Categories": "全部分类",
