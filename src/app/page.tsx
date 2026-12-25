@@ -221,10 +221,9 @@ export default function Home() {
   const scrollHistory = (direction: number) => {
     const track = timelineRef.current;
     if (!track) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.scrollBy({
       left: direction * track.clientWidth * 0.85,
-      behavior: reduced ? "instant" : "smooth",
+      behavior: "auto",
     });
   };
 

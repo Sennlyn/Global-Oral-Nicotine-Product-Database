@@ -235,25 +235,29 @@ export const countryRegulations: CountryRegulationProfile[] = [
     status: "monopoly-restricted",
     statusLabel: t("State monopoly", "烟草专卖管制"),
     authority: t(
-      "State Tobacco Monopoly Administration (STMA)",
-      "国家烟草专卖局（STMA）",
+      "STMA (Mainland) · TACO / DoH (Hong Kong SAR) · Health Dept. (Taiwan region)",
+      "国家烟草专卖局（大陆）· 卫生署控烟酒办（中国香港）· 卫生主管部门（中国台湾地区）",
     ),
     framework: t(
-      "Tobacco Monopoly framework covering smokeless & pouch products",
-      "无烟烟草与尼古丁袋纳入烟草专卖监管体系",
+      "STMA Announcement No. 1 (2026); HK Cap. 371 / Cap. 138; Taiwan region Tobacco Hazards Prevention Act",
+      "2026 年第 1 号公告（大陆）；香港《吸烟（公众卫生）条例》及《药剂业及毒药条例》；台湾地区《烟害防制法》",
     ),
     keyRules: t(
-      "No unlicensed sales · Online sales banned · Strict entry",
-      "禁止无证产销 · 禁网上销售 · 严格市场准入",
+      "Mainland: monopoly, no unlicensed/online sale · HK: ASP/Part 1 ban · Taiwan region: unapproved/import ban",
+      "大陆：纳入专卖，禁无证产销与网售 · 中国香港：严管毒药/公众场所禁管有 · 中国台湾地区：未获批禁售",
     ),
     summary: t(
-      "Policy tracking reports that China's State Tobacco Monopoly Administration incorporated nicotine pouches, snus, and other smokeless nicotine products under state tobacco monopoly oversight. Unlicensed domestic production, distribution, and online retail are prohibited, and commercial entry remains tightly restricted.",
-      "行业政策监测显示，国家烟草专卖局已将尼古丁袋、snus 等无烟尼古丁与烟草制品纳入烟草专卖监管范畴，严禁无证生产、流通与线上销售，国内市场准入受到严格限制（原始公告细则待逐条对照核实）。",
+      "Mainland China: STMA Announcement No. 1 (Jan 2026) explicitly brought nicotine pouches, strips, and patches under state tobacco monopoly oversight; unlicensed production, distribution, and online retail are prohibited. Hong Kong SAR: alternative smoking products and unauthorized nicotine items fall under Part 1 Poisons and Cap. 371 restrictions (public possession/use ban effective April 30, 2026). Taiwan region: unapproved oral nicotine products face zero-tolerance import and sales prohibitions under the Tobacco Hazards Prevention Act.",
+      "中国大陆：国家烟草专卖局 2026 年 1 月发布第 1 号公告，将尼古丁袋、贴片等明确纳入烟草专卖监管，严禁无证产销及线上销售。中国香港特别行政区：依《药剂业及毒药条例》（第 1 部毒药）及《吸烟（公众卫生）条例》严管（2026 年 4 月 30 日起禁止在公众场所管有/使用另类吸烟产品）。中国台湾地区：依《烟害防制法》未获批产品禁止制造、进口与销售并强化边境执法。",
     ),
     sources: [
       {
-        label: "The Continuum of Risk (2026)",
+        label: "The Continuum of Risk (STMA 2026)",
         url: "https://www.thecontinuumofrisk.com/2026/02/china-state-tobacco-monopoly-administration-expands-oversight-to-nicotine-pouches-and-smokeless-products/",
+      },
+      {
+        label: "Hong Kong Gov (Cap. 371)",
+        url: "https://www.info.gov.hk/gia/general/202509/11/P2025091100516.htm",
       },
     ],
   },
@@ -542,4 +546,120 @@ export function getCountryRegulatoryUpdates(slug: string): RegulatoryUpdate[] {
   return regulatoryUpdates.filter(
     (item) => item.countrySlug === slug || (isEuMember && item.countrySlug === "eu"),
   );
+}
+
+/** Map-level policy classification used for choropleth coloring (green / yellow / red / neutral). */
+export type MapPolicyLevel = "allowed" | "restricted" | "banned";
+
+export interface MapPolicyEntry {
+  iso3: string;
+  level: MapPolicyLevel;
+  nameZh: string;
+  nameEn: string;
+  noteZh: string;
+  noteEn: string;
+  countrySlug?: string;
+}
+
+/** Canonical territory aliases aligning with the One-China principle and avoiding treating disputed entities as sovereign states. */
+export const MAP_TERRITORY_ALIAS: Record<string, string> = {
+  TWN: "CHN",
+  KOS: "SRB",
+  CYN: "CYP",
+  SOL: "SOM",
+};
+
+export const MAP_POLICY_META: Record<MapPolicyLevel, { zh: string; en: string; color: string }> = {
+  allowed: { zh: "允许售卖（受规管）", en: "Permitted / regulated", color: "#2f855a" },
+  restricted: { zh: "受管控 / 路径受限", en: "Restricted / controlled", color: "#d69e2e" },
+  banned: { zh: "明令禁止销售", en: "Prohibited", color: "#c53030" },
+};
+
+/**
+ * Documented global oral NGP / nicotine pouch policy map entries.
+ * Unknown jurisdictions intentionally remain omitted (neutral gray) rather than inferred.
+ */
+export const GLOBAL_MAP_POLICIES: MapPolicyEntry[] = [
+  // ALLOWED / REGULATED LEGAL (GREEN)
+  { iso3: "SWE", level: "allowed", countrySlug: "sweden", nameZh: "瑞典", nameEn: "Sweden", noteZh: "无烟草尼古丁袋合法受规管（SFS 2022:1257），享有欧盟 snus 豁免。", noteEn: "Legal and regulated under SFS 2022:1257; EU snus exemption." },
+  { iso3: "GBR", level: "allowed", countrySlug: "united-kingdom", nameZh: "英国", nameEn: "United Kingdom", noteZh: "面向成年人合法销售；2026 年 10 月起严禁向未满 18 岁销售及免费派样。", noteEn: "Adult sale permitted; under-18 & free-sample ban effective Oct 2026." },
+  { iso3: "USA", level: "allowed", countrySlug: "united-states", nameZh: "美国", nameEn: "United States", noteZh: "PMTA / MRTP 逐 SKU 许可制，列名 ZYN、on!、Velo Mini 等获准上市。", noteEn: "SKU-level FDA PMTA/MRTP authorization pathway." },
+  { iso3: "DNK", level: "allowed", countrySlug: "denmark", nameZh: "丹麦", nameEn: "Denmark", noteZh: "合法受规管；上限 9 mg/袋，仅限烟草/薄荷味，强制素面包装。", noteEn: "Legal with 9 mg/pouch cap, tobacco/mint only, plain packaging." },
+  { iso3: "POL", level: "allowed", countrySlug: "poland", nameZh: "波兰", nameEn: "Poland", noteZh: "合法受规管并征消费税（上限 20 mg/g，需贴税标）。", noteEn: "Legal and excised (20 mg/g cap, tax stamps required)." },
+  { iso3: "SAU", level: "allowed", countrySlug: "saudi-arabia", nameZh: "沙特阿拉伯", nameEn: "Saudi Arabia", noteZh: "18+ 成人合法销售并征消费税；本土生产 DZRT。", noteEn: "Legal for adults (18+) with excise tax; local DZRT production." },
+  { iso3: "ARE", level: "allowed", nameZh: "阿联酋", nameEn: "United Arab Emirates", noteZh: "符合国家标准（UAE.S 5061:2025）完成注册认证后可合法进口销售。", noteEn: "Legal when registered/certified under UAE.S 5061:2025." },
+  { iso3: "CHE", level: "allowed", nameZh: "瑞士", nameEn: "Switzerland", noteZh: "不受欧盟禁令约束，作为非烟草口含制品合法向成人销售。", noteEn: "Permitted as adult non-tobacco oral consumer products." },
+  { iso3: "CZE", level: "allowed", nameZh: "捷克", nameEn: "Czechia", noteZh: "合法受规管并征收消费税，18+ 年龄限制。", noteEn: "Regulated legal framework with excise tax and 18+ limit." },
+  { iso3: "SVK", level: "allowed", nameZh: "斯洛伐克", nameEn: "Slovakia", noteZh: "按无烟草尼古丁替代品国家法案受规管销售（18+）。", noteEn: "Regulated under national tobacco-free nicotine act (18+)." },
+  { iso3: "ROU", level: "allowed", nameZh: "罗马尼亚", nameEn: "Romania", noteZh: "面向成年人受规管销售。", noteEn: "Adult sale permitted under regulated national rules." },
+  { iso3: "HUN", level: "allowed", nameZh: "匈牙利", nameEn: "Hungary", noteZh: "允许合规实体零售与欧盟合规渠道销售。", noteEn: "Permitted with restrictions via retail and compliant EU channels." },
+  { iso3: "HRV", level: "allowed", nameZh: "克罗地亚", nameEn: "Croatia", noteZh: "允许面向成年人受规管销售。", noteEn: "Adult retail permitted under Ministry of Health oversight." },
+  { iso3: "EST", level: "allowed", nameZh: "爱沙尼亚", nameEn: "Estonia", noteZh: "18+ 成人合法销售。", noteEn: "Legal for adults (18+)." },
+  { iso3: "LTU", level: "allowed", nameZh: "立陶宛", nameEn: "Lithuania", noteZh: "受一般消费品安全框架规管，面向成人销售。", noteEn: "Permitted under general consumer safety framework." },
+  { iso3: "BGR", level: "allowed", nameZh: "保加利亚", nameEn: "Bulgaria", noteZh: "按国家卫生指导规范受规管销售。", noteEn: "Regulated adult sale." },
+  { iso3: "IRL", level: "allowed", nameZh: "爱尔兰", nameEn: "Ireland", noteZh: "目前作为一般消费品允许成人销售（专项立法跟进中）。", noteEn: "Sold under general consumer rules pending dedicated law." },
+  { iso3: "GRC", level: "allowed", nameZh: "希腊", nameEn: "Greece", noteZh: "允许受规管成人销售，包装与营销受卫生部门监测。", noteEn: "Permitted under national marketing and packaging guidance." },
+  { iso3: "PRT", level: "allowed", nameZh: "葡萄牙", nameEn: "Portugal", noteZh: "受烟草消费税框架规管销售（12 mg 以下纳入征税）。", noteEn: "Regulated and subject to excise duty framework." },
+  { iso3: "ITA", level: "allowed", nameZh: "意大利", nameEn: "Italy", noteZh: "允许经授权零售网点销售并征收消费税。", noteEn: "Authorized outlet sale with excise taxation." },
+  { iso3: "UKR", level: "allowed", nameZh: "乌克兰", nameEn: "Ukraine", noteZh: "面向成年人合法销售。", noteEn: "Permitted for adult commercial sale." },
+  { iso3: "ZAF", level: "allowed", nameZh: "南非", nameEn: "South Africa", noteZh: "参照烟草控制法执行警示语及年龄限制，允许成人销售。", noteEn: "Permitted for adults with tobacco-like warnings/age caps." },
+  { iso3: "PHL", level: "allowed", nameZh: "菲律宾", nameEn: "Philippines", noteZh: "纳入汽化尼古丁及非尼古丁产品相关法规体系规管。", noteEn: "Regulated under vaporized/non-combustible nicotine act." },
+  { iso3: "PAK", level: "allowed", nameZh: "巴基斯坦", nameEn: "Pakistan", noteZh: "目前市场允许合法流通（专项法规持续完善中）。", noteEn: "Commercially available under developing oversight." },
+  { iso3: "IDN", level: "allowed", nameZh: "印度尼西亚", nameEn: "Indonesia", noteZh: "目前主要市场有商业销售（专项分类尚在演进）。", noteEn: "Available commercially; dedicated rules evolving." },
+  { iso3: "MEX", level: "allowed", nameZh: "墨西哥", nameEn: "Mexico", noteZh: "面向成年人可流通销售，受卫生部门持续监测。", noteEn: "Available for adults under health ministry monitoring." },
+  { iso3: "ARG", level: "allowed", nameZh: "阿根廷", nameEn: "Argentina", noteZh: "允许作为成人替代品商业销售。", noteEn: "Available commercially as an adult consumer product." },
+  { iso3: "COL", level: "allowed", nameZh: "哥伦比亚", nameEn: "Colombia", noteZh: "实体零售可售，遵循一般营销限制。", noteEn: "Commercially sold with general marketing limits." },
+  { iso3: "ECU", level: "allowed", nameZh: "厄瓜多尔", nameEn: "Ecuador", noteZh: "商业零售渠道开放流通。", noteEn: "Open commercial retail distribution." },
+  { iso3: "CRI", level: "allowed", nameZh: "哥斯达黎加", nameEn: "Costa Rica", noteZh: "在一般卫生与消费品框架下商业销售。", noteEn: "Sold under general consumer protection rules." },
+  { iso3: "PAN", level: "allowed", nameZh: "巴拿马", nameEn: "Panama", noteZh: "目前有市场流通（区别于当地电子烟禁令）。", noteEn: "Available separately from local e-cigarette restrictions." },
+
+  // RESTRICTED / CONTROLLED / MONOPOLY (YELLOW)
+  {
+    iso3: "CHN",
+    level: "restricted",
+    countrySlug: "china",
+    nameZh: "中国",
+    nameEn: "China",
+    noteZh: "中国大陆：国家烟草专卖局 2026 年第 1 号公告纳入专卖监管，严禁无证产销及网售。中国香港：按第 1 部毒药与另类吸烟产品条例严管（2026 年 4 月起禁公众场所管有/使用）。中国台湾地区：依《烟害防制法》未获批禁售并严查进口。",
+    noteEn: "Mainland China: incorporated into STMA monopoly oversight (Jan 2026); unlicensed/online sales prohibited. Hong Kong SAR: Part 1 Poisons & ASP ban (public possession ban effective Apr 2026). Taiwan region: unapproved/restricted under Tobacco Hazards Prevention Act.",
+  },
+  { iso3: "CAN", level: "restricted", nameZh: "加拿大", nameEn: "Canada", noteZh: "仅限经批准的戒烟 NRT 尼古丁袋（4 mg）在药房柜台后销售。", noteEn: "Restricted strictly to authorized NRT pouches behind pharmacy counters." },
+  { iso3: "AUS", level: "restricted", nameZh: "澳大利亚", nameEn: "Australia", noteZh: "仅限医疗/处方路径（S4），非处方消费型禁止零售与无证进口。", noteEn: "Prescription-only therapeutic pathway; retail sale prohibited." },
+  { iso3: "NZL", level: "restricted", nameZh: "新西兰", nameEn: "New Zealand", noteZh: "境内禁止一般商业零售，仅允许成人有限度个人自用进口。", noteEn: "Domestic retail prohibited; limited personal import permitted." },
+  { iso3: "JPN", level: "restricted", countrySlug: "japan", nameZh: "日本", nameEn: "Japan", noteZh: "含烟草 snus 须经财务省登记核准；无烟草尼古丁袋因药事壁垒受限。", noteEn: "Tobacco snus licensed; tobacco-free pouches face pharma barriers." },
+  { iso3: "KOR", level: "restricted", countrySlug: "south-korea", nameZh: "韩国", nameEn: "South Korea", noteZh: "受烟草定义与药事法双重严格界定，普通零售与网售受限。", noteEn: "Tightly bounded by tobacco and pharmaceutical laws; limited retail." },
+  { iso3: "FIN", level: "restricted", nameZh: "芬兰", nameEn: "Finland", noteZh: "严格受限：上限 16.6 mg/g、口味限烟草/薄荷，须持牌零售并禁跨境网购。", noteEn: "Capped at 16.6 mg/g, tobacco/mint only, licensed retail, no cross-border online." },
+  { iso3: "NOR", level: "restricted", nameZh: "挪威", nameEn: "Norway", noteZh: "传统含烟草 snus 合法；无烟草尼古丁袋未获 2021 审批许可，事实上禁售。", noteEn: "Traditional snus legal; tobacco-free pouches unapproved (de facto ban)." },
+  { iso3: "ESP", level: "restricted", nameZh: "西班牙", nameEn: "Spain", noteZh: "严控新规限值（单袋上限 4 mg、拟限烟草味并禁咖啡因等添加剂）。", noteEn: "Strict cap decree limiting strength/flavors and banning stimulants." },
+  { iso3: "LVA", level: "restricted", nameZh: "拉脱维亚", nameEn: "Latvia", noteZh: "极严限制：上限 4 mg/g，仅允许烟草味。", noteEn: "Strictly capped at 4 mg/g and tobacco flavor only." },
+  { iso3: "SVN", level: "restricted", nameZh: "斯洛文尼亚", nameEn: "Slovenia", noteZh: "销售渠道严格受限，禁止远程/线上销售。", noteEn: "Tight channel controls; online/distance sales banned." },
+  { iso3: "DEU", level: "restricted", nameZh: "德国", nameEn: "Germany", noteZh: "BfR 视为未批准「新资源食品」，境内商业零售受阻，处于监管灰区。", noteEn: "Treated as unapproved novel food; domestic retail blocked." },
+  { iso3: "AUT", level: "restricted", nameZh: "奥地利", nameEn: "Austria", noteZh: "缺乏专项立法，目前处于监管灰区。", noteEn: "Regulatory grey zone without dedicated consumer statute." },
+  { iso3: "MYS", level: "restricted", nameZh: "马来西亚", nameEn: "Malaysia", noteZh: "受地方毒物及烟草法规交叉管辖。", noteEn: "Overlapping poisons and tobacco-control oversight." },
+  { iso3: "CHL", level: "restricted", nameZh: "智利", nameEn: "Chile", noteZh: "参照烟草及药事相邻法规严格限制营销与准入。", noteEn: "Strict marketing/entry controls under health oversight." },
+  { iso3: "PER", level: "restricted", nameZh: "秘鲁", nameEn: "Peru", noteZh: "卫生部门持续评估新型无烟兴奋剂监管框架。", noteEn: "Subject to evolving health ministry oversight." },
+  { iso3: "URY", level: "restricted", nameZh: "乌拉圭", nameEn: "Uruguay", noteZh: "实体零售高度受限（区别于全面禁售电子烟政策）。", noteEn: "Heavily restricted physical retail presence." },
+  { iso3: "ISR", level: "restricted", nameZh: "以色列", nameEn: "Israel", noteZh: "缺乏明确消费级上市许可框架。", noteEn: "Lacks clear retail authorization framework." },
+
+  // BANNED / PROHIBITED (RED)
+  { iso3: "FRA", level: "banned", nameZh: "法国", nameEn: "France", noteZh: "政令全面禁止尼古丁袋进口、销售、转让、获取、持有与使用。", noteEn: "Comprehensive ban covering sale, import, possession, and use." },
+  { iso3: "NLD", level: "banned", nameZh: "荷兰", nameEn: "Netherlands", noteZh: "全面禁止实体及线上零售尼古丁袋。", noteEn: "Physical and online retail sales banned." },
+  { iso3: "BEL", level: "banned", nameZh: "比利时", nameEn: "Belgium", noteZh: "皇家法令全面禁止生产、营销、销售与分销。", noteEn: "Royal decree banning production, marketing, and sale." },
+  { iso3: "RUS", level: "banned", countrySlug: "russia", nameZh: "俄罗斯", nameEn: "Russia", noteZh: "2020 年联邦法第 303-FZ 号修正案明令禁止非烟草口含尼古丁混合物与 snus 批零。", noteEn: "Banned under Federal Law No. 303-FZ (amending 15-FZ)." },
+  { iso3: "SGP", level: "banned", nameZh: "新加坡", nameEn: "Singapore", noteZh: "全面零容忍禁止进口、销售、持有与使用仿烟草制品（含尼古丁袋）。", noteEn: "Total zero-tolerance ban on import, sale, possession, and use." },
+  { iso3: "THA", level: "banned", nameZh: "泰国", nameEn: "Thailand", noteZh: "禁止新型口含尼古丁制品销售与进口。", noteEn: "Prohibited from commercial sale and import." },
+  { iso3: "IND", level: "banned", countrySlug: "india", nameZh: "印度", nameEn: "India", noteZh: "无烟草口含尼古丁袋未获批，严查进口、囤积与网售。", noteEn: "Unapproved; enforcement restricts import, storage, and online sales." },
+  { iso3: "BRA", level: "banned", nameZh: "巴西", nameEn: "Brazil", noteZh: "国家卫生监督局（Anvisa）禁止新型替代烟草与尼古丁制品销售及进口。", noteEn: "Prohibited under Anvisa rules on novel nicotine products." },
+  { iso3: "TUR", level: "banned", nameZh: "土耳其", nameEn: "Turkey", noteZh: "禁止尼古丁袋商业进口与销售。", noteEn: "Commercial import and sale prohibited." },
+  { iso3: "KEN", level: "banned", nameZh: "肯尼亚", nameEn: "Kenya", noteZh: "严禁尼古丁袋进口、分销与销售。", noteEn: "Import, distribution, and sale banned." },
+  { iso3: "EGY", level: "banned", nameZh: "埃及", nameEn: "Egypt", noteZh: "禁止无烟叶尼古丁袋进口与商业分销。", noteEn: "Prohibits import and commercial sale of tobacco-free pouches." },
+];
+
+export const GLOBAL_MAP_POLICY_BY_ISO: Map<string, MapPolicyEntry> = new Map(
+  GLOBAL_MAP_POLICIES.map((entry) => [entry.iso3, entry]),
+);
+
+export function resolveMapPolicy(rawIso3: string): MapPolicyEntry | undefined {
+  const canonical = MAP_TERRITORY_ALIAS[rawIso3] ?? rawIso3;
+  return GLOBAL_MAP_POLICY_BY_ISO.get(canonical);
 }

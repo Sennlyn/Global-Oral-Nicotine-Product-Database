@@ -5,6 +5,7 @@ import { Search, X } from "lucide-react";
 import { BrandCard } from "@/components/brands/brand-card";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { EmptyState } from "@/components/ui/empty-state";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useLanguage } from "@/components/layout/language-provider";
 import {
   BRAND_TIER_LABELS,
@@ -160,18 +161,17 @@ export default function BrandsPage() {
             )}
           </label>
 
-          <select
-            className="brands-format-select"
+          <CustomSelect
+            className="brands-format-custom-select"
+            align="right"
             value={formatFilter}
-            aria-label={tr(locale, "Product format")}
-            onChange={(event) => setFormatFilter(event.target.value as FormatFilter)}
-          >
-            {formatOptions.map((option) => (
-              <option key={option.id} value={option.id}>
-                {option[locale]}
-              </option>
-            ))}
-          </select>
+            ariaLabel={tr(locale, "Product format")}
+            onChange={(val) => setFormatFilter(val as FormatFilter)}
+            options={formatOptions.map((option) => ({
+              value: option.id,
+              label: option[locale],
+            }))}
+          />
         </div>
       </div>
 

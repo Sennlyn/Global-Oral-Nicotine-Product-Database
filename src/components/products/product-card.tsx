@@ -40,7 +40,7 @@ export function ProductCard({
         )}
       </div>
       <div className="product-card-copy">
-        <p className="card-brand">{brand?.name ?? tr(locale, "Pending verification")}</p>
+        <p className="card-brand">{brand?.name ?? product.brandId.toUpperCase()}</p>
         <h3>{product.productName}</h3>
         {hasVariantImage(product) && product.imageCaption && (
           <p className="photo-caption">{product.imageCaption[locale]}</p>

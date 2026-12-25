@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRightLeft, ArrowUpRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { EmptyState } from "@/components/ui/empty-state";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { ProductFamilyCard } from "@/components/products/product-family-card";
 import { ProductSources } from "@/components/products/product-sources";
 import { categories, resolveCategoryId } from "@/data/categories";
@@ -505,20 +506,18 @@ export function BrandDetailClient({ brand }: { brand: Brand }) {
               </p>
 
               <div className="brand-results-actions">
-                <select
-                  className="brands-format-select"
+                <CustomSelect
+                  className="brands-format-custom-select"
+                  align="right"
                   value={sortMode}
-                  aria-label={tr(locale, "Sort")}
-                  onChange={(event) => setSortMode(event.target.value as SortMode)}
-                >
-                  <option value="name">{locale === "zh" ? "按名称排序" : "Sort: Name"}</option>
-                  <option value="strength-asc">
-                    {tr(locale, "Strength: Low to High")}
-                  </option>
-                  <option value="strength-desc">
-                    {tr(locale, "Strength: High to Low")}
-                  </option>
-                </select>
+                  ariaLabel={tr(locale, "Sort")}
+                  onChange={(val) => setSortMode(val as SortMode)}
+                  options={[
+                    { value: "name", label: locale === "zh" ? "按名称排序" : "Sort: Name" },
+                    { value: "strength-asc", label: tr(locale, "Strength: Low to High") },
+                    { value: "strength-desc", label: tr(locale, "Strength: High to Low") },
+                  ]}
+                />
                 <Link href={`/products?brand=${brand.id}`} className="text-link">
                   {tr(locale, "Filter in catalog")}
                   <ArrowUpRight size={14} aria-hidden="true" />

@@ -12,7 +12,7 @@ const text = (en: string, zh: string): Text => ({ en, zh });
 const milestone = (id: string, date: string, kind: MilestoneKind, title: Text, description: Text, source: string, publisher = "Swedish Match"): HomeMilestone => ({
   id, date, dateLabel: text(date, date), kind, title, description, source, publisher,
 });
-export const HOME_UPDATES_CHECKED = "2026-12-22";
+export const HOME_UPDATES_CHECKED = "2026-12-25";
 export const milestoneKinds: Record<MilestoneKind, Text> = {
   brand: text("Brand history", "品牌沿革"),
   format: text("Format & packaging", "形态与包装"),
@@ -110,17 +110,117 @@ export const homeMilestones: HomeMilestone[] = [
 // All regulatory, tax, and PMTA/MRTP notices live in src/data/country-regulations.ts (/countries).
 export const homeNews: HomeNews[] = [
   {
+    id: "ktng-loop-korea-2026",
+    date: "2026-12-04",
+    dateLabel: text("4 December 2026", "2026 年 12 月 4 日"),
+    type: text("MARKET ENTRY", "渠道与出海"),
+    title: text(
+      "KT&G launches Swedish-made LOOP pouches at Incheon Airport",
+      "KT&G 于仁川机场免税店推出瑞典产 LOOP 尼古丁袋",
+    ),
+    description: text(
+      "Following its joint acquisition of Another Snus Factory with Altria, KT&G rolled out LOOP oral nicotine pouches across duty-free counters at Incheon International Airport as part of a broader global expansion plan.",
+      "继与 Altria 联合收购 Another Snus Factory 后，KT&G 将瑞典制造的 LOOP 口含袋引入韩国仁川国际机场免税渠道，加快全球市场布局。",
+    ),
+    source: "https://tobaccoreporter.com/2026/12/04/ktg-launches-loop-pouches-in-south-korea/",
+    publisher: "Tobacco Reporter",
+  },
+  {
+    id: "velo-wrks-dual-can-2026",
+    date: "2026-11-02",
+    dateLabel: text("2 November 2026", "2026 年 11 月 2 日"),
+    type: text("PACKAGING INNOVATION", "容器结构"),
+    title: text(
+      "BAT unveils VELO WRKS dual-compartment, two-flavor can in Sweden",
+      "BAT 在瑞典推出 VELO WRKS 双仓双味罐体结构",
+    ),
+    description: text(
+      "BAT debuted VELO WRKS in Sweden as a concept-testing platform, packing two distinct flavors inside a single split-compartment can (20 slim pouches total at 8 mg nicotine).",
+      "BAT 在瑞典上线 VELO WRKS 概念测试系列，首次采用单罐双仓结构并置两种独立风味（整罐 20 袋细长型，8 mg/袋）。",
+    ),
+    source:
+      "https://tobaccoreporter.com/2026/11/02/bat-launches-dual-flavor-velo-pouches-in-sweden/",
+    publisher: "Tobacco Reporter",
+  },
+  {
+    id: "zyn-beyond-sweden-2026",
+    date: "2026-11",
+    dateLabel: text("November 2026", "2026 年 11 月"),
+    type: text("LIMITED RELEASE", "风味与设计"),
+    title: text(
+      "ZYN BEYOND introduces numbered 9 mg cocktail-inspired series",
+      "ZYN BEYOND 推出编号限量 9 mg 特调风味系列",
+    ),
+    description: text(
+      "Swedish Match rolled out ZYN BEYOND Limited Edition (LTD Drop 001: Cherioni and Orangino, 9 mg) in Sweden, pairing numbered retro-graphic tins with higher-strength fruit-inspired blends.",
+      "Swedish Match 在瑞典推出 ZYN BEYOND 限量系列（LTD Drop 001 含 Cherioni 与 Orangino 两款 9 mg 规格），采用编号包装切入特调风味细分场景。",
+    ),
+    source:
+      "https://www.2firsts.com/news/product--pmis-zyn-launches-beyond-limited-edition-series-in-sweden-with-two-9mg-nicotine-pouches",
+    publisher: "2FIRSTS",
+  },
+  {
+    id: "pmi-aurora-campus-2026",
+    date: "2026-07",
+    dateLabel: text("July 2026", "2026 年 7 月"),
+    type: text("MANUFACTURING", "产能与工艺"),
+    title: text(
+      "PMI opens $1.2B ZYN manufacturing campus in Aurora, Colorado",
+      "PMI 美国奥罗拉 12 亿美元 ZYN 生产基地投产",
+    ),
+    description: text(
+      "PMI U.S. began commercial ZYN production at its 780,000-square-foot greenfield facility in Colorado to expand domestic supply capacity and export output.",
+      "PMI 美国业务部门在科罗拉多州奥罗拉启用 78 万平方英尺新建工厂并启动商业化 ZYN 生产，扩大北美及出口供应能力。",
+    ),
+    source:
+      "https://www.pmi.com/investor-relations/press-releases-and-events/press-releases-overview/press-release-details?newsId=30311",
+    publisher: "PMI",
+  },
+  {
+    id: "al-fakher-pouches-2026",
+    date: "2026",
+    dateLabel: text("2026", "2026 年"),
+    type: text("CATEGORY EXPANSION", "跨品类入局"),
+    title: text(
+      "Al Fakher enters tobacco-free oral nicotine pouches (4 & 8 mg)",
+      "Al Fakher 跨界推出 4 mg 与 8 mg 无烟草口含袋",
+    ),
+    description: text(
+      "Waterpipe brand Al Fakher expanded into modern oral formats with tobacco-free nicotine pouches spanning heritage-inspired flavor profiles in 4 mg and 8 mg strengths.",
+      "传统水烟品牌 Al Fakher 拓展口含产品线，推出延续经典风味调性的 4 mg 与 8 mg 无烟草尼古丁袋。",
+    ),
+    source:
+      "https://www.alfakher.com/blog/al-fakher-nicotine-pouches-tradition-reimagined-4n274",
+    publisher: "Al Fakher",
+  },
+  {
+    id: "velo-shift-bio-can-2026",
+    date: "2026",
+    dateLabel: text("2026", "2026 年"),
+    type: text("ERGONOMICS & PACKAGING", "工学与减塑"),
+    title: text(
+      "VELO Shift debuts hexagonal bio-based can and reshaped pouch",
+      "VELO Shift 采用六边形生物基罐体与改良袋型",
+    ),
+    description: text(
+      "BAT highlighted VELO Shift within its oral innovation lineup, combining a hexagonal bio-based container with an updated pouch geometry engineered for gum-line fit.",
+      "BAT 在口含创新平台中展示 VELO Shift，结合六边形生物基材料罐体与贴合牙龈弧度的新袋型设计。",
+    ),
+    source: "https://www.bat.com/brands-and-innovation/velo",
+    publisher: "BAT",
+  },
+  {
     id: "on-plus-nationwide-2026",
     date: "2026-03-23",
     dateLabel: text("23 March 2026", "2026 年 3 月 23 日"),
     type: text("POUCH MATERIAL", "袋膜材质"),
     title: text(
-      "on! PLUS expands nationwide with soft-feel pouch fabric",
-      "on! PLUS 全国铺货，采用软触感袋膜与内置废袋仓",
+      "on! PLUS expands nationwide with NICOSILK fabric & new flavors",
+      "on! PLUS 全国铺货，采用 NICOSILK 袋膜与内置废袋仓",
     ),
     description: text(
-      "Helix Innovations rolled out on! PLUS nationally across U.S. retail, replacing traditional dry mini pouches with a softer flexible fleece material and a built-in disposal compartment.",
-      "Helix Innovations 启动 on! PLUS 全美零售铺货，由传统干式迷你袋拓展至更柔软的弹性纤维袋膜，并集成顶部废袋仓结构。",
+      "Helix Innovations rolled out on! PLUS nationally across U.S. retail with proprietary NICOSILK flexible fleece material, a built-in disposal compartment, and subsequent Blueberry Mint and Mango Pineapple additions.",
+      "Helix Innovations 启动 on! PLUS 全美铺货，采用 NICOSILK 弹性纤维袋膜并集成顶部废袋仓，年内续推蓝莓薄荷与芒果菠萝口味。",
     ),
     source:
       "https://investor.altria.com/press-releases/news-details/2026/on-PLUS-Expands-Nationwide-Retail-Availability/default.aspx",

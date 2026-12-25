@@ -30,7 +30,77 @@ function computePercentile(sorted: number[], val: number): number {
   return Math.round((belowOrEqual / sorted.length) * 100);
 }
 
-/** 1. Bespoke Physical Form Engineering Schematic SVG — strictly reflects recorded format & dimensions. */
+/** Returns sourced reference dimensions (L × W × H mm) — clearly flagged as typical/reference unless recorded directly on the SKU. */
+function resolvePouchDimensions(
+  product: Product,
+  sizeLabel?: string,
+): { length: string; width: string; height: string; noteZh: string; noteEn: string } {
+  const s = (sizeLabel ?? "").toLowerCase();
+  const name = product.productName.toLowerCase();
+  if (product.brandId === "zyn" && (s.includes("mini") || name.includes("mini dry"))) {
+    return {
+      length: "≈28 mm",
+      width: "≈13 mm",
+      height: "≈2 mm",
+      noteZh: "公开零售参考尺寸（随批次微调）",
+      noteEn: "Public retail reference dims (batch variance)",
+    };
+  }
+  if (product.brandId === "zyn" && s.includes("slim")) {
+    return {
+      length: "≈34 mm",
+      width: "≈14 mm",
+      height: "≈4 mm",
+      noteZh: "公开零售参考尺寸（随批次微调）",
+      noteEn: "Public retail reference dims (batch variance)",
+    };
+  }
+  if (product.brandId === "on-plus") {
+    return {
+      length: "≈27.5 mm",
+      width: "≈10.5 mm",
+      height: "未公开",
+      noteZh: "公开评测参考尺寸",
+      noteEn: "Public review reference dims",
+    };
+  }
+  if (s.includes("super slim")) {
+    return {
+      length: "≈34 mm",
+      width: "≈6–8 mm",
+      height: "未公开",
+      noteZh: "行业典型 Super Slim 参考区间",
+      noteEn: "Typical Super Slim reference range",
+    };
+  }
+  if (s.includes("mini")) {
+    return {
+      length: "≈26–30 mm",
+      width: "≈8–13 mm",
+      height: "未公开",
+      noteZh: "行业典型 Mini 参考区间",
+      noteEn: "Typical Mini reference range",
+    };
+  }
+  if (s.includes("large") || s.includes("original") || s.includes("regular")) {
+    return {
+      length: "≈37 mm",
+      width: "≈14 mm",
+      height: "未公开",
+      noteZh: "行业典型 Large / Original 参考区间",
+      noteEn: "Typical Large / Original reference range",
+    };
+  }
+  return {
+    length: "≈34 mm",
+    width: "≈10 mm",
+    height: "未公开",
+    noteZh: "行业典型 Slim 参考尺寸（非单品实测）",
+    noteEn: "Typical Slim reference dims (not SKU-measured)",
+  };
+}
+
+/** 1. Dual-view Physical Form Engineering Schematic SVG — top + side thickness profile with reference dimensions. */
 export function PhysicalFormSchematic({
   product,
   locale,
@@ -51,18 +121,28 @@ export function PhysicalFormSchematic({
     ?.slice(0, 2)
     .map((r) => tr(locale, r.replaceAll("-", " ")))
     .join(" / ");
+  const refDims = fmtId === "pouch" ? resolvePouchDimensions(product, sizeLabel) : undefined;
 
   const renderBlueprint = () => {
     if (fmtId === "pouch") {
       const isMini = sizeLabel?.toLowerCase().includes("mini");
       const isSlim = sizeLabel?.toLowerCase().includes("slim");
-      const rx = isMini ? 22 : isSlim ? 16 : 20;
-      const pw = isMini ? 162 : isSlim ? 216 : 190;
-      const ph = isMini ? 86 : isSlim ? 72 : 90;
-      const px = (340 - pw) / 2;
-      const py = 68 + (88 - ph) / 2;
+      const rx = isMini ? 16 : isSlim ? 12 : 16;
+      const pw = isMini ? 132 : isSlim ? 172 : 154;
+      const ph = isMini ? 68 : isSlim ? 56 : 68;
+      const px = 48;
+      const py = 68 + (68 - ph) / 2;
+      const hLabel = refDims?.height === "未公开" ? (locale === "zh" ? "厚度未公开" : "H n/a") : refDims?.height ?? "";
+
       return (
         <g>
+          {/* Top View Title */}
+          <text x={px + pw / 2} y="30" textAnchor="middle" className="pd-svg-title">
+            {locale === "zh" ? "俯视平面" : "Top plan"}
+            {moisture ? ` · ${tr(locale, moisture)}` : ""}
+          </text>
+
+          {/* Outer fleece pouch */}
           <rect
             x={px}
             y={py}
@@ -74,46 +154,82 @@ export function PhysicalFormSchematic({
             strokeWidth="2"
           />
           <rect
-            x={px + 9}
-            y={py + 9}
-            width={pw - 18}
-            height={ph - 18}
-            rx={Math.max(rx - 6, 8)}
+            x={px + 7}
+            y={py + 7}
+            width={pw - 14}
+            height={ph - 14}
+            rx={Math.max(rx - 5, 6)}
             fill="#ffffff"
             stroke="#9bc0b0"
             strokeWidth="1.2"
             strokeDasharray="4 3"
           />
-          {Array.from({ length: 18 }).map((_, i) => {
-            const col = i % 6;
-            const row = Math.floor(i / 6);
-            const cx = px + 28 + col * ((pw - 56) / 5);
-            const cy = py + 24 + row * ((ph - 48) / 2);
+          {Array.from({ length: 12 }).map((_, i) => {
+            const col = i % 4;
+            const row = Math.floor(i / 4);
+            const cx = px + 26 + col * ((pw - 52) / 3);
+            const cy = py + 20 + row * ((ph - 40) / 2);
             return (
               <circle
                 key={i}
                 cx={cx}
                 cy={cy}
-                r={moisture === "moist" ? 3.2 : 2.1}
+                r={moisture === "moist" ? 2.8 : 2}
                 fill={moisture === "moist" ? "#135d43" : "#6e6e73"}
                 fillOpacity={moisture === "moist" ? 0.36 : 0.28}
               />
             );
           })}
-          <line x1={px} x2={px + pw} y1={py + ph + 22} y2={py + ph + 22} stroke="#515154" strokeWidth="1" />
-          <line x1={px} x2={px} y1={py + ph + 16} y2={py + ph + 28} stroke="#515154" strokeWidth="1" />
-          <line x1={px + pw} x2={px + pw} y1={py + ph + 16} y2={py + ph + 28} stroke="#515154" strokeWidth="1" />
-          <text x="170" y={py + ph + 39} textAnchor="middle" className="pd-svg-label">
-            {dims ?? sizeLabel ?? (locale === "zh" ? "无纺布袋装剖面示意" : "Non-woven pouch schematic")}
+
+          {/* Length callout (bottom) */}
+          <line x1={px} x2={px + pw} y1={py + ph + 18} y2={py + ph + 18} stroke="#515154" strokeWidth="1" />
+          <line x1={px} x2={px} y1={py + ph + 13} y2={py + ph + 23} stroke="#515154" strokeWidth="1" />
+          <line x1={px + pw} x2={px + pw} y1={py + ph + 13} y2={py + ph + 23} stroke="#515154" strokeWidth="1" />
+          <text x={px + pw / 2} y={py + ph + 33} textAnchor="middle" className="pd-svg-label">
+            L {dims ?? refDims?.length}
           </text>
-          <text x="170" y="42" textAnchor="middle" className="pd-svg-title">
-            {moisture
-              ? locale === "zh"
-                ? `袋装基质 · ${tr(locale, moisture)}`
-                : `Matrix core · ${moisture}`
-              : locale === "zh"
-                ? "透气无纺布膜 + 填充基质"
-                : "Permeable fleece + matrix fill"}
+
+          {/* Width callout (left) */}
+          <line x1={px - 14} x2={px - 14} y1={py} y2={py + ph} stroke="#515154" strokeWidth="1" />
+          <line x1={px - 19} x2={px - 9} y1={py} y2={py} stroke="#515154" strokeWidth="1" />
+          <line x1={px - 19} x2={px - 9} y1={py + ph} y2={py + ph} stroke="#515154" strokeWidth="1" />
+          <text
+            x={px - 22}
+            y={py + ph / 2 + 3}
+            textAnchor="end"
+            className="pd-svg-label"
+          >
+            W {refDims?.width}
+          </text>
+
+          {/* Side Cross-section Thickness View (right column) */}
+          <g transform="translate(242, 0)">
+            <text x="42" y="30" textAnchor="middle" className="pd-svg-title">
+              {locale === "zh" ? "侧视剖面" : "Side profile"}
+            </text>
+            <path
+              d="M 8 102 C 16 84, 68 84, 76 102 C 68 120, 16 120, 8 102 Z"
+              fill="#ebf5f1"
+              stroke="#135d43"
+              strokeWidth="2"
+            />
+            <line x1="16" x2="68" y1="102" y2="102" stroke="#9bc0b0" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="86" x2="86" y1="88" y2="116" stroke="#515154" strokeWidth="1" />
+            <line x1="81" x2="91" y1="88" y2="88" stroke="#515154" strokeWidth="1" />
+            <line x1="81" x2="91" y1="116" y2="116" stroke="#515154" strokeWidth="1" />
+            <text x="42" y="138" textAnchor="middle" className="pd-svg-label">
+              H {hLabel}
+            </text>
+            {sizeLabel && (
+              <text x="42" y="156" textAnchor="middle" className="pd-svg-label">
+                {sizeLabel}
+              </text>
+            )}
+          </g>
+
+          {/* Source note inside blueprint bottom */}
+          <text x="170" y="206" textAnchor="middle" className="pd-svg-label" fillOpacity="0.82">
+            {refDims ? (locale === "zh" ? refDims.noteZh : refDims.noteEn) : ""}
           </text>
         </g>
       );
@@ -332,6 +448,8 @@ export function SpecPercentileRadar({
     };
     const getMass = (p: Product) =>
       "unitWeightMg" in p.specifications ? p.specifications.unitWeightMg : undefined;
+    const getNetWt = (p: Product) =>
+      "netWeightG" in p.specifications ? p.specifications.netWeightG : undefined;
 
     const defs: {
       key: string;
@@ -348,6 +466,7 @@ export function SpecPercentileRadar({
       },
       { key: "mass", label: locale === "zh" ? "单份质量" : "Unit mass", unit: "mg", getter: getMass },
       { key: "pack", label: locale === "zh" ? "每包份数" : "Pack count", unit: "", getter: getPack },
+      { key: "netwt", label: locale === "zh" ? "整包净重" : "Net wt.", unit: "g", getter: getNetWt },
       {
         key: "total",
         label: locale === "zh" ? "整包总量" : "Pack total",
@@ -356,6 +475,7 @@ export function SpecPercentileRadar({
       },
     ];
 
+    const missingLabels: string[] = [];
     const axes = defs
       .map((def) => {
         const val = def.getter(product);
@@ -363,7 +483,10 @@ export function SpecPercentileRadar({
           .map(def.getter)
           .filter((n): n is number => typeof n === "number" && Number.isFinite(n))
           .sort((a, b) => a - b);
-        if (val === undefined || vals.length < 3) return null;
+        if (val === undefined || vals.length < 3) {
+          missingLabels.push(def.label);
+          return null;
+        }
         return {
           ...def,
           value: val,
@@ -374,7 +497,7 @@ export function SpecPercentileRadar({
       })
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-    return { axes, peerCount: peers.length };
+    return { axes, missingLabels, totalCandidates: defs.length, peerCount: peers.length };
   }, [catId, locale, product]);
 
   if (radarData.axes.length < 3) {
@@ -450,8 +573,8 @@ export function SpecPercentileRadar({
       <div className="pd-block-head">
         <h3>
           {locale === "zh"
-            ? `同品类 ${count} 维分位雷达`
-            : `${count}-axis category percentile`}
+            ? `同品类分位雷达（${count} / ${radarData.totalCandidates} 维）`
+            : `Category percentile (${count} / ${radarData.totalCandidates} axes)`}
         </h3>
         <span className="pd-inline-meta tabular">
           {category?.name[locale]} · n = {radarData.peerCount}
@@ -529,7 +652,13 @@ export function SpecPercentileRadar({
           {radarData.axes.map((ax) => `${ax.label} P${ax.percentile}`).join(" · ")}
         </span>
         <span className="pd-muted">
-          {locale === "zh" ? "绿线：本品 · 灰虚线：P50" : "Green: SKU · Dashed: P50"}
+          {radarData.missingLabels.length > 0
+            ? locale === "zh"
+              ? `未录维度：${radarData.missingLabels.join("、")}`
+              : `Not recorded: ${radarData.missingLabels.join(", ")}`
+            : locale === "zh"
+              ? "绿线：本品 · 灰虚线：P50"
+              : "Green: SKU · Dashed: P50"}
         </span>
       </figcaption>
     </figure>

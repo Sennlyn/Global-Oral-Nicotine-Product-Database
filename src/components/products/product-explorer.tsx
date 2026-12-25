@@ -11,6 +11,7 @@ import { brandDirectoryEntries } from "@/lib/brands";
 import { countryProfiles } from "@/lib/countries";
 import { searchProducts, type ProductQuery } from "@/lib/catalog";
 import { EmptyState } from "@/components/ui/empty-state";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { ProductCard } from "@/components/products/product-card";
 import { ProductFamilyCard } from "@/components/products/product-family-card";
 import { groupProductFamilies } from "@/lib/product-families";
@@ -45,7 +46,7 @@ const strengthTierOptions = [
   { value: "normal", label: "Normal (4.1–8 mg)" },
   { value: "strong", label: "Strong (8.1–15 mg)" },
   { value: "extra", label: "Extra / Ultra (>15 mg)" },
-  { value: "unquantified", label: "Loose / mg/g / Pending" },
+  { value: "unquantified", label: "Loose / mg/g / Unspecified" },
 ];
 const pouchSizeOptions = [
   { value: "mini", label: "Mini" },
@@ -71,18 +72,24 @@ function FilterSelect({
   options: { value: string; label: string }[];
   locale: Locale;
 }) {
+  const [current, setCurrent] = useState(value ?? "");
   return (
-    <label className="filter-field">
+    <div className="filter-field">
       <span>{tr(locale, label)}</span>
-      <select name={name} defaultValue={value ?? ""}>
-        <option value="">{locale === "zh" ? "全部" : "All"}</option>
-        {options.map((item) => (
-          <option value={item.value} key={item.value}>
-            {tr(locale, item.label)}
-          </option>
-        ))}
-      </select>
-    </label>
+      <CustomSelect
+        name={name}
+        value={current}
+        onChange={setCurrent}
+        ariaLabel={tr(locale, label)}
+        options={[
+          { value: "", label: locale === "zh" ? "全部" : "All" },
+          ...options.map((item) => ({
+            value: item.value,
+            label: tr(locale, item.label),
+          })),
+        ]}
+      />
+    </div>
   );
 }
 
@@ -294,7 +301,7 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
                   options={[
                     { value: "exact", label: "Matched variant image" },
                     { value: "reference", label: "Reference evidence only" },
-                    { value: "missing", label: "Variant image pending" },
+                    { value: "missing", label: "No image recorded" },
                   ]}
                 />
                 <FilterInput
@@ -316,7 +323,7 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
                   value={initial.marketStatus}
                   options={[
                     { value: "marketed", label: "On market" },
-                    { value: "pending", label: "Unconfirmed" },
+                    { value: "pending", label: "No market record" },
                   ]}
                 />
                 <FilterSelect
@@ -411,7 +418,7 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
             className={`hero-jump-chip${initial.imageStatus === "exact" ? " is-selected" : ""}`}
             onClick={() => router.push("/products?imageStatus=exact")}
           >
-            {locale === "zh" ? "仅看有匹配实拍图" : "Verified Photos Only"}
+            {locale === "zh" ? "仅看有匹配实拍图" : "Matched Photos Only"}
           </button>
           <button
             type="button"
@@ -438,43 +445,50 @@ export function ProductExplorer({ initial }: { initial: ProductQuery }) {
 
         <div className="results-controls">
           <div className="family-display-control">
-            <label>
+            <div className="inline-select-pair">
               <span>{tr(locale, "Display")}</span>
-              <select
+              <CustomSelect
+                compact
+                ariaLabel={tr(locale, "Display")}
                 value={showVariants ? "variants" : "families"}
-                onChange={(event) => {
+                onChange={(val) => {
                   const params = new URLSearchParams(window.location.search);
-                  params.set("display", event.target.value);
+                  params.set("display", val);
                   navigate(params);
                 }}
-              >
-                <option value="families">{tr(locale, "Group by family")}</option>
-                <option value="variants">{tr(locale, "Individual variants")}</option>
-              </select>
-            </label>
+                options={[
+                  { value: "families", label: tr(locale, "Group by family") },
+                  { value: "variants", label: tr(locale, "Individual variants") },
+                ]}
+              />
+            </div>
             <span className="showing-count">
               {Math.min(limit, visibleCount)} / {visibleCount}
             </span>
           </div>
 
           <div className="controls-right">
-            <label>
+            <div className="inline-select-pair">
               <span>{tr(locale, "Sort")}</span>
-              <select
-                defaultValue={initial.sort ?? "featured"}
-                onChange={(event) => {
+              <CustomSelect
+                compact
+                align="right"
+                ariaLabel={tr(locale, "Sort")}
+                value={initial.sort ?? "featured"}
+                onChange={(val) => {
                   const params = new URLSearchParams(window.location.search);
-                  params.set("sort", event.target.value);
+                  params.set("sort", val);
                   navigate(params);
                 }}
-              >
-                <option value="featured">{tr(locale, "Recommended · Oral Nicotine First")}</option>
-                <option value="strength-asc">{tr(locale, "Strength: Low to High")}</option>
-                <option value="strength-desc">{tr(locale, "Strength: High to Low")}</option>
-                <option value="name-asc">{tr(locale, "Name A–Z")}</option>
-                <option value="name-desc">{tr(locale, "Name Z–A")}</option>
-              </select>
-            </label>
+                options={[
+                  { value: "featured", label: tr(locale, "Recommended · Oral Nicotine First") },
+                  { value: "strength-asc", label: tr(locale, "Strength: Low to High") },
+                  { value: "strength-desc", label: tr(locale, "Strength: High to Low") },
+                  { value: "name-asc", label: tr(locale, "Name A–Z") },
+                  { value: "name-desc", label: tr(locale, "Name Z–A") },
+                ]}
+              />
+            </div>
             <div className="view-toggle" role="group" aria-label={tr(locale, "Result view")}>
               <button
                 type="button"

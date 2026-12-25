@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { EmptyState } from "@/components/ui/empty-state";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { ProductPicture } from "@/components/products/product-picture";
 import { categories, resolveCategoryId } from "@/data/categories";
 import { formats, resolveFormatId } from "@/data/formats";
@@ -167,28 +168,32 @@ export default function ComparePage() {
       </div>
 
       <div className="compare-selectors">
-        {selectedIds.map((selectedId, index) => (
-          <label className="compare-select" key={index}>
-            <span>
-              {tr(locale, "Product slot")} {index + 1}
-            </span>
-            <select
-              aria-label={`${tr(locale, "Select a product")} ${index + 1}`}
-              value={selectedId}
-              onChange={(event) => chooseProduct(index, event.target.value)}
-            >
-              <option value="">{tr(locale, "Select a product")}</option>
-              {sortedProducts
-                .filter((product) => product.id === selectedId || !selectedIds.includes(product.id))
-                .map((product) => (
-                  <option key={product.id} value={product.id}>
-                    {product.productName} ·{" "}
-                    {brands.find((brand) => brand.id === product.brandId)?.name}
-                  </option>
-                ))}
-            </select>
-          </label>
-        ))}
+        {selectedIds.map((selectedId, index) => {
+          const opts = [
+            { value: "", label: tr(locale, "Select a product") },
+            ...sortedProducts
+              .filter((product) => product.id === selectedId || !selectedIds.includes(product.id))
+              .map((product) => ({
+                value: product.id,
+                label: product.productName,
+                meta: brands.find((brand) => brand.id === product.brandId)?.name,
+              })),
+          ];
+          return (
+            <div className="compare-select" key={index}>
+              <span>
+                {tr(locale, "Product slot")} {index + 1}
+              </span>
+              <CustomSelect
+                ariaLabel={`${tr(locale, "Select a product")} ${index + 1}`}
+                value={selectedId}
+                onChange={(val) => chooseProduct(index, val)}
+                options={opts}
+                placeholder={tr(locale, "Select a product")}
+              />
+            </div>
+          );
+        })}
       </div>
 
       {selectedRecords.length ? (

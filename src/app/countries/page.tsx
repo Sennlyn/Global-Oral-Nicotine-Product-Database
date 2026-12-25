@@ -55,7 +55,7 @@ export default function CountriesPage() {
         <h1>{tr(locale, "Countries & Policy")}</h1>
       </div>
 
-      <HomeCoverageMap locale={locale} />
+      <HomeCoverageMap locale={locale} mode="policy" />
 
       <div className="countries-toolbar">
         <div

@@ -36,10 +36,10 @@ export function ProductPicture({ product, lazy = false }: { product: Product; la
           {locale === "zh"
             ? hasVariantImage(product)
               ? "图片暂无法加载"
-              : "该规格图片待查"
+              : "未收录图片"
             : hasVariantImage(product)
               ? "Image temporarily unavailable"
-              : "Variant image not found"}
+              : "No image recorded"}
         </span>
       </div>
     );

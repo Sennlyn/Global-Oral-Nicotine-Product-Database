@@ -6,6 +6,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GlobalSearch } from "@/components/layout/global-search";
 import { useLanguage } from "@/components/layout/language-provider";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { tr, type Locale } from "@/lib/i18n";
 import { OralNicotineMark } from "@/components/oral-nicotine-mark";
 
@@ -78,17 +79,19 @@ export function Header() {
 
         <div className="header-actions">
           <GlobalSearch />
-          <label className="language-control">
-            <Globe size={14} aria-hidden="true" />
-            <select
-              aria-label={locale === "zh" ? "选择语言" : "Select language"}
-              value={locale}
-              onChange={(event) => changeLanguage(event.target.value as Locale)}
-            >
-              <option value="en">EN</option>
-              <option value="zh">中文</option>
-            </select>
-          </label>
+          <CustomSelect
+            compact
+            align="right"
+            className="language-custom-select"
+            ariaLabel={locale === "zh" ? "选择语言" : "Select language"}
+            value={locale}
+            onChange={(val) => changeLanguage(val as Locale)}
+            prefix={<Globe size={14} aria-hidden="true" />}
+            options={[
+              { value: "en", label: "EN", meta: "English" },
+              { value: "zh", label: "中文", meta: "简体中文" },
+            ]}
+          />
           <button
             type="button"
             className="mobile-menu-toggle"

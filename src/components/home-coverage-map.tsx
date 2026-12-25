@@ -5,11 +5,27 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { brands } from "@/data/products";
 import { confirmedCountryProfiles } from "@/lib/countries";
+import {
+  GLOBAL_MAP_POLICIES,
+  MAP_POLICY_META,
+  MAP_TERRITORY_ALIAS,
+  resolveMapPolicy,
+  type MapPolicyEntry,
+  type MapPolicyLevel,
+} from "@/data/country-regulations";
 import paths from "@/data/world-map-paths.json";
 import { tr, type Locale } from "@/lib/i18n";
 
-export function HomeCoverageMap({ locale }: { locale: Locale }) {
+export function HomeCoverageMap({
+  locale,
+  mode = "brands",
+}: {
+  locale: Locale;
+  mode?: "brands" | "policy";
+}) {
   const [active, setActive] = useState<string | null>(null);
+  const [selectedPolicy, setSelectedPolicy] = useState<MapPolicyEntry | null>(null);
+  const [levelFilter, setLevelFilter] = useState<MapPolicyLevel | "all">("all");
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const cancelClose = () => {
@@ -32,6 +48,140 @@ export function HomeCoverageMap({ locale }: { locale: Locale }) {
   };
 
   useEffect(() => () => cancelClose(), []);
+
+  const counts = {
+    allowed: GLOBAL_MAP_POLICIES.filter((p) => p.level === "allowed").length,
+    restricted: GLOBAL_MAP_POLICIES.filter((p) => p.level === "restricted").length,
+    banned: GLOBAL_MAP_POLICIES.filter((p) => p.level === "banned").length,
+  };
+
+  if (mode === "policy") {
+    return (
+      <div
+        className="coverage-card is-policy-map"
+        role="group"
+        aria-label={locale === "zh" ? "全球 NGP 监管政策版图" : "Global NGP regulatory map"}
+      >
+        <div className="coverage-header">
+          <strong>{locale === "zh" ? "全球 NGP 法规着色版图" : "Global NGP policy map"}</strong>
+          <div className="policy-legend-filters" role="group" aria-label={locale === "zh" ? "按法规状态筛选地图" : "Filter map by policy level"}>
+            <button
+              type="button"
+              className={levelFilter === "all" ? "is-selected" : undefined}
+              onClick={() => setLevelFilter("all")}
+            >
+              {locale === "zh" ? "全部" : "All"} ({GLOBAL_MAP_POLICIES.length})
+            </button>
+            {(["allowed", "restricted", "banned"] as MapPolicyLevel[]).map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                className={levelFilter === lvl ? "is-selected" : undefined}
+                onClick={() => setLevelFilter(levelFilter === lvl ? "all" : lvl)}
+              >
+                <i className={`policy-swatch is-${lvl}`} aria-hidden="true" />
+                {MAP_POLICY_META[lvl][locale]} ({counts[lvl]})
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="coverage-map-frame">
+          <div className="coverage-map-canvas">
+            <svg
+              viewBox="0 0 1080 540"
+              className="coverage-world is-interactive"
+              role="img"
+              aria-label={locale === "zh" ? "绿色为允许售卖，黄色为受管控，红色为禁止销售，灰色为暂未收录" : "Green permitted, yellow restricted, red prohibited, gray unrecorded"}
+            >
+              {paths.map((path) => {
+                const entry = resolveMapPolicy(path.id);
+                const canonical = MAP_TERRITORY_ALIAS[path.id] ?? path.id;
+                const dimmed =
+                  levelFilter !== "all" && (!entry || entry.level !== levelFilter);
+                const isSelected = selectedPolicy?.iso3 === canonical;
+                const cls = entry
+                  ? `coverage-country is-policy-${entry.level}${dimmed ? " is-dimmed" : ""}${isSelected ? " is-picked" : ""}`
+                  : `coverage-country is-policy-none${dimmed ? " is-dimmed" : ""}`;
+
+                // Disputed entities follow China's position (TWN unified with CHN; KOS->SRB, CYN->CYP, SOL->SOM)
+                const titleText = entry
+                  ? `${locale === "zh" ? entry.nameZh : entry.nameEn} · ${MAP_POLICY_META[entry.level][locale]}`
+                  : locale === "zh"
+                    ? `${path.id === "SAH" ? "西撒哈拉（争议地区）" : path.name} · 暂未收录法规`
+                    : `${path.name} · Not recorded`;
+
+                return (
+                  <path
+                    key={path.id}
+                    className={cls}
+                    d={path.d}
+                    onClick={() => {
+                      if (entry) setSelectedPolicy(entry);
+                      else setSelectedPolicy(null);
+                    }}
+                  >
+                    <title>{titleText}</title>
+                  </path>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+
+        {selectedPolicy ? (
+          <div className={`policy-map-detail is-${selectedPolicy.level}`}>
+            <div className="policy-map-detail-head">
+              <div>
+                <strong>{locale === "zh" ? selectedPolicy.nameZh : selectedPolicy.nameEn}</strong>
+                <span className={`policy-pill is-${selectedPolicy.level}`}>
+                  {MAP_POLICY_META[selectedPolicy.level][locale]}
+                </span>
+              </div>
+              <div className="policy-map-detail-actions">
+                {selectedPolicy.countrySlug && selectedPolicy.countrySlug !== "india" && (
+                  <Link href={`/countries/${selectedPolicy.countrySlug}`} className="section-more-link">
+                    {locale === "zh" ? "查看国家页" : "Country page"}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className="policy-close-btn"
+                  aria-label={tr(locale, "Close")}
+                  onClick={() => setSelectedPolicy(null)}
+                >
+                  <X size={15} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <p>{locale === "zh" ? selectedPolicy.noteZh : selectedPolicy.noteEn}</p>
+          </div>
+        ) : (
+          <div className="policy-map-hint">
+            {locale === "zh"
+              ? "点击或悬停着色国家／地区查看法规摘要；浅灰地区暂未收录确切政策依据。"
+              : "Hover or click a colored jurisdiction to view policy notes; light gray entries are not yet recorded."}
+          </div>
+        )}
+
+        <div className="coverage-footer policy-map-footer">
+          <span>
+            {locale === "zh"
+              ? "注：台湾、香港、澳门均为中国领土，版图统一归并中国着色，具体地区监管规定见详情说明。底层矢量来源于 Natural Earth 110m（简化绘制，南海诸岛及部分边界线以中国自然资源部标准地图为准）。"
+              : "Note: Taiwan, Hong Kong, and Macao are territories of China and colored under China (with regional regulatory rules detailed inside). Base geometry: Natural Earth 110m (simplified boundaries)."}
+          </span>
+          <a
+            href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {tr(locale, "Map data: Natural Earth")}
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -59,9 +209,18 @@ export function HomeCoverageMap({ locale }: { locale: Locale }) {
       <div className="coverage-map-frame">
         <div className="coverage-map-canvas">
           <svg viewBox="0 0 1080 540" className="coverage-world" aria-hidden="true">
-            {paths.map((path) => (
-              <path key={path.id} className="coverage-country" d={path.d} />
-            ))}
+            {paths.map((path) => {
+              const policy = resolveMapPolicy(path.id);
+              return (
+                <path
+                  key={path.id}
+                  className={
+                    policy ? `coverage-country is-brand-map-${policy.level}` : "coverage-country"
+                  }
+                  d={path.d}
+                />
+              );
+            })}
           </svg>
 
           {confirmedCountryProfiles.map((country) => {

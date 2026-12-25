@@ -53,6 +53,14 @@ export function unitNicotineMg(product: Product): number | undefined {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 }
 
+/** Formats site record ID with verified launch-date prefix (YYYYMMDD-<id>) when launchDate exists. */
+export function formatSiteRecordId(product: Product): string {
+  if (product.launchDate && /^\d{4}-\d{2}-\d{2}$/.test(product.launchDate)) {
+    return `${product.launchDate.replaceAll("-", "")}-${product.id}`;
+  }
+  return product.id;
+}
+
 export function normalizedFlavorGroup(product: Product): string | undefined {
   const raw = product.flavor?.category?.toLowerCase();
   if (!raw || raw === "not documented in reviewed sources") return undefined;

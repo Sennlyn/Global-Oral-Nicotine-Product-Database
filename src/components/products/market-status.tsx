@@ -18,7 +18,7 @@ export function ProductMarketStatusBadges({
     return (
       <div className="market-status-badges">
         <span className="market-status-badge is-pending">
-          {tr(locale, "Unconfirmed")}
+          {tr(locale, "No market record")}
         </span>
       </div>
     );

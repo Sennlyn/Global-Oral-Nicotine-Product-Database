@@ -255,6 +255,10 @@ export interface Product {
   productImage?: string;
   imageMatch?: "exact-variant" | "pack-reference" | "historical-context";
   imageCaption?: LocalizedText;
+  /** Optional additional verified photos for this exact variant (e.g., side/open-can/back views). */
+  galleryImages?: { src: string; caption?: LocalizedText; source?: Source }[];
+  /** Verified product launch date in ISO YYYY-MM-DD format; never fabricate or infer. */
+  launchDate?: string;
   /** Frame one identified product within an unchanged archival photograph. All coordinates are source pixels. */
   imageRegion?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number };
   imageSource?: Source;
