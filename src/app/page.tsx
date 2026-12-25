@@ -8,6 +8,7 @@ import { resolveCategoryId } from "@/data/categories";
 import { formats, resolveFormatId } from "@/data/formats";
 import { brands, products } from "@/data/products";
 import { homeMilestones, homeNews } from "@/data/home-updates";
+import { rdTrends } from "@/data/rd-trends";
 import { confirmedCountryProfiles } from "@/lib/countries";
 import { nicotineStrengthLabel } from "@/lib/catalog";
 import {
@@ -661,6 +662,43 @@ export default function Home() {
               <span className="timeline-progress-fill" />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Band 7: Future R&D Trend Analysis (right before Global coverage & updates) */}
+      <section className="home-section home-trends-band" aria-labelledby="home-rd-trends-heading">
+        <div className="container">
+          <div className="home-section-head" data-scroll-reveal>
+            <h2 id="home-rd-trends-heading">
+              {locale === "zh" ? "未来研发趋势分析" : "Future R&D trends"}
+            </h2>
+            <Link href="/news#ai-rd-heading" className="section-more-link">
+              {locale === "zh" ? "查看完整研判与依据" : "Full analysis & evidence"}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="home-trends-grid" data-scroll-reveal>
+            {rdTrends.map((trend) => (
+              <article key={trend.id} className="home-trend-item">
+                <h3>{trend.title[locale]}</h3>
+                <p>{trend.body[locale]}</p>
+                <div className="home-trend-footer">
+                  <span className="home-trend-signal">{trend.signal[locale]}</span>
+                  <Link href={trend.link.href} className="home-trend-link">
+                    {trend.link[locale]}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="home-trends-disclaimer">
+            {locale === "zh"
+              ? "基于公开产品形态、专利文献与监管限值综合研判，不构成企业未公开路线图或健康声明。"
+              : "Synthesized from public product formats, patents, literature, and regulatory caps; not corporate roadmaps or health claims."}
+          </p>
         </div>
       </section>
 

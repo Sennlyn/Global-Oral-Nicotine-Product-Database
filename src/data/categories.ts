@@ -54,7 +54,7 @@ export const categories: Category[] = [
     name: { en: "Oral Smokeless Tobacco", zh: "口含无烟烟草" },
     description: { en: "Snus, moist snuff, chewing tobacco, plugs, and dissolvable tobacco.", zh: "瑞典式口含烟（Snus）、湿鼻烟、嚼烟及可溶烟草。" },
     introduction: { en: "Tobacco-leaf oral products spanning Swedish snus, American moist snuff, loose-leaf chew, and historical dissolvable tobacco.", zh: "含烟草叶的口含产品，覆盖瑞典式口含烟、美式湿鼻烟、散叶嚼烟及历史可溶烟草。" },
-    icon: "tobacco", typicalFormats: ["pouch", "loose", "plug", "tablet", "film", "stick"],
+    icon: "tobacco", typicalFormats: ["pouch", "loose", "plug", "tablet", "film", "stick", "bead-pellet"],
     typicalRoutes: ["gingival", "buccal", "chewing", "oral-mucosal"],
     keyParameters: ["Portion weight", "Moisture", "Tobacco type", "Net weight"],
     subcategories: ["Snus", "Moist Snuff", "Dip", "Chewing Tobacco", "Tobacco Pouch", "Plug Tobacco", "Twist Tobacco", "Dissolvable Tobacco", "Tobacco-coated Stick"],

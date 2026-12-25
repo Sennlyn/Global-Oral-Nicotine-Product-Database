@@ -549,7 +549,7 @@ const perlzProducts: Product[] = perlzItems.map(([id, name, flavor, tier, packQt
     slug: id,
     productName: name,
     brandId: "perlz",
-    categoryId: "other-oral-nicotine",
+    categoryId: "nicotine-lozenges-solids",
     subcategory: "Dissolvable oral nicotine pearl",
     formatId: "bead-pellet",
     manufacturerId: "flavour-warehouse-uk",

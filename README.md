@@ -1,6 +1,6 @@
 # Global Oral Nicotine Product Database / 全球口含尼古丁产品数据库
 
-V3.9.0 is a source-linked research website organizing 72 oral nicotine and oral smokeless tobacco brands (1,081 product variants across 637 families) with custom Apple-style dropdown menus, instant zero-scroll product dossier tabs (including confidential measured-parameters slot, launch-date-ready site record IDs, dual-view reference-dimension schematics, and 6-axis percentile radar), a 60-jurisdiction color-coded global NGP policy map (following the One-China principle for territorial attribution), and 2026 product innovation updates. This is not an e-commerce site.
+V3.10.0 is a source-linked research website organizing 72 oral nicotine and oral smokeless tobacco brands (1,081 product variants across 637 families) with a homepage Future R&D Trend Analysis section backed by verified patents/literature/reviews, a redesigned taxonomy hub (`/categories`: 6 categories, 13 physical forms — 8 populated / 5 reserved), clarified dose-vs-mass labels (`per-pouch nicotine` vs `per-pouch net weight incl. matrix` vs `total can nicotine`), custom Apple-style dropdown menus, instant zero-scroll product dossier tabs, a 60-jurisdiction color-coded global NGP policy map (following the One-China principle for territorial attribution), and 2026 product innovation updates. This is not an e-commerce site.
 
 ## Stack
 
@@ -51,9 +51,9 @@ Top-level navigation: Brands, Products, Categories (includes Physical Forms), Co
 
 ## Classification
 
-**Product Category** (6): Nicotine Pouches; Nicotine Films; Nicotine Gum & Confectionery; Nicotine Lozenges & Solid Formats; Oral Smokeless Tobacco; Other Oral Nicotine Products. Gum and confectionery share one top-level category. Snus remains an identifiable subcategory of Oral Smokeless Tobacco.
+**Product Category** (6): Nicotine Pouches (884); Nicotine Films (49); Nicotine Gum & Confectionery (26); Nicotine Lozenges & Solid Formats (40, incl. 7 Perlz dissolvable pearls); Oral Smokeless Tobacco (78, with snus as an identifiable subcategory); Other Oral Nicotine Products (4). Gum and confectionery share one top-level category.
 
-**Physical Form** (11): Pouch, Oral Film, Lozenge, Tablet, Hard Candy, Gum, Gummy, Bead / Pellet, Granule, Powder and Compacted Block. The browse page groups these by physical structure: flexible carriers, formed solids, elastic and gel matrices, particulate systems and compacted masses.
+**Physical Form** (13 — 8 populated / 5 reserved): Populated — Pouch (930), Oral Film (50), Lozenge (28), Gum (26), Bead / Pellet (15), Tablet (14), Loose Cut Tobacco (11), Oral Stick (7). Reserved (0 records in catalog, documented exemplars noted in `/categories`) — Hard Candy, Gummy, Granule, Powder, and Compacted Block. The browse page groups these by physical structure: flexible carriers, formed solids, elastic and gel matrices, loose & particulate systems, and compacted masses.
 
 Physical form is independent from product category. Each product record has one primary physical form; its shape, unitization, use mode, commercial presentation and flavour are separate fields. “Portion” and “loose” are unitization values, “chew” is a use mode, and “mint” is a flavour or commercial presentation rather than a physical form.
 
@@ -88,7 +88,14 @@ Keeping the Apple Hardware Gallery visual language (`#FFFFFF` / `#F5F5F7` light 
 
 ## Suggested next phase
 
-Continue expanding source-backed product records across underrepresented formats and markets, verifying `pending` records, confirming the 59 remaining unattributed brand countries, and matching packaging photos for the remaining 103 variants (including 82 historical records). Database migration can follow once the content workflow is stable. New records must be supported by traceable sources and an exact product-image match.
+Continue expanding source-backed product records across underrepresented formats and markets (notably filling missing `unitWeightMg` / `netWeightG` on 923 records), confirming the 23 remaining unattributed brand countries, and matching packaging photos for the remaining 63 variants (`601/637` families currently carry photos). Database migration can follow once the content workflow is stable. New records must be supported by traceable sources and an exact product-image match.
+
+## V3.10.0 taxonomy audit, R&D trends & source enrichment (2026-12-25)
+
+- **Homepage (`/`):** Added the `Future R&D trend analysis` / `未来研发趋势分析` band directly above global coverage & recent updates, presenting 4 technology pillars linked to the shared `src/data/rd-trends.ts` evidence registry.
+- **Taxonomy Redesign & Perlz Reclassification (`/categories`):** Added an instant view switcher (`Overview` / `Categories` / `Physical Forms`), 3×2 category share cards, an aligned ledger table for the 8 populated forms, and a reserved strip for the 5 zero-count forms citing verified real-world exemplars. Moved `perlz-*` (7 dissolvable pearl SKUs) from `other-oral-nicotine` to `nicotine-lozenges-solids` (`40` / `4`) and added `"bead-pellet"` to `oral-smokeless-tobacco.typicalFormats`.
+- **Dose vs Mass Clarity & Spec Bug Fixes (`/products/[slug]`):** Renamed hero/radar/accounting labels to distinguish per-pouch nicotine (`6 mg`) from per-pouch net weight incl. matrix (`400 mg`) and total can nicotine (`90 mg`, vs `6 g` total net weight), deduplicated 76 duplicate `unitWeightMg`/`portionWeightMg` spec rows in `src/lib/catalog.ts`, and fixed `PhysicalFormSchematic` to parse explicit `L × W × H mm` strings (e.g., ZYN US `28 × 14 × 4.5 mm`).
+- **Evidence Tabs (`/news`):** Added instant 4-tab view (`Trend Outlook` / `Patents (10)` / `Literature (8)` / `Reviews (7)`) with explicit independent vs industry/COI badges and verified outbound links. Recorded in `scripts/research/v310-taxonomy-patents-literature-2026-12-25.md`.
 
 ## Broad catalog research — 2026-10-09
 

@@ -230,8 +230,15 @@ export function specificationRows(spec: ProductSpecification, locale: Locale = "
     pieceWeightMg: "Piece weight · mg", piecesPerPack: "Pieces per pack", chewingTimeMin: "Chewing time · min", gumBase: "Gum base", releaseProfile: "Release profile",
     lozengeWeightMg: "Lozenge weight · mg", sizeMm: "Size · mm", dissolutionTimeMin: "Dissolution time · min", tabletWeightMg: "Tablet weight · mg", tabletSizeMm: "Tablet size · mm", disintegrationTimeMin: "Disintegration time · min", unitsPerPack: "Units per pack", texture: "Texture", chewingRequired: "Chewing required", tobaccoType: "Tobacco type", format: "Format", attributes: "Additional attributes", particleSize: "Particle size", particleShape: "Particle shape", bulkDensity: "Bulk density", dimensions: "Dimensions", compressionProfile: "Compression profile",
   };
+  const hasUnitWt = "unitWeightMg" in spec && spec.unitWeightMg !== undefined && spec.unitWeightMg !== null;
+  const unitWtVal = hasUnitWt ? (spec as { unitWeightMg?: number }).unitWeightMg : undefined;
   return Object.entries(spec)
-    .filter(([key, value]) => key !== "kind" && value !== undefined && value !== null)
+    .filter(([key, value]) => {
+      if (key === "kind" || value === undefined || value === null) return false;
+      // Avoid emitting duplicate weight row when unitWeightMg and portionWeightMg match identically.
+      if (key === "portionWeightMg" && hasUnitWt && value === unitWtVal) return false;
+      return true;
+    })
     .map(([key, value]) => {
       const rawValue = Array.isArray(value) ? value.map((item) => tr(locale, String(item))).join(", ") : typeof value === "boolean" ? tr(locale,value ? "Yes" : "No") : String(value);
       const [englishValue, chineseValue] = rawValue.split(" | 中文：", 2);

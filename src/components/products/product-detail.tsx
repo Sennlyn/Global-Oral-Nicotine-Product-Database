@@ -147,10 +147,20 @@ export function ProductDetail({ product }: { product: Product }) {
   const moistureVal = "moisture" in spec ? spec.moisture : undefined;
   const pouchSizeVal = "pouchSize" in spec ? spec.pouchSize : undefined;
 
-  const candidateMetrics: { label: string; value: string }[] = [];
+  const isPouchUnit = resolveFormatId(product.formatId) === "pouch";
+  const unitNounZh = isPouchUnit ? "单袋" : "单份";
+  const packNounZh = isPouchUnit ? "整罐" : "整包";
+  const candidateMetrics: { label: string; value: string; hint?: string }[] = [];
   candidateMetrics.push(
     unitMg !== undefined
-      ? { label: locale === "zh" ? "单份剂量" : "Dose / unit", value: `${unitMg} mg` }
+      ? {
+          label: locale === "zh" ? `${unitNounZh}尼古丁` : "Nicotine / unit",
+          value: `${unitMg} mg`,
+          hint:
+            locale === "zh"
+              ? `单个产品含有的尼古丁活性成分标称量`
+              : "Nominal nicotine per single unit",
+        }
       : {
           label: locale === "zh" ? "标称强度" : "Strength",
           value: nicotineStrengthLabel(product, locale) ?? "—",
@@ -158,20 +168,32 @@ export function ProductDetail({ product }: { product: Product }) {
   );
   if (nicotine?.nicotinePerGram !== undefined) {
     candidateMetrics.push({
-      label: locale === "zh" ? "浓度密度" : "Density",
+      label: locale === "zh" ? "尼古丁浓度" : "Nicotine conc.",
       value: `${nicotine.nicotinePerGram} mg/g`,
+      hint:
+        locale === "zh"
+          ? `每克产品基质（含载体与水分）中的尼古丁含量`
+          : "Nicotine mg per gram of total unit mass",
     });
   }
   if (unitWeightMg !== undefined) {
     candidateMetrics.push({
-      label: locale === "zh" ? "单份质量" : "Unit mass",
+      label: locale === "zh" ? `${unitNounZh}净重` : "Unit net weight",
       value: `${unitWeightMg} mg`,
+      hint:
+        locale === "zh"
+          ? `单个产品本身的总重量（含填充基质、辅料与水分，非尼古丁含量）`
+          : "Total mass of one unit incl. matrix/fill (not nicotine dose)",
     });
   }
   if (nicotine?.totalNicotine !== undefined) {
     candidateMetrics.push({
-      label: locale === "zh" ? "整包总量" : "Pack total",
+      label: locale === "zh" ? `${packNounZh}尼古丁总量` : "Total nicotine / pack",
       value: `${nicotine.totalNicotine} mg`,
+      hint:
+        locale === "zh"
+          ? `整罐全部单元的尼古丁之和（${unitNounZh}尼古丁 × 份数），非包装总重量`
+          : "Sum of nicotine across all units in pack (not pack weight)",
     });
   }
   if (candidateMetrics.length < 4 && packQty !== undefined) {
@@ -442,7 +464,7 @@ export function ProductDetail({ product }: { product: Product }) {
               }}
             >
               {heroMetrics.map((kpi) => (
-                <div key={kpi.label}>
+                <div key={kpi.label} title={kpi.hint}>
                   <dt>{kpi.label}</dt>
                   <dd className="tabular">{kpi.value}</dd>
                 </div>

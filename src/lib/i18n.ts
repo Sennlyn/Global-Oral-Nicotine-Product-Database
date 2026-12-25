@@ -463,12 +463,12 @@ const zh: Record<string, string> = {
   "No standardized sensory rating documented": "感官未评级",
 
   // Specification row labels (catalog.ts)
-  "Unit weight · mg": "单份重量（毫克）",
-  "Net weight · g": "净重（克）",
+  "Unit weight · mg": "单份净重（含基质，mg）",
+  "Net weight · g": "整包净重（含基质，g）",
   "pH": "pH",
   "Sweetener": "甜味剂",
   "Release type": "释放类型",
-  "Portion weight · mg": "单份重量（毫克）",
+  "Portion weight · mg": "单袋净重（含基质，mg）",
   "Pouch size": "袋型",
   "Portions per can": "每罐份数",
   "Moisture": "水分",
@@ -595,7 +595,7 @@ const zh: Record<string, string> = {
   "Swedish Snus": "瑞典传统口含烟（Snus）",
   "Product images are sourced from the web for research display only and will be removed upon copyright request.":
     "图片来自网络，仅用于研究展示，侵权必删。",
-  "Version 3.9.0": "版本 3.9.0",
+  "Version 3.10.0": "版本 3.10.0",
   "Version 3.6.0": "版本 3.6.0",
   "Version 3.5.0": "版本 3.5.0",
   "All Categories": "全部分类",
@@ -604,6 +604,7 @@ const zh: Record<string, string> = {
   "Traditional Oral Tobacco": "传统口含烟草",
   "Countries & Policy": "国家与政策",
   "AI R&D Trend Analysis": "AI 研发趋势分析",
+  "Future R&D trend analysis": "未来研发趋势分析",
   "Version 3.4.0": "版本 3.4.0",
   "Brands & Formats": "品牌与形态",
   "Markets & Catalog": "国家与产品库",

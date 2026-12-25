@@ -30,29 +30,47 @@ function computePercentile(sorted: number[], val: number): number {
   return Math.round((belowOrEqual / sorted.length) * 100);
 }
 
-/** Returns sourced reference dimensions (L × W × H mm) — clearly flagged as typical/reference unless recorded directly on the SKU. */
+/** Returns recorded SKU dimensions first, otherwise sourced typical reference dimensions (L × W × H mm). */
 function resolvePouchDimensions(
   product: Product,
   sizeLabel?: string,
-): { length: string; width: string; height: string; noteZh: string; noteEn: string } {
-  const s = (sizeLabel ?? "").toLowerCase();
+): { length: string; width: string; height: string; noteZh: string; noteEn: string; exact: boolean } {
+  const s = (sizeLabel ?? "").trim();
+  const lower = s.toLowerCase();
   const name = product.productName.toLowerCase();
-  if (product.brandId === "zyn" && (s.includes("mini") || name.includes("mini dry"))) {
+
+  // 1. Parse exact recorded dimensions like "28 × 14 × 4.5 mm" or "34 x 14 x 4 mm"
+  const explicitMatch = s.match(/(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)(?:\s*[×x]\s*(\d+(?:\.\d+)?))?\s*mm/i);
+  if (explicitMatch) {
+    return {
+      length: `${explicitMatch[1]} mm`,
+      width: `${explicitMatch[2]} mm`,
+      height: explicitMatch[3] ? `${explicitMatch[3]} mm` : "未公开",
+      noteZh: "本条记录已载明的公开尺寸规格",
+      noteEn: "Recorded dimensions on this entry",
+      exact: true,
+    };
+  }
+
+  // 2. Fallback to sourced public reference dimensions
+  if (product.brandId === "zyn" && (lower.includes("mini") || name.includes("mini dry"))) {
     return {
       length: "≈28 mm",
       width: "≈13 mm",
       height: "≈2 mm",
       noteZh: "公开零售参考尺寸（随批次微调）",
       noteEn: "Public retail reference dims (batch variance)",
+      exact: false,
     };
   }
-  if (product.brandId === "zyn" && s.includes("slim")) {
+  if (product.brandId === "zyn" && lower.includes("slim")) {
     return {
       length: "≈34 mm",
       width: "≈14 mm",
       height: "≈4 mm",
       noteZh: "公开零售参考尺寸（随批次微调）",
       noteEn: "Public retail reference dims (batch variance)",
+      exact: false,
     };
   }
   if (product.brandId === "on-plus") {
@@ -62,33 +80,37 @@ function resolvePouchDimensions(
       height: "未公开",
       noteZh: "公开评测参考尺寸",
       noteEn: "Public review reference dims",
+      exact: false,
     };
   }
-  if (s.includes("super slim")) {
+  if (lower.includes("super slim")) {
     return {
       length: "≈34 mm",
       width: "≈6–8 mm",
       height: "未公开",
       noteZh: "行业典型 Super Slim 参考区间",
       noteEn: "Typical Super Slim reference range",
+      exact: false,
     };
   }
-  if (s.includes("mini")) {
+  if (lower.includes("mini")) {
     return {
       length: "≈26–30 mm",
       width: "≈8–13 mm",
       height: "未公开",
       noteZh: "行业典型 Mini 参考区间",
       noteEn: "Typical Mini reference range",
+      exact: false,
     };
   }
-  if (s.includes("large") || s.includes("original") || s.includes("regular")) {
+  if (lower.includes("large") || lower.includes("original") || lower.includes("regular")) {
     return {
       length: "≈37 mm",
       width: "≈14 mm",
       height: "未公开",
       noteZh: "行业典型 Large / Original 参考区间",
       noteEn: "Typical Large / Original reference range",
+      exact: false,
     };
   }
   return {
@@ -97,6 +119,7 @@ function resolvePouchDimensions(
     height: "未公开",
     noteZh: "行业典型 Slim 参考尺寸（非单品实测）",
     noteEn: "Typical Slim reference dims (not SKU-measured)",
+    exact: false,
   };
 }
 
@@ -457,19 +480,19 @@ export function SpecPercentileRadar({
       unit: string;
       getter: (p: Product) => number | undefined;
     }[] = [
-      { key: "dose", label: locale === "zh" ? "单份剂量" : "Dose", unit: "mg", getter: unitNicotineMg },
+      { key: "dose", label: locale === "zh" ? "单份尼古丁" : "Nicotine / unit", unit: "mg", getter: unitNicotineMg },
       {
         key: "density",
-        label: locale === "zh" ? "浓度密度" : "Density",
+        label: locale === "zh" ? "尼古丁浓度" : "Concentration",
         unit: "mg/g",
         getter: (p) => p.nicotine?.nicotinePerGram,
       },
-      { key: "mass", label: locale === "zh" ? "单份质量" : "Unit mass", unit: "mg", getter: getMass },
+      { key: "mass", label: locale === "zh" ? "单份净重" : "Unit net wt.", unit: "mg", getter: getMass },
       { key: "pack", label: locale === "zh" ? "每包份数" : "Pack count", unit: "", getter: getPack },
-      { key: "netwt", label: locale === "zh" ? "整包净重" : "Net wt.", unit: "g", getter: getNetWt },
+      { key: "netwt", label: locale === "zh" ? "整包净重" : "Pack net wt.", unit: "g", getter: getNetWt },
       {
         key: "total",
-        label: locale === "zh" ? "整包总量" : "Pack total",
+        label: locale === "zh" ? "整包尼古丁" : "Total nic./pack",
         unit: "mg",
         getter: (p) => p.nicotine?.totalNicotine,
       },
@@ -741,11 +764,11 @@ export function MassDoseAccountingBar({
 
       <dl className="pd-eq-strip tabular">
         <div>
-          <dt>{locale === "zh" ? "整包净重" : "Pack net wt."}</dt>
+          <dt>{locale === "zh" ? "整包净重（含基质）" : "Pack net weight"}</dt>
           <dd>{netWeightG !== undefined ? `${netWeightG} g` : "—"}</dd>
         </div>
         <div>
-          <dt>{locale === "zh" ? "单份质量" : "Unit mass"}</dt>
+          <dt>{locale === "zh" ? "单份净重（÷ 份数）" : "Unit net weight"}</dt>
           <dd>{unitWeightMg !== undefined ? `${unitWeightMg} mg` : "—"}</dd>
         </div>
         <div>
@@ -753,7 +776,7 @@ export function MassDoseAccountingBar({
           <dd>{packQty !== undefined ? packQty : "—"}</dd>
         </div>
         <div className="is-total">
-          <dt>{locale === "zh" ? "整包标称总量" : "Total nominal"}</dt>
+          <dt>{locale === "zh" ? "整包尼古丁总量（单份尼古丁 × 份数）" : "Total nicotine / pack"}</dt>
           <dd>{totalMg !== undefined ? `${totalMg} mg` : "—"}</dd>
         </div>
       </dl>
