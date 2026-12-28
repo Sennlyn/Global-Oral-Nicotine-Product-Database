@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GONPD 网站已迁移至新地址 | Site Moved</title>
+    <meta
+      name="description"
+      content="全球口含尼古丁产品数据库（GONPD）已迁移至新地址：https://global-oral-nicotine-product-database.edgeone.dev"
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/Global-Oral-Nicotine-Product-Database/icon.svg" />
+    <link rel="canonical" href="https://global-oral-nicotine-product-database.edgeone.dev/" />
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --card: #ffffff;
+        --ink: #1d1d1f;
+        --ink-secondary: #515154;
+        --ink-muted: #6e6e73;
+        --accent: #135d43;
+        --accent-hover: #0e4733;
+        --accent-tint: #ebf5f1;
+        --line: rgba(0, 0, 0, 0.08);
+        --line-strong: rgba(0, 0, 0, 0.14);
+        --radius-lg: 24px;
+        --radius-md: 14px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100dvb;
+        display: grid;
+        place-content: center;
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .migration-card {
+        inline-size: min(100%, 45rem);
+        margin-inline: auto;
+        padding: clamp(2rem, 5vw, 3.25rem);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.05);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        margin-block-end: 2rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+        inline-size: 2rem;
+        block-size: 2rem;
+      }
+
+      .brand strong {
+        font-size: 1.0625rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+
+      .brand .dot {
+        color: var(--accent);
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.375rem);
+        font-weight: 700;
+        line-height: 1.14;
+        letter-spacing: -0.032em;
+        text-wrap: balance;
+      }
+
+      .lead {
+        margin: 0 0 0.375rem;
+        font-size: 0.96875rem;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+        text-wrap: pretty;
+      }
+
+      .lead-en {
+        margin: 0 0 1.75rem;
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: var(--ink-muted);
+        text-wrap: pretty;
+      }
+
+      .url-box {
+        display: flex;
+        align-items: safe center;
+        gap: 0.625rem;
+        padding: 0.5625rem 0.5625rem 0.5625rem 1.125rem;
+        margin-block-end: 1.5rem;
+        background: var(--bg);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-md);
+      }
+
+      .url-text {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
+        color: var(--ink);
+        text-decoration: none;
+        scrollbar-width: none;
+      }
+
+      .url-text::-webkit-scrollbar {
+        display: none;
+      }
+
+      .url-text:hover {
+        color: var(--accent);
+      }
+
+      .copy {
+        position: relative;
+        flex: none;
+        display: inline-flex;
+      }
+
+      .copy-button {
+        min-inline-size: 2.75rem;
+        min-block-size: 2.75rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+        transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+      }
+
+      .copy-button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .copy-button:focus-visible,
+      .primary-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .copy-button svg {
+        display: block;
+        inline-size: 1.0625rem;
+        block-size: 1.0625rem;
+      }
+
+      .copy-button .icon-check {
+        display: none;
+      }
+
+      .copy-button[data-copied] {
+        border-color: var(--accent);
+        background: var(--accent-tint);
+        color: var(--accent);
+      }
+
+      .copy-button[data-copied] .icon-copy {
+        display: none;
+      }
+
+      .copy-button[data-copied] .icon-check {
+        display: block;
+      }
+
+      .copy-button[data-failed] {
+        border-color: #b42318;
+        color: #b42318;
+      }
+
+      .tip {
+        position: absolute;
+        inset-block-end: calc(100% + 0.5rem);
+        inset-inline-end: 0;
+        padding: 0.25rem 0.5625rem;
+        border-radius: 8px;
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.16s ease, transform 0.16s ease;
+      }
+
+      .copy-button[data-copied] + .tip,
+      .copy-button[data-failed] + .tip {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+      }
+
+      .primary-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 2.875rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.16s ease;
+      }
+
+      .primary-link:hover {
+        background: var(--accent-hover);
+      }
+
+      .primary-link svg {
+        display: block;
+        inline-size: 1rem;
+        block-size: 1rem;
+      }
+
+      .old-url {
+        margin: 2rem 0 0;
+        padding-block-start: 1.25rem;
+        border-block-start: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+      }
+
+      .old-url code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.75rem;
+        color: var(--ink-secondary);
+        word-break: break-all;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .copy-button,
+        .primary-link,
+        .tip {
+          transition: none;
+        }
+
+        .tip {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="migration-card">
+      <a class="brand" href="https://global-oral-nicotine-product-database.edgeone.dev">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="8" stroke="currentColor" stroke-width="1.75" />
+          <rect
+            x="9.5"
+            y="10.25"
+            width="13"
+            height="11.5"
+            rx="3.75"
+            transform="rotate(-14 16 16)"
+            fill="currentColor"
+            fill-opacity="0.1"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <line
+            x1="12.6"
+            y1="16.85"
+            x2="19.4"
+            y2="15.15"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+          <circle cx="24" cy="8" r="1.9" fill="currentColor" />
+        </svg>
+        <strong>GONPD<span class="dot">.</span></strong>
+      </a>
+
+      <h1>网站已迁移至新地址</h1>
+      <p class="lead">
+        全球口含尼古丁产品数据库已迁移至新地址，请通过下方链接访问并更新书签。
+      </p>
+      <p class="lead-en">
+        The Global Oral Nicotine Product Database has moved to a new address.
+        Please visit and bookmark the link below.
+      </p>
+
+      <div class="url-box">
+        <a
+          id="edgeone-url"
+          class="url-text"
+          href="https://global-oral-nicotine-product-database.edgeone.dev"
+        >https://global-oral-nicotine-product-database.edgeone.dev</a>
+        <span class="copy">
+          <button
+            type="button"
+            class="copy-button"
+            command="--copy"
+            commandfor="edgeone-url"
+            aria-label="复制新网址 / Copy new URL"
+          >
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </button>
+          <span class="tip" role="status"></span>
+        </span>
+      </div>
+
+      <div class="actions">
+        <a
+          id="primary-cta"
+          class="primary-link"
+          href="https://global-oral-nicotine-product-database.edgeone.dev"
+        >
+          <span>前往新站点 · Visit New Site</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="old-url">
+        <span>© 2026 GONPD.</span>
+        <code>sennlyn.github.io/Global-Oral-Nicotine-Product-Database</code>
+      </div>
+    </main>
+
+    <script>
+      (() => {
+        const NEW_ORIGIN = "https://global-oral-nicotine-product-database.edgeone.dev";
+        const OLD_BASE = "/Global-Oral-Nicotine-Product-Database";
+        const path = window.location.pathname || "/";
+        if (path.startsWith(OLD_BASE)) {
+          const rest = path.slice(OLD_BASE.length) || "/";
+          if (rest && rest !== "/" && rest !== "/index.html" && rest !== "/404.html") {
+            const target = NEW_ORIGIN + (rest.startsWith("/") ? rest : "/" + rest) + window.location.search + window.location.hash;
+            const urlEl = document.getElementById("edgeone-url");
+            const ctaEl = document.getElementById("primary-cta");
+            if (urlEl) {
+              urlEl.setAttribute("href", target);
+              urlEl.textContent = target;
+            }
+            if (ctaEl) {
+              ctaEl.setAttribute("href", target);
+            }
+          }
+        }
+
+        const timers = new WeakMap();
+        let lastMessage = "";
+
+        function report(button, ok) {
+          const tip = button.nextElementSibling;
+          if (!tip) return;
+          clearTimeout(timers.get(button));
+          button.removeAttribute("data-copied");
+          button.removeAttribute("data-failed");
+          let message = ok ? "已复制 · Copied" : "复制失败 · Failed";
+          if (message === lastMessage) message += "\u00A0";
+          lastMessage = message;
+          tip.textContent = "";
+          void button.offsetWidth;
+          button.setAttribute(ok ? "data-copied" : "data-failed", "");
+          requestAnimationFrame(() => {
+            tip.textContent = message;
+          });
+          timers.set(
+            button,
+            setTimeout(() => {
+              button.removeAttribute("data-copied");
+              button.removeAttribute("data-failed");
+              tip.textContent = "";
+            }, 2200),
+          );
+        }
+
+        function legacyCopy(text) {
+          const previousFocus = document.activeElement;
+          const field = Object.assign(document.createElement("textarea"), { value: text });
+          field.setAttribute("readonly", "");
+          field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+          document.body.append(field);
+          field.select();
+          try {
+            return document.execCommand("copy");
+          } finally {
+            field.remove();
+            previousFocus?.focus?.({ preventScroll: true });
+          }
+        }
+
+        async function copy(button, target) {
+          const text = target.matches("input, textarea")
+            ? target.value
+            : target.innerText.trim();
+          if (!text) return;
+          try {
+            if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else if (!legacyCopy(text)) {
+              throw new Error("Copy failed");
+            }
+            report(button, true);
+          } catch {
+            report(button, legacyCopy(text));
+          }
+        }
+
+        if ("CommandEvent" in window) {
+          document.addEventListener(
+            "command",
+            (event) => {
+              if (event.command === "--copy") {
+                copy(event.source, event.target);
+              }
+            },
+            true,
+          );
+        } else {
+          document.addEventListener("click", (event) => {
+            if (event.defaultPrevented) return;
+            const button = event.target.closest('button[command="--copy"]');
+            if (!button) return;
+            const target = document.getElementById(button.getAttribute("commandfor"));
+            if (target) copy(button, target);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
